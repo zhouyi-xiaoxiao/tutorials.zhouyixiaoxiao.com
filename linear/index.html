@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Linear Algebra · G07 revision</title>
+<meta name="description" content="From vectors and row reduction to eigenvalues and unitary diagonalisation: ten topics, each with worked examples and a four-step practice ladder.">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<script defer src="../assets/site.js"></script>
+</head>
+<body class="c-linear" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">G07</span><span class="brand-txt">Revision notes</span></a>
+    <nav class="top-courses" aria-label="Units"><a class="tc-linear on" href="./">Linear Algebra</a><a class="tc-pure" href="../pure/">Intro to Pure</a></nav>
+    <div class="search" role="search"><input id="q" type="search" placeholder="Search notes…" autocomplete="off" aria-label="Search the notes"><div id="results" class="results" hidden></div></div>
+    <button class="menu" id="menu" aria-controls="side" aria-expanded="false">Topics</button>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Linear Algebra pages">
+    <a class="side-course" href="./">Linear Algebra</a>
+    <div class="side-label">Topics, in teaching order</div>
+    <ol class="side-list"><li><a href="l02-linear-systems/"><span class="wk">2</span>Linear systems and inverses</a></li><li><a href="l04-vector-spaces-span/"><span class="wk">4</span>Vector spaces and span</a></li></ol>
+    <div class="side-label">Pulling it together</div>
+    <ul class="side-list extras"><li><a href="checklists/">Checklists</a></li><li><a href="plan/">Revision plan</a></li>
+    <li><a href="../pdf/G07-Linear-Algebra-revision.pdf">Download the PDF</a></li></ul>
+  </nav>
+<main id="main">
+<article class="page course-home"><header class="phead"><div class="eyebrow">MATH10015 · Linear Algebra</div><h1>Linear Algebra</h1><p class="lede">From vectors and row reduction to eigenvalues and unitary diagonalisation: ten topics, each with worked examples and a four-step practice ladder.</p>
+  <div class="cta"><a class="btn" href="l02-linear-systems/">Start at week 2</a><a class="btn ghost" href="plan/">Two-week revision plan</a><a class="btn ghost" href="../pdf/G07-Linear-Algebra-revision.pdf">PDF (whole unit)</a></div></header>
+  <section><h2 id="map">How the unit fits together</h2><figure class="map"><svg viewBox="0 0 250 188" role="img" aria-label="How the topics of Linear Algebra depend on each other"><defs><marker id="arr-linear" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrow"/></marker></defs><path d="M125,72 C125,94 125,94 125,110" class="edge" marker-end="url(#arr-linear)"/><a href="l02-linear-systems/"><g class="node"><rect x="10" y="10" width="230" height="62" rx="10"/><text x="24" y="34" class="nwk">WEEK 2</text><text x="24" y="56" class="nt">Linear systems and inverses</text></g></a><a href="l04-vector-spaces-span/"><g class="node"><rect x="10" y="116" width="230" height="62" rx="10"/><text x="24" y="140" class="nwk">WEEK 4</text><text x="24" y="162" class="nt">Vector spaces and span</text></g></a></svg><figcaption>Arrows point from a topic to the topics that build on it. Click a box to open it.</figcaption></figure><p>The unit has one central question: <strong>what can we say about a linear map, and how do we compute it?</strong> Everything
+else is a tool for answering it.</p>
+<ul>
+<li><strong>Weeks 1–3: the computational toolkit.</strong> Vectors and complex numbers give us the objects; row reduction solves
+linear systems and inverts matrices; the determinant tells us in one number whether a square matrix is invertible.
+You will use row reduction in almost every later topic.</li>
+<li><strong>Weeks 4–5: the language of vector spaces.</strong> Subspaces, span, linear independence, bases and dimension. Each
+question here (“is this vector in the span?”, “are these independent?”) turns into a linear system you already know
+how to solve.</li>
+<li><strong>Weeks 7–9: linear maps.</strong> Kernel, image and rank–nullity describe a map; other fields such as <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbb">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> show
+the theory works over any field; coordinates and change of basis show that a map is the same object whichever
+basis you describe it in — only its matrix changes.</li>
+<li><strong>Weeks 10–11: choosing the best basis.</strong> Eigenvectors give a basis in which a map is just scaling (diagonalisation);
+for normal matrices that basis can even be chosen orthonormal (unitary diagonalisation).</li>
+</ul>
+<p>If you are short of time, make sure you are fluent in row reduction (week 2) and in bases and dimension (week 5):
+nearly everything after week 5 assumes both.</p>
+</section>
+  <section><h2 id="topics">Topics</h2><ol class="topic-cards"><li><a href="l02-linear-systems/"><span class="wk">Week 2</span><strong>Linear systems, row reduction and matrix inverses</strong><span class="sum">Translate linear systems into matrices, solve them systematically by Gauss–Jordan elimination, classify solution sets, and compute matrix inverses.</span><span class="ex" data-progress-for="linear/l02-linear-systems" data-total="21">21 exercises</span></a></li><li><a href="l04-vector-spaces-span/"><span class="wk">Week 4</span><strong>Vector spaces, subspaces and span</strong><span class="sum">Defines vector spaces, subspaces and span over a field, showing how to test subspaces rigorously and translate span questions into linear systems.</span><span class="ex" data-progress-for="linear/l04-vector-spaces-span" data-total="21">21 exercises</span></a></li></ol></section>
+  <section><h2 id="together">Pulling it together</h2><ul class="topic-cards extras"><li><a href="checklists/"><strong>Checklists for computations and proofs</strong><span class="sum">What to check before you move on from a calculation, and what a complete written answer contains. Use these when you mark your own practice.</span></a></li><li><a href="plan/"><strong>A two-week revision plan</strong><span class="sum">Fourteen days that space out each topic, test you on it repeatedly, and move from one topic at a time to mixed exam practice.</span></a></li></ul></section></article>
+<footer class="foot">
+  <p><strong>Unofficial.</strong> These notes were written by your tutor from the Group 07 tutorials. They are not official course material. If anything here differs from the lecture notes or anything your lecturers say, the lecturers are right.</p>
+  <p class="foot-meta">Group 07 tutorials · Teaching Block 1, 2026/27 · updated 2026-12-04 · <a href="#" data-print>Print this page</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>
