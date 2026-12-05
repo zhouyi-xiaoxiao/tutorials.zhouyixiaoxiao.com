@@ -1,18 +1,18 @@
 {
- "built": "2026-12-04",
- "pages": 28,
+ "built": "2026-12-05",
+ "pages": 30,
  "courses": [
   {
    "key": "linear",
    "topics": 10,
-   "extras": 3,
-   "exercises": 210
+   "extras": 4,
+   "exercises": 226
   },
   {
    "key": "pure",
-   "topics": 9,
+   "topics": 10,
    "extras": 3,
-   "exercises": 189
+   "exercises": 210
   }
  ]
 }
