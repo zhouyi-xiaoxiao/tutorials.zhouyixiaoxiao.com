@@ -6,32 +6,36 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Checklists for writing proofs · Intro to Pure · G07 revision</title>
 <meta name="description" content="The proof templates of the unit in one place, and what to check before you call a proof finished. Use these when you mark your own practice.">
+<script>(function(){try{var t=localStorage.getItem('g07:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <script defer src="../../assets/site.js"></script>
 </head>
 <body class="c-pure" data-root="../../">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
+<header class="top" id="topbar">
   <div class="top-in">
     <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">G07</span><span class="brand-txt">Revision notes</span></a>
     <nav class="top-courses" aria-label="Units"><a class="tc-linear" href="../../linear/">Linear Algebra</a><a class="tc-pure on" href="../">Intro to Pure</a></nav>
-    <div class="search" role="search"><input id="q" type="search" placeholder="Search notes…" autocomplete="off" aria-label="Search the notes"><div id="results" class="results" hidden></div></div>
-    <button class="menu" id="menu" aria-controls="side" aria-expanded="false">Topics</button>
+    <div class="search" role="search"><input id="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results" placeholder="Search notes…" autocomplete="off" aria-label="Search the notes"><div id="results" class="results" role="listbox" aria-label="Search results" hidden></div></div>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+    <button type="button" class="menu" id="menu" aria-controls="side" aria-expanded="false">Topics</button>
   </div>
 </header>
 <div class="layout">
-<nav class="side" id="side" aria-label="Introduction to Pure Mathematics pages">
+<div class="side-backdrop" id="side-backdrop" hidden></div><nav class="side" id="side" aria-label="Introduction to Pure Mathematics pages">
     <a class="side-course" href="../">Introduction to Pure Mathematics</a>
     <div class="side-label">Topics, in teaching order</div>
     <ol class="side-list"><li><a href="../p01-sets/"><span class="wk">1</span>Sets and notation</a></li><li><a href="../p02-logic-proof/"><span class="wk">2</span>Logic and proofs</a></li><li><a href="../p03-integers/"><span class="wk">3</span>Integers and divisibility</a></li><li><a href="../p04-real-numbers/"><span class="wk">4</span>Real numbers and bounds</a></li><li><a href="../p05-functions/"><span class="wk">5</span>Functions and inverses</a></li><li><a href="../p07-cardinality-groups/"><span class="wk">7</span>Cardinality and groups</a></li><li><a href="../p08-permutations-dihedral-subgroups/"><span class="wk">8</span>Dihedral, symmetric, subgroups</a></li><li><a href="../p09-cyclic-homomorphisms-products/"><span class="wk">9</span>Cyclic groups and products</a></li><li><a href="../p10-equivalence-modular/"><span class="wk">10</span>Equivalence and mod n</a></li><li><a href="../p11-lagrange-countability/"><span class="wk">11</span>Lagrange &amp; countability</a></li></ol>
     <div class="side-label">Pulling it together</div>
-    <ul class="side-list extras"><li><a href="../summary/">One-page summary</a></li><li class="on"><a href="./">Checklists</a></li><li><a href="../mock/">Mixed practice</a></li><li><a href="../plan/">Revision plan</a></li>
+    <ul class="side-list extras"><li><a href="../summary/">Whole-unit summary</a></li><li class="on"><a href="./">Checklists</a></li><li><a href="../mock/">Mixed practice</a></li><li><a href="../plan/">Revision plan</a></li>
     <li><a href="../../pdf/G07-Intro-to-Pure-revision.pdf">Download the PDF</a></li></ul>
   </nav>
 <main id="main">
-<article class="page" data-page="pure/checklists">
+<article class="page" data-page="pure/checklists" data-kind="checklists" data-course="pure">
 <header class="phead">
   <div class="eyebrow">Introduction to Pure Mathematics </div>
   <h1>Checklists for writing proofs</h1>
@@ -42,7 +46,8 @@
     
   </dl>
   
-  <nav class="toc" aria-label="On this page"><span>On this page</span><a href="#before-you-write-anything">Before you write anything</a><a href="#proof-templates">Proof templates</a><a href="#exactly-one-and-if-and-only-if">“Exactly one” and “if and only if”</a><a href="#before-you-hand-in">Before you hand in</a></nav>
+  <nav class="toc" aria-label="On this page"><span class="toc-lbl">On this page</span><a href="#before-you-write-anything">Before you write anything</a><a href="#proof-templates">Proof templates</a><a href="#exactly-one-and-if-and-only-if">“Exactly one” and “if and only if”</a><a href="#before-you-hand-in">Before you hand in</a></nav>
+  <div class="tools"><button type="button" data-reset-checklist>Reset ticks</button><span class="progress" data-chk-progress></span></div>
   
 </header><div class="content"><h2 id="before-you-write-anything"><a class="anchor" href="#before-you-write-anything" aria-hidden="true">#</a>Before you write anything</h2>
 <div class="blk blk-checklist" id="checklist-read-the-statement-like-a-marker"><div class="blabel"><span class="bkind">Checklist</span><span class="btitle">Read the statement like a marker</span></div><div class="bbody"><ul>
@@ -118,12 +123,14 @@
 <li>Every non-obvious step cites a definition or a named result.</li>
 <li>The last sentence states exactly what was asked: “Hence <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span> is a bijection.”</li>
 </ul>
-</div></div></div></article><nav class="pn"><a class="prev" href="../summary/"><span>Previous</span>One-page summary</a><a class="next" href="../mock/"><span>Next</span>Mixed practice</a></nav>
+</div></div></div></article><nav class="pn"><a class="prev" href="../summary/"><span>Previous</span>Whole-unit summary</a><a class="next" href="../mock/"><span>Next</span>Mixed practice</a></nav>
 <footer class="foot">
-  <p><strong>Unofficial.</strong> These notes were written by your tutor from the Group 07 tutorials. They are not official course material. If anything here differs from the lecture notes or anything your lecturers say, the lecturers are right.</p>
-  <p class="foot-meta">Group 07 tutorials · Teaching Block 1, 2026/27 · updated 2026-12-05 · <a href="#" data-print>Print this page</a></p>
+  <p><strong>Unofficial.</strong> Written by your tutor for Group 07 tutorials in MATH10015 &amp; MATH10027 — open to anyone revising either unit. These notes are not official course material. If anything here differs from the lecture notes or anything your lecturers say, the lecturers are right.</p>
+  <p class="foot-meta">Group 07 tutorials · Teaching Block 1, 2026/27 · updated 2026-12-06 · <a href="#" data-print>Print this page</a> · <button type="button" class="foot-link" data-export-progress>Export progress</button> · <button type="button" class="foot-link" data-import-progress>Import progress</button><input type="file" accept="application/json,.json" data-import-file hidden><span class="foot-status" data-backup-status aria-live="polite"></span></p>
 </footer>
 </main>
 </div>
+<button type="button" class="to-top" id="to-top" aria-label="Back to top" hidden>↑ Top</button>
+
 </body>
 </html>
