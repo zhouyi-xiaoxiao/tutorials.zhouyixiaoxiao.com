@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Interactive Labs · Bristol Maths Notes</title>
+<meta name="description" content="Seven interactive visual labs for University of Bristol Year 1 Linear Algebra (MATH10015) and Introduction to Pure Mathematics (MATH10027).">
+<script>(function(){try{var t=localStorage.getItem('g07:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/labs.css">
+<script defer src="../assets/labs.js"></script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script defer src="../assets/site.js"></script>
+<script defer src="../assets/zy-stats.js" data-site="tutorials.zhouyixiaoxiao.com" data-lang="en"></script>
+</head>
+<body class="c-labs" data-root="../">
+<div class="read-bar" id="read-bar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="topbar">
+  <div class="top-in">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">M1</span><span class="brand-txt">Revision notes</span></a>
+    <nav class="top-courses" aria-label="Units and labs"><a class="tc-linear" href="../linear/"><span class="nav-full">Linear Algebra</span><span class="nav-short" aria-hidden="true">Linear</span></a><a class="tc-pure" href="../pure/"><span class="nav-full">Intro to Pure</span><span class="nav-short" aria-hidden="true">Pure</span></a><a class="tc-labs on" href="./">Labs</a></nav>
+    <div class="top-actions">
+      <button type="button" class="icon-btn search-toggle" id="search-toggle" aria-label="Open search" aria-expanded="false" aria-controls="search-wrap"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg></button>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+      
+    </div>
+    <div class="search" id="search-wrap" role="search"><input id="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results" placeholder="Search notes &amp; labs…" autocomplete="off" aria-label="Search the notes"><span class="search-kbd" aria-hidden="true">/</span><div id="results" class="results" role="listbox" aria-label="Search results" hidden></div></div>
+  </div>
+</header>
+<div class="layout wide">
+
+<main id="main">
+<article class="page labs-page" id="labs-root">
+    <header class="labs-hero">
+      <p class="eyebrow">Interactive Studio · MATH10015 &amp; MATH10027</p>
+      <h1>Interactive mathematical labs</h1>
+      <p class="lede">Seven tactile visual plates built to test intuition alongside formal proofs — drag vectors, step through exact rational row reduction, explore roots of unity, modular clocks, ε–N bands, and bijections.</p>
+      <div class="title-rule" aria-hidden="true"></div>
+    </header>
+    <div class="labs-filter-bar">
+      <div class="labs-tabs" role="toolbar" aria-label="Filter labs by unit">
+        <button type="button" class="on" data-lab-filter="all" aria-pressed="true">All labs (7)</button>
+        <button type="button" data-lab-filter="linear" aria-pressed="false">Linear Algebra (3)</button>
+        <button type="button" data-lab-filter="pure" aria-pressed="false">Intro to Pure (4)</button>
+      </div>
+      <span class="ctrl-hint">Works with mouse, touch &amp; keyboard · double-click any slider to reset · runs 100% locally in your browser</span>
+    </div>
+    <nav class="labs-index" aria-label="Jump to an interactive lab"><a class="li-card is-linear" href="#matrix-2d" data-course="linear"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <g stroke="var(--cv-minor)" stroke-width="0.7">
+        <line x1="20" y1="0" x2="20" y2="72"/><line x1="40" y1="0" x2="40" y2="72"/><line x1="60" y1="0" x2="60" y2="72"/><line x1="80" y1="0" x2="80" y2="72"/>
+        <line x1="0" y1="18" x2="96" y2="18"/><line x1="0" y1="36" x2="96" y2="36"/><line x1="0" y1="54" x2="96" y2="54"/>
+      </g>
+      <line x1="8" y1="54" x2="88" y2="54" stroke="var(--cv-axis)" stroke-width="1"/>
+      <line x1="24" y1="8" x2="24" y2="66" stroke="var(--cv-axis)" stroke-width="1"/>
+      <polygon points="24,54 64,44 76,18 36,28" fill="var(--cv-det-pos)" fill-opacity="0.2" stroke="var(--cv-det-pos)" stroke-width="1.2"/>
+      <line x1="12" y1="60" x2="86" y2="23" stroke="var(--cv-eigen)" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <line x1="24" y1="54" x2="64" y2="44" stroke="var(--cv-e1)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="64" cy="44" r="2.6" fill="var(--cv-e1)"/>
+      <line x1="24" y1="54" x2="36" y2="28" stroke="var(--cv-e2)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="36" cy="28" r="2.6" fill="var(--cv-e2)"/>
+    </svg><div><span class="li-code">LA · 01 · Linear Algebra</span><div class="li-title">Matrix transformations &amp; eigenlines</div></div></a><a class="li-card is-linear" href="#rref-stepper" data-course="linear"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <path d="M18 14h-5v44h5M78 14h5v44h-5" fill="none" stroke="var(--cv-axis)" stroke-width="1.6"/>
+      <line x1="63" y1="15" x2="63" y2="57" stroke="var(--cv-major)" stroke-width="1.1" stroke-dasharray="2.5 2"/>
+      <rect x="21" y="18" width="11" height="10" rx="2" fill="var(--cv-det-pos)" fill-opacity="0.22" stroke="var(--cv-det-pos)" stroke-width="1"/>
+      <rect x="36" y="31" width="11" height="10" rx="2" fill="var(--cv-det-pos)" fill-opacity="0.22" stroke="var(--cv-det-pos)" stroke-width="1"/>
+      <rect x="50" y="44" width="11" height="10" rx="2" fill="var(--cv-e2)" fill-opacity="0.22" stroke="var(--cv-e2)" stroke-width="1"/>
+      <g fill="var(--ink)" font-family="ui-monospace,monospace" font-size="8.5" text-anchor="middle" font-weight="600">
+        <text x="26.5" y="26">1</text><text x="41.5" y="26">0</text><text x="55.5" y="26">0</text><text x="71" y="26">2</text>
+        <text x="26.5" y="39">0</text><text x="41.5" y="39">1</text><text x="55.5" y="39">0</text><text x="71" y="39">-1</text>
+        <text x="26.5" y="52">0</text><text x="41.5" y="52">0</text><text x="55.5" y="52">1</text><text x="71" y="52">½</text>
+      </g>
+    </svg><div><span class="li-code">LA · 02 · Linear Algebra</span><div class="li-title">Exact rational RREF stepper</div></div></a><a class="li-card is-linear" href="#projection-gs" data-course="linear"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <line x1="12" y1="54" x2="86" y2="54" stroke="var(--cv-axis)" stroke-width="1"/>
+      <line x1="18" y1="54" x2="82" y2="38" stroke="var(--cv-e1)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="18" y1="54" x2="48" y2="17" stroke="var(--cv-e2)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="18" y1="54" x2="55" y2="44.8" stroke="var(--cv-det-pos)" stroke-width="3" stroke-linecap="round"/>
+      <line x1="55" y1="44.8" x2="48" y2="17" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+      <path d="M53.5 39.2 L48.2 40.5 L49.6 46.1" fill="none" stroke="var(--ink)" stroke-width="1"/>
+      <circle cx="82" cy="38" r="2.3" fill="var(--cv-e1)"/><circle cx="48" cy="17" r="2.3" fill="var(--cv-e2)"/>
+    </svg><div><span class="li-code">LA · 03 · Linear Algebra</span><div class="li-title">Projection &amp; Gram–Schmidt</div></div></a><a class="li-card is-pure" href="#complex-argand" data-course="pure"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <line x1="12" y1="36" x2="84" y2="36" stroke="var(--cv-axis)" stroke-width="0.9"/>
+      <line x1="48" y1="6" x2="48" y2="66" stroke="var(--cv-axis)" stroke-width="0.9"/>
+      <circle cx="48" cy="36" r="24" fill="none" stroke="var(--cv-major)" stroke-width="1.2"/>
+      <polygon points="72,36 60,15.2 36,15.2 24,36 36,56.8 60,56.8" fill="var(--cv-root)" fill-opacity="0.14" stroke="var(--cv-root)" stroke-width="1.3"/>
+      <circle cx="60" cy="15.2" r="4.3" fill="none" stroke="var(--cv-root)" stroke-width="1"/>
+      <g fill="var(--cv-root)">
+        <circle cx="72" cy="36" r="2.2"/><circle cx="60" cy="15.2" r="2.2"/><circle cx="36" cy="15.2" r="2.2"/>
+        <circle cx="24" cy="36" r="2.2"/><circle cx="36" cy="56.8" r="2.2"/><circle cx="60" cy="56.8" r="2.2"/>
+      </g>
+    </svg><div><span class="li-code">PM · 01 · Pure Maths</span><div class="li-title">Argand plane &amp; roots of unity</div></div></a><a class="li-card is-pure" href="#euclid-mod" data-course="pure"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <circle cx="48" cy="36" r="24" fill="none" stroke="var(--cv-axis)" stroke-width="1"/>
+      <g stroke="var(--cv-root)" stroke-width="1" stroke-opacity="0.65">
+        <line x1="60" y1="15.2" x2="72" y2="36"/><line x1="72" y1="36" x2="36" y2="56.8"/>
+        <line x1="36" y1="56.8" x2="24" y2="36"/><line x1="24" y1="36" x2="60" y2="15.2"/>
+        <line x1="48" y1="12" x2="48" y2="60"/>
+      </g>
+      <g fill="var(--cv-det-pos)">
+        <circle cx="60" cy="15.2" r="2.4"/><circle cx="72" cy="36" r="2.4"/>
+        <circle cx="36" cy="56.8" r="2.4"/><circle cx="24" cy="36" r="2.4"/>
+      </g>
+      <g fill="var(--cv-axis)">
+        <circle cx="48" cy="12" r="2"/><circle cx="48" cy="60" r="2"/>
+        <circle cx="36" cy="15.2" r="2"/><circle cx="60" cy="56.8" r="2"/>
+      </g>
+    </svg><div><span class="li-code">PM · 02 · Pure Maths</span><div class="li-title">Euclid, Bézout &amp; mod n clock</div></div></a><a class="li-card is-pure" href="#epsilon-n" data-course="pure"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <rect x="10" y="27" width="78" height="18" fill="var(--cv-eps)" fill-opacity="0.18"/>
+      <line x1="10" y1="27" x2="88" y2="27" stroke="var(--cv-eps)" stroke-width="1" stroke-dasharray="3 2"/>
+      <line x1="10" y1="45" x2="88" y2="45" stroke="var(--cv-eps)" stroke-width="1" stroke-dasharray="3 2"/>
+      <line x1="10" y1="36" x2="88" y2="36" stroke="var(--cv-axis)" stroke-width="0.9"/>
+      <line x1="46" y1="10" x2="46" y2="62" stroke="var(--cv-root)" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <circle cx="18" cy="14" r="2.4" fill="var(--well)" stroke="var(--cv-root)" stroke-width="1.4"/>
+      <circle cx="28" cy="55" r="2.4" fill="var(--well)" stroke="var(--cv-root)" stroke-width="1.4"/>
+      <circle cx="38" cy="22" r="2.4" fill="var(--well)" stroke="var(--cv-root)" stroke-width="1.4"/>
+      <g fill="var(--cv-det-pos)">
+        <circle cx="52" cy="42" r="2.4"/><circle cx="62" cy="31" r="2.4"/>
+        <circle cx="72" cy="39" r="2.4"/><circle cx="82" cy="34" r="2.4"/>
+      </g>
+    </svg><div><span class="li-code">PM · 03 · Pure Maths</span><div class="li-title">ε–N convergence &amp; supremum</div></div></a><a class="li-card is-pure" href="#bijection-logic" data-course="pure"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <rect x="16" y="10" width="18" height="52" rx="9" fill="none" stroke="var(--cv-major)" stroke-width="1.2"/>
+      <rect x="62" y="10" width="18" height="52" rx="9" fill="none" stroke="var(--cv-major)" stroke-width="1.2"/>
+      <g stroke="var(--cv-root)" stroke-width="1.4" fill="none">
+        <path d="M29 22 C43 22, 53 36, 67 36"/>
+        <path d="M29 36 C43 36, 53 22, 67 22"/>
+        <path d="M29 50 L67 50"/>
+      </g>
+      <g fill="var(--ink)">
+        <circle cx="25" cy="22" r="2.6"/><circle cx="25" cy="36" r="2.6"/><circle cx="25" cy="50" r="2.6"/>
+        <circle cx="71" cy="22" r="2.6"/><circle cx="71" cy="36" r="2.6"/><circle cx="71" cy="50" r="2.6"/>
+      </g>
+    </svg><div><span class="li-code">PM · 04 · Pure Maths</span><div class="li-title">Bijection mapper &amp; truth tables</div></div></a></nav>
+    <section class="lab-sec is-linear" id="matrix-2d" data-course="linear">
+      <header class="lab-head">
+        <div>
+          <div class="lab-kicker"><span class="lab-code-tag">LA · 01</span><span>MATH10015 · Weeks 3, 7, 9, 10</span></div>
+          <h2>2D Matrix Transformation, Determinant &amp; Eigenvectors</h2>
+          <p class="lab-desc">Drag transformed basis vectors Ae₁ and Ae₂ or tweak entries to see grid warping, signed area scaling (det A), real eigenlines, and complex conjugate rotation–scaling.</p>
+        </div>
+        <div class="lab-links" aria-label="Related chapters"><a href="../linear/l03-determinants/">W3 Determinants →</a><a href="../linear/l07-linear-maps/">W7 Linear maps →</a><a href="../linear/l09-change-of-basis/">W9 Change of basis →</a><a href="../linear/l10-eigen-diagonalisation/">W10 Eigenvalues →</a></div>
+      </header>
+      <div id="mount-matrix-2d"></div>
+      <div class="lab-print-card">
+        <strong>Key relations:</strong> For A = [[a, b], [c, d]], columns are Ae₁ and Ae₂. Signed unit-square area equals det(A) = ad − bc (orientation reverses when det A &lt; 0; collapses when det A = 0). Eigenvalues solve λ² − tr(A)λ + det(A) = 0 with discriminant Δ = (a + d)² − 4(ad − bc).
+        <span class="lab-print-url">Interactive plate: https://tutorials.zhouyixiaoxiao.com/labs/#matrix-2d</span>
+      </div>
+    </section>
+<section class="lab-sec is-linear" id="rref-stepper" data-course="linear">
+      <header class="lab-head">
+        <div>
+          <div class="lab-kicker"><span class="lab-code-tag">LA · 02</span><span>MATH10015 · Weeks 2, 4, 5, 7</span></div>
+          <h2>Step-by-Step Gaussian Elimination (RREF)</h2>
+          <p class="lab-desc">Step forward and back through Gauss–Jordan row reduction using exact rational fractions — highlighting pivots, free variables, rank–nullity, and parametric solution sets.</p>
+        </div>
+        <div class="lab-links" aria-label="Related chapters"><a href="../linear/l02-linear-systems/">W2 Linear systems →</a><a href="../linear/l04-vector-spaces-span/">W4 Span →</a><a href="../linear/l05-independence-basis-dimension/">W5 Bases &amp; dim →</a><a href="../linear/l07-linear-maps/">W7 Rank–nullity →</a></div>
+      </header>
+      <div id="mount-rref-stepper"></div>
+      <div class="lab-print-card">
+        <strong>Key relations:</strong> Elementary row operations (Rᵢ ↔ Rⱼ, Rᵢ ← kRᵢ for k ≠ 0, Rᵢ ← Rᵢ + kRⱼ) preserve the solution set of Ax = b. In RREF: rank(A) = # pivot columns, nullity(A) = # free columns, rank(A) + nullity(A) = n. A row [0 … 0 | c] with c ≠ 0 signals inconsistency.
+        <span class="lab-print-url">Interactive plate: https://tutorials.zhouyixiaoxiao.com/labs/#rref-stepper</span>
+      </div>
+    </section>
+<section class="lab-sec is-linear" id="projection-gs" data-course="linear">
+      <header class="lab-head">
+        <div>
+          <div class="lab-kicker"><span class="lab-code-tag">LA · 03</span><span>MATH10015 · Weeks 1, 11</span></div>
+          <h2>Vector Projection, Inner Product &amp; Gram–Schmidt</h2>
+          <p class="lab-desc">Drag vectors u and v in 2D to inspect orthogonal projection, right-angle decomposition, Cauchy–Schwarz ratio, and orthonormal bases — plus an orbitable 3D Gram–Schmidt viewer.</p>
+        </div>
+        <div class="lab-links" aria-label="Related chapters"><a href="../linear/l01-vectors-complex/">W1 Vectors →</a><a href="../linear/l11-inner-products-unitary/">W11 Inner products →</a></div>
+      </header>
+      <div id="mount-projection-gs"></div>
+      <div class="lab-print-card">
+        <strong>Key relations:</strong> proj_u(v) = ((u·v)/(u·u)) u and v_⊥ = v − proj_u(v) satisfy u·v_⊥ = 0. Cauchy–Schwarz: |u·v| ≤ ‖u‖‖v‖ with equality iff u, v are linearly dependent. Gram–Schmidt iteratively subtracts projections onto earlier qᵢ and normalises.
+        <span class="lab-print-url">Interactive plate: https://tutorials.zhouyixiaoxiao.com/labs/#projection-gs</span>
+      </div>
+    </section>
+<section class="lab-sec is-pure" id="complex-argand" data-course="pure">
+      <header class="lab-head">
+        <div>
+          <div class="lab-kicker"><span class="lab-code-tag">PM · 01</span><span>MATH10015 W1 · MATH10027 W9</span></div>
+          <h2>Complex Plane (Argand) &amp; n-th Roots of Unity</h2>
+          <p class="lab-desc">Manipulate z₁ and z₂ on the Argand plane for addition, multiplication, conjugation, and inversion — or solve zⁿ = w and spot primitive generators of the cyclic group μₙ.</p>
+        </div>
+        <div class="lab-links" aria-label="Related chapters"><a href="../linear/l01-vectors-complex/">Linear W1 Complex numbers →</a><a href="../pure/p09-cyclic-homomorphisms-products/">Pure W9 Cyclic groups →</a></div>
+      </header>
+      <div id="mount-complex-argand"></div>
+      <div class="lab-print-card">
+        <strong>Key relations:</strong> In polar form z = r e^{iθ}: multiplying adds arguments and multiplies moduli. The n-th roots of w = R e^{iφ} are R^{1/n} exp(i(φ + 2πk)/n) for k = 0, …, n−1, forming a regular n-gon. For w = 1, ω^k is primitive iff gcd(k, n) = 1.
+        <span class="lab-print-url">Interactive plate: https://tutorials.zhouyixiaoxiao.com/labs/#complex-argand</span>
+      </div>
+    </section>
+<section class="lab-sec is-pure" id="euclid-mod" data-course="pure">
+      <header class="lab-head">
+        <div>
+          <div class="lab-kicker"><span class="lab-code-tag">PM · 02</span><span>MATH10027 · Weeks 3, 9, 10, 11</span></div>
+          <h2>Euclidean Algorithm, Bézout Identity &amp; ℤ/nℤ Clock</h2>
+          <p class="lab-desc">Trace every division step and back-substitution to get exact integers x, y with ax + by = gcd(a, b), then explore multiplication chords, cyclic powers, units, and zero divisors on a ℤ/nℤ clock.</p>
+        </div>
+        <div class="lab-links" aria-label="Related chapters"><a href="../pure/p03-integers/">W3 Integers &amp; Bézout →</a><a href="../pure/p10-equivalence-modular/">W10 Modular arithmetic →</a><a href="../pure/p11-lagrange-countability/">W11 Lagrange &amp; Euler →</a></div>
+      </header>
+      <div id="mount-euclid-mod"></div>
+      <div class="lab-print-card">
+        <strong>Key relations:</strong> Euclidean division iterates r_{i−1} = qᵢ rᵢ + r_{i+1} until r_{k+1} = 0; then gcd(a, b) = r_k. Back-substitution produces x, y ∈ ℤ with ax + by = gcd(a, b). Class [a] ∈ ℤ/nℤ is a unit iff gcd(a, n) = 1; by Lagrange/Euler, a^{φ(n)} ≡ 1 (mod n).
+        <span class="lab-print-url">Interactive plate: https://tutorials.zhouyixiaoxiao.com/labs/#euclid-mod</span>
+      </div>
+    </section>
+<section class="lab-sec is-pure" id="epsilon-n" data-course="pure">
+      <header class="lab-head">
+        <div>
+          <div class="lab-kicker"><span class="lab-code-tag">PM · 03</span><span>MATH10027 · Week 4 (+ Analysis bridge)</span></div>
+          <h2>Sequence Convergence (ε–N) &amp; Supremum Explorer</h2>
+          <p class="lab-desc">Adjust the ε-band and N threshold to test when every tail term n &gt; N stays inside (L − ε, L + ε) — plus a Week 4 Supremum mode showing the ε-approximation property of sup S.</p>
+        </div>
+        <div class="lab-links" aria-label="Related chapters"><a href="../pure/p04-real-numbers/">W4 Real numbers &amp; sup →</a></div>
+      </header>
+      <div id="mount-epsilon-n"></div>
+      <div class="lab-print-card">
+        <strong>Key relations:</strong> aₙ → L means ∀ε &gt; 0 ∃N ∈ ℕ such that ∀n &gt; N, |aₙ − L| &lt; ε. Completeness (Week 4): s = sup S iff s is an upper bound of S and ∀ε &gt; 0 ∃x ∈ S with s − ε &lt; x ≤ s.
+        <span class="lab-print-url">Interactive plate: https://tutorials.zhouyixiaoxiao.com/labs/#epsilon-n</span>
+      </div>
+    </section>
+<section class="lab-sec is-pure" id="bijection-logic" data-course="pure">
+      <header class="lab-head">
+        <div>
+          <div class="lab-kicker"><span class="lab-code-tag">PM · 04</span><span>MATH10027 · Weeks 1, 2, 5, 7</span></div>
+          <h2>Function Bijection Mapper &amp; Logic Truth Tables</h2>
+          <p class="lab-desc">Wire up domain-to-codomain arrows f : A → B for instant well-defined, injective, surjective, and bijective verdicts with exact counterexamples — plus interactive truth tables &amp; quiz mode.</p>
+        </div>
+        <div class="lab-links" aria-label="Related chapters"><a href="../pure/p01-sets/">W1 Sets →</a><a href="../pure/p02-logic-proof/">W2 Logic &amp; proofs →</a><a href="../pure/p05-functions/">W5 Functions →</a><a href="../pure/p07-cardinality-groups/">W7 Cardinality →</a></div>
+      </header>
+      <div id="mount-bijection-logic"></div>
+      <div class="lab-print-card">
+        <strong>Key relations:</strong> f : A → B is well-defined if every a ∈ A has exactly one outgoing arrow; injective if no two distinct elements share an image; surjective if im(f) = B; bijective (invertible) if both. Key equivalence: (P ⇒ Q) ≡ (¬Q ⇒ ¬P) ≡ (¬P ∨ Q), while ¬(P ⇒ Q) ≡ (P ∧ ¬Q).
+        <span class="lab-print-url">Interactive plate: https://tutorials.zhouyixiaoxiao.com/labs/#bijection-logic</span>
+      </div>
+    </section>
+  </article>
+<footer class="foot">
+  <p><strong>Unofficial.</strong> Compiled from tutorial notes by Xiaoxiao Zhouyi · SEMT. An unofficial study resource open to all Year 1 MATH10015 &amp; MATH10027 students at the University of Bristol — not official course material. If anything here differs from the lecture notes or anything your lecturers say, the lecturers are right.</p>
+  <p class="foot-meta">University of Bristol · Year 1 MATH10015 &amp; MATH10027 · Teaching Block 1, 2026/27 · updated 2026-12-06 · <a href="#" data-print>Print this page</a> · <button type="button" class="foot-link" data-open-shortcuts>Shortcuts (?)</button> · <button type="button" class="foot-link" data-export-progress>Export progress</button> · <button type="button" class="foot-link" data-import-progress>Import progress</button> · <button type="button" class="foot-link" data-analytics-prefs data-zy-consent>Analytics preferences</button><input type="file" accept="application/json,.json" data-import-file hidden><span class="foot-status" data-backup-status aria-live="polite"></span></p>
+</footer>
+</main>
+</div>
+<button type="button" class="to-top" id="to-top" aria-label="Back to top" hidden>↑ Top</button>
+
+</body>
+</html>

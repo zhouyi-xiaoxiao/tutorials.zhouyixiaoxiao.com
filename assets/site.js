@@ -1,5 +1,5 @@
-// G07 revision notes — search, progress, theme, exam timer, flashcards, reveal helpers.
-// Zero tracking; all progress stays strictly inside this browser's localStorage.
+// Bristol Year 1 Maths Revision Notes — search, progress, confidence, theme, timer, flashcards, shortcuts.
+// Study progress stays strictly inside this browser's localStorage.
 (function () {
   const root = document.body.dataset.root || './';
   const store = {
@@ -51,9 +51,184 @@
       document.documentElement.dataset.theme = next;
       try { localStorage.setItem('g07:theme', next); } catch (e) {}
       syncThemeBtn();
+      window.dispatchEvent(new CustomEvent('g07:themechange', {detail: {theme: next}}));
     });
-    if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', syncThemeBtn);
+    if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', () => {
+      syncThemeBtn();
+      window.dispatchEvent(new CustomEvent('g07:themechange', {detail: {theme: effectiveTheme()}}));
+    });
   }
+
+  // ---------- 2b. Scroll reading progress bar ----------
+  const readBarFill = document.querySelector('#read-bar > span');
+  if (readBarFill) {
+    let rbRaf = 0;
+    const updateReadBar = () => {
+      rbRaf = 0;
+      const doc = document.documentElement;
+      const max = Math.max(0, doc.scrollHeight - window.innerHeight);
+      const frac = max > 40 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      readBarFill.style.transform = `scaleX(${frac.toFixed(4)})`;
+    };
+    const onScrollRB = () => { if (!rbRaf) rbRaf = requestAnimationFrame(updateReadBar); };
+    updateReadBar();
+    window.addEventListener('scroll', onScrollRB, {passive: true});
+    window.addEventListener('resize', onScrollRB, {passive: true});
+  }
+
+  // ---------- 2c. Collapsible mobile search toggle ----------
+  const searchToggle = document.getElementById('search-toggle');
+  function setMobileSearch(open, focusInput) {
+    if (!topbar || !searchToggle) return;
+    topbar.classList.toggle('search-open', open);
+    searchToggle.setAttribute('aria-expanded', String(open));
+    searchToggle.setAttribute('aria-label', open ? 'Close search' : 'Open search');
+    syncTopH();
+    const inp = document.getElementById('q');
+    if (open && focusInput && inp) inp.focus();
+  }
+  if (searchToggle && topbar) {
+    searchToggle.addEventListener('click', () => {
+      const isOpen = topbar.classList.contains('search-open');
+      setMobileSearch(!isOpen, !isOpen);
+    });
+  }
+
+  // ---------- 2d. Topic confidence tracker (◯ Not started · ◐ Reviewing · ● Confident) ----------
+  const CONF_STATES = [
+    {val: '', glyph: '◯', label: 'Not started'},
+    {val: 'rev', glyph: '◐', label: 'Reviewing'},
+    {val: 'ok', glyph: '●', label: 'Confident'},
+  ];
+  const confMeta = v => CONF_STATES.find(s => s.val === v) || CONF_STATES[0];
+  const getConf = k => {
+    const v = store.get('conf:' + k);
+    return v === 'rev' || v === 'ok' ? v : '';
+  };
+  const setConf = (k, v) => {
+    if (v === 'rev' || v === 'ok') store.set('conf:' + k, v);
+    else store.del('conf:' + k);
+  };
+  function syncConfDisplays() {
+    document.querySelectorAll('[data-side-conf]').forEach(el => {
+      const st = getConf(el.dataset.sideConf);
+      const m = confMeta(st);
+      el.textContent = m.glyph;
+      el.dataset.state = st || 'none';
+      el.title = `Confidence: ${m.label}`;
+    });
+    document.querySelectorAll('[data-card-conf]').forEach(el => {
+      const st = getConf(el.dataset.cardConf);
+      if (!st) { el.textContent = ''; delete el.dataset.state; return; }
+      const m = confMeta(st);
+      el.textContent = `${m.glyph} ${m.label}`;
+      el.dataset.state = st;
+    });
+    const tkEl = document.getElementById('g07-topic-keys');
+    if (tkEl) {
+      let tk = null;
+      try { tk = JSON.parse(tkEl.textContent || 'null'); } catch (e) {}
+      if (tk) {
+        document.querySelectorAll('[data-course-mastery]').forEach(el => {
+          const keys = tk[el.dataset.courseMastery] || [];
+          if (!keys.length) return;
+          let ok = 0, rev = 0;
+          keys.forEach(k => { const s = getConf(k); if (s === 'ok') ok++; else if (s === 'rev') rev++; });
+          const none = keys.length - ok - rev;
+          const isUnit = Boolean(el.closest('.unit'));
+          if (isUnit && ok === 0 && rev === 0) { el.innerHTML = ''; return; }
+          const pOk = Math.round((ok / keys.length) * 100);
+          const pRev = Math.round((rev / keys.length) * 100);
+          el.innerHTML =
+            `<span class="mastery-counts">` +
+              `<span class="mc-ok">● ${ok} confident</span>` +
+              `<span class="mc-rev">◐ ${rev} reviewing</span>` +
+              `<span class="mc-none">◯ ${none} not started</span>` +
+            `</span>` +
+            `<span class="mastery-bar" aria-hidden="true"><span class="mb-ok" style="width:${pOk}%"></span><span class="mb-rev" style="width:${pRev}%"></span></span>`;
+        });
+      }
+    }
+  }
+  const confHost = document.querySelector('[data-conf-host]');
+  if (confHost) {
+    const key = confHost.dataset.confHost;
+    const renderConfCtrl = () => {
+      const cur = getConf(key);
+      confHost.innerHTML =
+        `<span class="conf-lbl" id="conf-lbl">Confidence</span>` +
+        `<div class="conf-ctrl" role="radiogroup" aria-labelledby="conf-lbl">` +
+          CONF_STATES.map(s => `<button type="button" role="radio" data-conf="${s.val}" aria-checked="${cur === s.val}"><span class="cg" aria-hidden="true">${s.glyph}</span>${s.label}</button>`).join('') +
+        `</div>`;
+      confHost.querySelectorAll('[data-conf]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setConf(key, btn.dataset.conf);
+          renderConfCtrl();
+          syncConfDisplays();
+        });
+      });
+    };
+    renderConfCtrl();
+  }
+  syncConfDisplays();
+
+  // ---------- 2e. Keyboard shortcuts modal (?) & Prev/Next ([ / ]) ----------
+  let kbdOverlay = null, kbdOpener = null;
+  function closeKbd() {
+    if (!kbdOverlay || kbdOverlay.hidden) return;
+    kbdOverlay.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (kbdOpener && typeof kbdOpener.focus === 'function') kbdOpener.focus();
+    kbdOpener = null;
+  }
+  function openKbd(opener) {
+    if (!kbdOverlay) {
+      kbdOverlay = document.createElement('div');
+      kbdOverlay.className = 'kbd-overlay';
+      kbdOverlay.hidden = true;
+      kbdOverlay.innerHTML = `
+        <div class="kbd-dialog" role="dialog" aria-modal="true" aria-labelledby="kbd-heading">
+          <div class="fc-top">
+            <span class="fc-title" id="kbd-heading">Keyboard shortcuts</span>
+            <button type="button" class="fc-close" data-kbd-close aria-label="Close shortcuts">✕</button>
+          </div>
+          <dl class="kbd-list">
+            <div><dt>Focus search notes &amp; labs</dt><dd><kbd>/</kbd></dd></div>
+            <div><dt>Close search, drawer, or modal</dt><dd><kbd>Esc</kbd></dd></div>
+            <div><dt>Previous / next chapter</dt><dd><kbd>[</kbd><kbd>]</kbd></dd></div>
+            <div><dt>Open this shortcut guide</dt><dd><kbd>?</kbd></dd></div>
+            <div><dt>Flashcards: flip card</dt><dd><kbd>Space</kbd></dd></div>
+            <div><dt>Flashcards: Got it / Again / Skip</dt><dd><kbd>G</kbd><kbd>A</kbd><kbd>→</kbd></dd></div>
+          </dl>
+        </div>`;
+      document.body.appendChild(kbdOverlay);
+      kbdOverlay.querySelector('[data-kbd-close]').addEventListener('click', closeKbd);
+      kbdOverlay.addEventListener('click', e => { if (e.target === kbdOverlay) closeKbd(); });
+    }
+    kbdOpener = opener || document.activeElement;
+    kbdOverlay.hidden = false;
+    document.body.classList.add('modal-open');
+    kbdOverlay.querySelector('[data-kbd-close]').focus();
+  }
+  document.querySelectorAll('[data-open-shortcuts]').forEach(btn => btn.addEventListener('click', () => openKbd(btn)));
+  document.addEventListener('keydown', e => {
+    if (kbdOverlay && !kbdOverlay.hidden) {
+      if (e.key === 'Escape') { e.preventDefault(); closeKbd(); }
+      return;
+    }
+    const tag = document.activeElement?.tagName || '';
+    if (/input|textarea|select/i.test(tag) || document.activeElement?.isContentEditable || document.body.classList.contains('modal-open')) return;
+    if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      openKbd(document.activeElement);
+    } else if (e.key === '[' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const prev = document.querySelector('[data-nav-prev]');
+      if (prev) prev.click();
+    } else if (e.key === ']' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const next = document.querySelector('[data-nav-next]');
+      if (next) next.click();
+    }
+  });
 
   // ---------- 3. Accessible mobile navigation drawer ----------
   const menu = document.getElementById('menu');
@@ -79,7 +254,7 @@
       }
     });
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 960 && side.classList.contains('open')) setDrawer(false, false);
+      if (window.innerWidth > 900 && side.classList.contains('open')) setDrawer(false, false);
     }, {passive: true});
   }
 
@@ -801,6 +976,9 @@
             <div class="fc-wk">${escH(cur.wkTitle)}</div>
             <div class="fc-q">${cur.q}</div>
             ${flipped ? `<div class="fc-a"><div class="fc-a-lbl">Answer</div>${cur.a}</div>` : '<div class="fc-prompt">Tap card or press Space to reveal answer</div>'}`;
+          cardEl.classList.remove('is-flipping');
+          void cardEl.offsetWidth;
+          cardEl.classList.add('is-flipping');
           actEl.innerHTML = flipped
             ? `<button type="button" class="fc-again" data-fc-again>Again (re-queue)</button><button type="button" class="fc-got" data-fc-got>Got it ✓</button>`
             : `<button type="button" class="fc-flip" data-fc-flip>Reveal answer</button><button type="button" data-fc-skip>Skip →</button>`;
@@ -1002,7 +1180,7 @@
     }
     return loading;
   };
-  const names = {linear: 'Linear Algebra', pure: 'Intro to Pure'};
+  const names = {linear: 'Linear Algebra', pure: 'Intro to Pure', labs: 'Interactive Lab'};
 
   // Map normalised string positions back to original UTF-16 indices so diacritics/dashes highlight cleanly without breaking HTML
   function buildNormMap(raw) {
@@ -1129,13 +1307,20 @@
     } else if (e.key === 'Escape') {
       setOpen(false);
       q.blur();
+      setMobileSearch(false, false);
     }
   });
-  document.addEventListener('click', e => { if (!e.target.closest('.search')) setOpen(false); });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.search') && !e.target.closest('#search-toggle')) {
+      setOpen(false);
+      if (topbar && topbar.classList.contains('search-open') && !q.value.trim()) setMobileSearch(false, false);
+    }
+  });
   document.addEventListener('keydown', e => {
     if (e.key === '/' && document.activeElement !== q && !/input|textarea|select/i.test(document.activeElement?.tagName || '') && !document.body.classList.contains('modal-open')) {
       e.preventDefault();
-      q.focus();
+      if (window.innerWidth <= 900) setMobileSearch(true, true);
+      else q.focus();
     }
   });
 })();

@@ -1,6 +1,7 @@
 {
  "built": "2026-12-06",
- "pages": 31,
+ "pages": 32,
+ "labs": 7,
  "courses": [
   {
    "key": "linear",

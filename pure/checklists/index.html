@@ -4,52 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Checklists for writing proofs · Intro to Pure · G07 revision</title>
+<title>Checklists for writing proofs · Intro to Pure · Bristol Maths Notes</title>
 <meta name="description" content="The proof templates of the unit in one place, and what to check before you call a proof finished. Use these when you mark your own practice.">
 <script>(function(){try{var t=localStorage.getItem('g07:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../../assets/site.css">
+
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <script defer src="../../assets/site.js"></script>
+<script defer src="../../assets/zy-stats.js" data-site="tutorials.zhouyixiaoxiao.com" data-lang="en"></script>
 </head>
 <body class="c-pure" data-root="../../">
+<div class="read-bar" id="read-bar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="topbar">
   <div class="top-in">
-    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">G07</span><span class="brand-txt">Revision notes</span></a>
-    <nav class="top-courses" aria-label="Units"><a class="tc-linear" href="../../linear/">Linear Algebra</a><a class="tc-pure on" href="../">Intro to Pure</a></nav>
-    <div class="search" role="search"><input id="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results" placeholder="Search notes…" autocomplete="off" aria-label="Search the notes"><div id="results" class="results" role="listbox" aria-label="Search results" hidden></div></div>
-    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
-    <button type="button" class="menu" id="menu" aria-controls="side" aria-expanded="false">Topics</button>
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">M1</span><span class="brand-txt">Revision notes</span></a>
+    <nav class="top-courses" aria-label="Units and labs"><a class="tc-linear" href="../../linear/"><span class="nav-full">Linear Algebra</span><span class="nav-short" aria-hidden="true">Linear</span></a><a class="tc-pure on" href="../"><span class="nav-full">Intro to Pure</span><span class="nav-short" aria-hidden="true">Pure</span></a><a class="tc-labs" href="../../labs/">Labs</a></nav>
+    <div class="top-actions">
+      <button type="button" class="icon-btn search-toggle" id="search-toggle" aria-label="Open search" aria-expanded="false" aria-controls="search-wrap"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg></button>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+      <button type="button" class="menu" id="menu" aria-controls="side" aria-expanded="false">Topics</button>
+    </div>
+    <div class="search" id="search-wrap" role="search"><input id="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results" placeholder="Search notes &amp; labs…" autocomplete="off" aria-label="Search the notes"><span class="search-kbd" aria-hidden="true">/</span><div id="results" class="results" role="listbox" aria-label="Search results" hidden></div></div>
   </div>
 </header>
 <div class="layout">
 <div class="side-backdrop" id="side-backdrop" hidden></div><nav class="side" id="side" aria-label="Introduction to Pure Mathematics pages">
     <a class="side-course" href="../">Introduction to Pure Mathematics</a>
     <div class="side-label">Topics, in teaching order</div>
-    <ol class="side-list"><li><a href="../p01-sets/"><span class="wk">1</span>Sets and notation</a></li><li><a href="../p02-logic-proof/"><span class="wk">2</span>Logic and proofs</a></li><li><a href="../p03-integers/"><span class="wk">3</span>Integers and divisibility</a></li><li><a href="../p04-real-numbers/"><span class="wk">4</span>Real numbers and bounds</a></li><li><a href="../p05-functions/"><span class="wk">5</span>Functions and inverses</a></li><li><a href="../p07-cardinality-groups/"><span class="wk">7</span>Cardinality and groups</a></li><li><a href="../p08-permutations-dihedral-subgroups/"><span class="wk">8</span>Dihedral, symmetric, subgroups</a></li><li><a href="../p09-cyclic-homomorphisms-products/"><span class="wk">9</span>Cyclic groups and products</a></li><li><a href="../p10-equivalence-modular/"><span class="wk">10</span>Equivalence and mod n</a></li><li><a href="../p11-lagrange-countability/"><span class="wk">11</span>Lagrange &amp; countability</a></li></ol>
+    <ol class="side-list"><li><a href="../p01-sets/"><span class="wk">1</span><span class="side-txt">Sets and notation</span><span class="side-conf" data-side-conf="pure/p01-sets" title="Topic confidence" aria-hidden="true">◯</span></a></li><li><a href="../p02-logic-proof/"><span class="wk">2</span><span class="side-txt">Logic and proofs</span><span class="side-conf" data-side-conf="pure/p02-logic-proof" title="Topic confidence" aria-hidden="true">◯</span></a></li><li><a href="../p03-integers/"><span class="wk">3</span><span class="side-txt">Integers and divisibility</span><span class="side-conf" data-side-conf="pure/p03-integers" title="Topic confidence" aria-hidden="true">◯</span></a></li><li><a href="../p04-real-numbers/"><span class="wk">4</span><span class="side-txt">Real numbers and bounds</span><span class="side-conf" data-side-conf="pure/p04-real-numbers" title="Topic confidence" aria-hidden="true">◯</span></a></li><li><a href="../p05-functions/"><span class="wk">5</span><span class="side-txt">Functions and inverses</span><span class="side-conf" data-side-conf="pure/p05-functions" title="Topic confidence" aria-hidden="true">◯</span></a></li><li><a href="../p07-cardinality-groups/"><span class="wk">7</span><span class="side-txt">Cardinality and groups</span><span class="side-conf" data-side-conf="pure/p07-cardinality-groups" title="Topic confidence" aria-hidden="true">◯</span></a></li><li><a href="../p08-permutations-dihedral-subgroups/"><span class="wk">8</span><span class="side-txt">Dihedral, symmetric, subgroups</span><span class="side-conf" data-side-conf="pure/p08-permutations-dihedral-subgroups" title="Topic confidence" aria-hidden="true">◯</span></a></li><li><a href="../p09-cyclic-homomorphisms-products/"><span class="wk">9</span><span class="side-txt">Cyclic groups and products</span><span class="side-conf" data-side-conf="pure/p09-cyclic-homomorphisms-products" title="Topic confidence" aria-hidden="true">◯</span></a></li><li><a href="../p10-equivalence-modular/"><span class="wk">10</span><span class="side-txt">Equivalence and mod n</span><span class="side-conf" data-side-conf="pure/p10-equivalence-modular" title="Topic confidence" aria-hidden="true">◯</span></a></li><li><a href="../p11-lagrange-countability/"><span class="wk">11</span><span class="side-txt">Lagrange &amp; countability</span><span class="side-conf" data-side-conf="pure/p11-lagrange-countability" title="Topic confidence" aria-hidden="true">◯</span></a></li></ol>
     <div class="side-label">Pulling it together</div>
-    <ul class="side-list extras"><li><a href="../summary/">Whole-unit summary</a></li><li class="on"><a href="./">Checklists</a></li><li><a href="../mock/">Mixed practice</a></li><li><a href="../plan/">Revision plan</a></li>
-    <li><a href="../../pdf/G07-Intro-to-Pure-revision.pdf">Download the PDF</a></li></ul>
+    <ul class="side-list extras"><li><a href="../summary/"><span class="side-txt">Whole-unit summary</span></a></li><li class="on"><a href="./"><span class="side-txt">Checklists</span></a></li><li><a href="../mock/"><span class="side-txt">Mixed practice</span></a></li><li><a href="../plan/"><span class="side-txt">Revision plan</span></a></li>
+    <li><a href="../../labs/"><span class="side-txt">Interactive visual labs</span></a></li>
+    <li><a href="../../pdf/G07-Intro-to-Pure-revision.pdf"><span class="side-txt">Download A4 PDF</span></a></li></ul>
   </nav>
 <main id="main">
 <article class="page" data-page="pure/checklists" data-kind="checklists" data-course="pure">
 <header class="phead">
-  <div class="eyebrow">Introduction to Pure Mathematics </div>
+  <div class="eyebrow">MATH10027 · Introduction to Pure Mathematics </div>
   <h1>Checklists for writing proofs</h1>
   <p class="lede">The proof templates of the unit in one place, and what to check before you call a proof finished. Use these when you mark your own practice.</p>
+  <div class="title-rule" aria-hidden="true"></div>
   <dl class="pmeta">
     
     
     
   </dl>
   
+  
   <nav class="toc" aria-label="On this page"><span class="toc-lbl">On this page</span><a href="#before-you-write-anything">Before you write anything</a><a href="#proof-templates">Proof templates</a><a href="#exactly-one-and-if-and-only-if">“Exactly one” and “if and only if”</a><a href="#before-you-hand-in">Before you hand in</a></nav>
   <div class="tools"><button type="button" data-reset-checklist>Reset ticks</button><span class="progress" data-chk-progress></span></div>
   
-</header><div class="content"><h2 id="before-you-write-anything"><a class="anchor" href="#before-you-write-anything" aria-hidden="true">#</a>Before you write anything</h2>
+</header>
+<div class="content"><h2 id="before-you-write-anything"><a class="anchor" href="#before-you-write-anything" aria-hidden="true">#</a>Before you write anything</h2>
 <div class="blk blk-checklist" id="checklist-read-the-statement-like-a-marker"><div class="blabel"><span class="bkind">Checklist</span><span class="btitle">Read the statement like a marker</span></div><div class="bbody"><ul>
 <li>Underline the <strong>hypotheses</strong> and the <strong>conclusion</strong>. Write them as “Assume … . Want: … .”</li>
 <li>Unfold every definition in the statement into symbols (e.g. “<span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span> injective” means: for all <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span>).</li>
@@ -123,10 +133,10 @@
 <li>Every non-obvious step cites a definition or a named result.</li>
 <li>The last sentence states exactly what was asked: “Hence <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span> is a bijection.”</li>
 </ul>
-</div></div></div></article><nav class="pn"><a class="prev" href="../summary/"><span>Previous</span>Whole-unit summary</a><a class="next" href="../mock/"><span>Next</span>Mixed practice</a></nav>
+</div></div></div></article><nav class="pn" aria-label="Chapter navigation"><a class="prev" href="../summary/" data-nav-prev><span>Previous</span>Whole-unit summary</a><a class="next" href="../mock/" data-nav-next><span>Next</span>Mixed practice</a></nav>
 <footer class="foot">
-  <p><strong>Unofficial.</strong> Written by your tutor for Group 07 tutorials in MATH10015 &amp; MATH10027 — open to anyone revising either unit. These notes are not official course material. If anything here differs from the lecture notes or anything your lecturers say, the lecturers are right.</p>
-  <p class="foot-meta">Group 07 tutorials · Teaching Block 1, 2026/27 · updated 2026-12-06 · <a href="#" data-print>Print this page</a> · <button type="button" class="foot-link" data-export-progress>Export progress</button> · <button type="button" class="foot-link" data-import-progress>Import progress</button><input type="file" accept="application/json,.json" data-import-file hidden><span class="foot-status" data-backup-status aria-live="polite"></span></p>
+  <p><strong>Unofficial.</strong> Compiled from tutorial notes by Xiaoxiao Zhouyi · SEMT. An unofficial study resource open to all Year 1 MATH10015 &amp; MATH10027 students at the University of Bristol — not official course material. If anything here differs from the lecture notes or anything your lecturers say, the lecturers are right.</p>
+  <p class="foot-meta">University of Bristol · Year 1 MATH10015 &amp; MATH10027 · Teaching Block 1, 2026/27 · updated 2026-12-06 · <a href="#" data-print>Print this page</a> · <button type="button" class="foot-link" data-open-shortcuts>Shortcuts (?)</button> · <button type="button" class="foot-link" data-export-progress>Export progress</button> · <button type="button" class="foot-link" data-import-progress>Import progress</button> · <button type="button" class="foot-link" data-analytics-prefs data-zy-consent>Analytics preferences</button><input type="file" accept="application/json,.json" data-import-file hidden><span class="foot-status" data-backup-status aria-live="polite"></span></p>
 </footer>
 </main>
 </div>

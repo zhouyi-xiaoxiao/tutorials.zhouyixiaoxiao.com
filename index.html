@@ -4,43 +4,170 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Revision notes for Linear Algebra and Introduction to Pure Mathematics</title>
-<meta name="description" content="Everything from this term's Group 07 tutorials, rebuilt for revision: the ideas, worked examples, the mistakes to avoid, and graded practice with full solutions.">
+<title>Revision notes for Linear Algebra and Introduction to Pure Mathematics · Bristol Maths Notes</title>
+<meta name="description" content="Open revision notes and interactive visual labs for all Year 1 MATH10015 &amp; MATH10027 students at the University of Bristol — key ideas, worked examples, common mistakes, and graded practice with full solutions.">
 <script>(function(){try{var t=localStorage.getItem('g07:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="stylesheet" href="./assets/katex/katex.min.css">
 <link rel="stylesheet" href="./assets/site.css">
+
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script defer src="./assets/site.js"></script>
+<script defer src="./assets/zy-stats.js" data-site="tutorials.zhouyixiaoxiao.com" data-lang="en"></script>
 </head>
 <body class="c-home" data-root="./">
+<div class="read-bar" id="read-bar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="topbar">
   <div class="top-in">
-    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">G07</span><span class="brand-txt">Revision notes</span></a>
-    <nav class="top-courses" aria-label="Units"><a class="tc-linear" href="linear/">Linear Algebra</a><a class="tc-pure" href="pure/">Intro to Pure</a></nav>
-    <div class="search" role="search"><input id="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results" placeholder="Search notes…" autocomplete="off" aria-label="Search the notes"><div id="results" class="results" role="listbox" aria-label="Search results" hidden></div></div>
-    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
-    
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">M1</span><span class="brand-txt">Revision notes</span></a>
+    <nav class="top-courses" aria-label="Units and labs"><a class="tc-linear" href="linear/"><span class="nav-full">Linear Algebra</span><span class="nav-short" aria-hidden="true">Linear</span></a><a class="tc-pure" href="pure/"><span class="nav-full">Intro to Pure</span><span class="nav-short" aria-hidden="true">Pure</span></a><a class="tc-labs" href="labs/">Labs</a></nav>
+    <div class="top-actions">
+      <button type="button" class="icon-btn search-toggle" id="search-toggle" aria-label="Open search" aria-expanded="false" aria-controls="search-wrap"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg></button>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+      
+    </div>
+    <div class="search" id="search-wrap" role="search"><input id="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results" placeholder="Search notes &amp; labs…" autocomplete="off" aria-label="Search the notes"><span class="search-kbd" aria-hidden="true">/</span><div id="results" class="results" role="listbox" aria-label="Search results" hidden></div></div>
   </div>
 </header>
 <div class="layout wide">
 
 <main id="main">
-<article class="page home"><header class="hero"><p class="eyebrow">Group 07 · Teaching Block 1, 2026/27</p><h1>Revision notes for Linear Algebra and Introduction to Pure Mathematics</h1><p class="lede">Everything from this term's Group 07 tutorials, rebuilt for revision: the ideas, worked examples, the mistakes to avoid, and graded practice with full solutions.</p></header><div class="units"><a class="unit unit-linear" href="linear/"><span class="unit-code">MATH10015 · Linear Algebra</span><span class="unit-name">Linear Algebra</span><span class="unit-lede">From vectors and row reduction to eigenvalues and unitary diagonalisation: ten topics, each with worked examples and a four-step practice ladder.</span><span class="unit-meta">10 topic pages · 226 exercises with full solutions</span><span class="unit-prog" data-course-progress="linear" data-total="226"></span></a><a class="unit unit-pure" href="pure/"><span class="unit-code">MATH10027 · Introduction to Pure Mathematics</span><span class="unit-name">Introduction to Pure Mathematics</span><span class="unit-lede">From sets, logic and the integers to groups, Lagrange's theorem and countability: ten topics, each with model proofs and a four-step practice ladder.</span><span class="unit-meta">10 topic pages · 226 exercises with full solutions</span><span class="unit-prog" data-course-progress="pure" data-total="226"></span></a></div><div class="content"><h2 id="how-to-use-these-notes"><a class="anchor" href="#how-to-use-these-notes" aria-hidden="true">#</a>How to use these notes</h2>
-<p>These pages collect everything we did in the Group 07 tutorials this term, in both units, and fill the gaps between
-them so that each unit reads as one story. Every topic page has the same shape:</p>
+<article class="page home">
+    <header class="hero">
+      <p class="eyebrow">University of Bristol · Year 1 · MATH10015 &amp; MATH10027</p>
+      <h1>Revision notes for Linear Algebra and Introduction to Pure Mathematics</h1>
+      <p class="lede">Open revision notes and interactive visual labs for all Year 1 MATH10015 &amp; MATH10027 students at the University of Bristol — key ideas, worked examples, common mistakes, and graded practice with full solutions.</p>
+      <p class="hero-note">Compiled from tutorial notes by Xiaoxiao Zhouyi · SEMT · Teaching Block 1, 2026/27</p>
+      <div class="title-rule" aria-hidden="true"></div>
+    </header>
+    <div class="units"><a class="unit unit-linear" href="linear/">
+      <span class="unit-code">MATH10015 · Linear Algebra</span>
+      <span class="unit-name">Linear Algebra</span>
+      <span class="unit-lede">From vectors and row reduction to eigenvalues and unitary diagonalisation: ten topics, each with worked examples and a four-step practice ladder.</span>
+      <span class="unit-meta"><span>10 topics · 226 exercises with solutions</span><span class="unit-go" aria-hidden="true">Open unit →</span></span>
+      <span class="unit-prog" data-course-progress="linear" data-total="226"></span>
+      <span class="mastery-summary" data-course-mastery="linear"></span>
+    </a><a class="unit unit-pure" href="pure/">
+      <span class="unit-code">MATH10027 · Introduction to Pure Mathematics</span>
+      <span class="unit-name">Introduction to Pure Mathematics</span>
+      <span class="unit-lede">From sets, logic and the integers to groups, Lagrange's theorem and countability: ten topics, each with model proofs and a four-step practice ladder.</span>
+      <span class="unit-meta"><span>10 topics · 226 exercises with solutions</span><span class="unit-go" aria-hidden="true">Open unit →</span></span>
+      <span class="unit-prog" data-course-progress="pure" data-total="226"></span>
+      <span class="mastery-summary" data-course-mastery="pure"></span>
+    </a></div>
+    <section class="home-labs" aria-label="Interactive mathematical labs">
+      <div class="home-labs-head">
+        <div>
+          <span class="eyebrow">Interactive Studio · 7 Visual Plates</span>
+          <h2>See the algebra &amp; proofs move</h2>
+          <p>Drag basis vectors, step through exact rational row reduction, inspect eigenlines, roots of unity, Bézout steps, ε–N convergence bands, and bijections.</p>
+        </div>
+        <a class="home-labs-cta" href="labs/">Explore all 7 labs →</a>
+      </div>
+      <div class="home-labs-grid"><a class="hl-card hl-linear" href="labs/#matrix-2d"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <g stroke="var(--cv-minor)" stroke-width="0.7">
+        <line x1="20" y1="0" x2="20" y2="72"/><line x1="40" y1="0" x2="40" y2="72"/><line x1="60" y1="0" x2="60" y2="72"/><line x1="80" y1="0" x2="80" y2="72"/>
+        <line x1="0" y1="18" x2="96" y2="18"/><line x1="0" y1="36" x2="96" y2="36"/><line x1="0" y1="54" x2="96" y2="54"/>
+      </g>
+      <line x1="8" y1="54" x2="88" y2="54" stroke="var(--cv-axis)" stroke-width="1"/>
+      <line x1="24" y1="8" x2="24" y2="66" stroke="var(--cv-axis)" stroke-width="1"/>
+      <polygon points="24,54 64,44 76,18 36,28" fill="var(--cv-det-pos)" fill-opacity="0.2" stroke="var(--cv-det-pos)" stroke-width="1.2"/>
+      <line x1="12" y1="60" x2="86" y2="23" stroke="var(--cv-eigen)" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <line x1="24" y1="54" x2="64" y2="44" stroke="var(--cv-e1)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="64" cy="44" r="2.6" fill="var(--cv-e1)"/>
+      <line x1="24" y1="54" x2="36" y2="28" stroke="var(--cv-e2)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="36" cy="28" r="2.6" fill="var(--cv-e2)"/>
+    </svg><div><span class="hl-card-code">LA · 01</span><span class="hl-card-name">Matrix transformations &amp; eigenlines</span></div></a><a class="hl-card hl-linear" href="labs/#rref-stepper"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <path d="M18 14h-5v44h5M78 14h5v44h-5" fill="none" stroke="var(--cv-axis)" stroke-width="1.6"/>
+      <line x1="63" y1="15" x2="63" y2="57" stroke="var(--cv-major)" stroke-width="1.1" stroke-dasharray="2.5 2"/>
+      <rect x="21" y="18" width="11" height="10" rx="2" fill="var(--cv-det-pos)" fill-opacity="0.22" stroke="var(--cv-det-pos)" stroke-width="1"/>
+      <rect x="36" y="31" width="11" height="10" rx="2" fill="var(--cv-det-pos)" fill-opacity="0.22" stroke="var(--cv-det-pos)" stroke-width="1"/>
+      <rect x="50" y="44" width="11" height="10" rx="2" fill="var(--cv-e2)" fill-opacity="0.22" stroke="var(--cv-e2)" stroke-width="1"/>
+      <g fill="var(--ink)" font-family="ui-monospace,monospace" font-size="8.5" text-anchor="middle" font-weight="600">
+        <text x="26.5" y="26">1</text><text x="41.5" y="26">0</text><text x="55.5" y="26">0</text><text x="71" y="26">2</text>
+        <text x="26.5" y="39">0</text><text x="41.5" y="39">1</text><text x="55.5" y="39">0</text><text x="71" y="39">-1</text>
+        <text x="26.5" y="52">0</text><text x="41.5" y="52">0</text><text x="55.5" y="52">1</text><text x="71" y="52">½</text>
+      </g>
+    </svg><div><span class="hl-card-code">LA · 02</span><span class="hl-card-name">Exact rational RREF stepper</span></div></a><a class="hl-card hl-linear" href="labs/#projection-gs"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <line x1="12" y1="54" x2="86" y2="54" stroke="var(--cv-axis)" stroke-width="1"/>
+      <line x1="18" y1="54" x2="82" y2="38" stroke="var(--cv-e1)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="18" y1="54" x2="48" y2="17" stroke="var(--cv-e2)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="18" y1="54" x2="55" y2="44.8" stroke="var(--cv-det-pos)" stroke-width="3" stroke-linecap="round"/>
+      <line x1="55" y1="44.8" x2="48" y2="17" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+      <path d="M53.5 39.2 L48.2 40.5 L49.6 46.1" fill="none" stroke="var(--ink)" stroke-width="1"/>
+      <circle cx="82" cy="38" r="2.3" fill="var(--cv-e1)"/><circle cx="48" cy="17" r="2.3" fill="var(--cv-e2)"/>
+    </svg><div><span class="hl-card-code">LA · 03</span><span class="hl-card-name">Projection &amp; Gram–Schmidt</span></div></a><a class="hl-card hl-pure" href="labs/#complex-argand"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <line x1="12" y1="36" x2="84" y2="36" stroke="var(--cv-axis)" stroke-width="0.9"/>
+      <line x1="48" y1="6" x2="48" y2="66" stroke="var(--cv-axis)" stroke-width="0.9"/>
+      <circle cx="48" cy="36" r="24" fill="none" stroke="var(--cv-major)" stroke-width="1.2"/>
+      <polygon points="72,36 60,15.2 36,15.2 24,36 36,56.8 60,56.8" fill="var(--cv-root)" fill-opacity="0.14" stroke="var(--cv-root)" stroke-width="1.3"/>
+      <circle cx="60" cy="15.2" r="4.3" fill="none" stroke="var(--cv-root)" stroke-width="1"/>
+      <g fill="var(--cv-root)">
+        <circle cx="72" cy="36" r="2.2"/><circle cx="60" cy="15.2" r="2.2"/><circle cx="36" cy="15.2" r="2.2"/>
+        <circle cx="24" cy="36" r="2.2"/><circle cx="36" cy="56.8" r="2.2"/><circle cx="60" cy="56.8" r="2.2"/>
+      </g>
+    </svg><div><span class="hl-card-code">PM · 01</span><span class="hl-card-name">Argand plane &amp; roots of unity</span></div></a><a class="hl-card hl-pure" href="labs/#euclid-mod"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <circle cx="48" cy="36" r="24" fill="none" stroke="var(--cv-axis)" stroke-width="1"/>
+      <g stroke="var(--cv-root)" stroke-width="1" stroke-opacity="0.65">
+        <line x1="60" y1="15.2" x2="72" y2="36"/><line x1="72" y1="36" x2="36" y2="56.8"/>
+        <line x1="36" y1="56.8" x2="24" y2="36"/><line x1="24" y1="36" x2="60" y2="15.2"/>
+        <line x1="48" y1="12" x2="48" y2="60"/>
+      </g>
+      <g fill="var(--cv-det-pos)">
+        <circle cx="60" cy="15.2" r="2.4"/><circle cx="72" cy="36" r="2.4"/>
+        <circle cx="36" cy="56.8" r="2.4"/><circle cx="24" cy="36" r="2.4"/>
+      </g>
+      <g fill="var(--cv-axis)">
+        <circle cx="48" cy="12" r="2"/><circle cx="48" cy="60" r="2"/>
+        <circle cx="36" cy="15.2" r="2"/><circle cx="60" cy="56.8" r="2"/>
+      </g>
+    </svg><div><span class="hl-card-code">PM · 02</span><span class="hl-card-name">Euclid, Bézout &amp; mod n clock</span></div></a><a class="hl-card hl-pure" href="labs/#epsilon-n"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <rect x="10" y="27" width="78" height="18" fill="var(--cv-eps)" fill-opacity="0.18"/>
+      <line x1="10" y1="27" x2="88" y2="27" stroke="var(--cv-eps)" stroke-width="1" stroke-dasharray="3 2"/>
+      <line x1="10" y1="45" x2="88" y2="45" stroke="var(--cv-eps)" stroke-width="1" stroke-dasharray="3 2"/>
+      <line x1="10" y1="36" x2="88" y2="36" stroke="var(--cv-axis)" stroke-width="0.9"/>
+      <line x1="46" y1="10" x2="46" y2="62" stroke="var(--cv-root)" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <circle cx="18" cy="14" r="2.4" fill="var(--well)" stroke="var(--cv-root)" stroke-width="1.4"/>
+      <circle cx="28" cy="55" r="2.4" fill="var(--well)" stroke="var(--cv-root)" stroke-width="1.4"/>
+      <circle cx="38" cy="22" r="2.4" fill="var(--well)" stroke="var(--cv-root)" stroke-width="1.4"/>
+      <g fill="var(--cv-det-pos)">
+        <circle cx="52" cy="42" r="2.4"/><circle cx="62" cy="31" r="2.4"/>
+        <circle cx="72" cy="39" r="2.4"/><circle cx="82" cy="34" r="2.4"/>
+      </g>
+    </svg><div><span class="hl-card-code">PM · 03</span><span class="hl-card-name">ε–N convergence &amp; supremum</span></div></a><a class="hl-card hl-pure" href="labs/#bijection-logic"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <rect x="16" y="10" width="18" height="52" rx="9" fill="none" stroke="var(--cv-major)" stroke-width="1.2"/>
+      <rect x="62" y="10" width="18" height="52" rx="9" fill="none" stroke="var(--cv-major)" stroke-width="1.2"/>
+      <g stroke="var(--cv-root)" stroke-width="1.4" fill="none">
+        <path d="M29 22 C43 22, 53 36, 67 36"/>
+        <path d="M29 36 C43 36, 53 22, 67 22"/>
+        <path d="M29 50 L67 50"/>
+      </g>
+      <g fill="var(--ink)">
+        <circle cx="25" cy="22" r="2.6"/><circle cx="25" cy="36" r="2.6"/><circle cx="25" cy="50" r="2.6"/>
+        <circle cx="71" cy="22" r="2.6"/><circle cx="71" cy="36" r="2.6"/><circle cx="71" cy="50" r="2.6"/>
+      </g>
+    </svg><div><span class="hl-card-code">PM · 04</span><span class="hl-card-name">Bijection mapper &amp; truth tables</span></div></a></div>
+    </section>
+    <div class="content"><h2 id="how-to-use-these-notes"><a class="anchor" href="#how-to-use-these-notes" aria-hidden="true">#</a>How to use these notes</h2>
+<p>Welcome! Whether you are revising from scratch, filling gaps after a busy week, or sharpening exam technique, these pages are open to <strong>all Year 1 Linear Algebra (MATH10015) and Introduction to Pure Mathematics (MATH10027) students at the University of Bristol</strong>. Compiled from tutorial notes and fleshed out so each unit reads as one connected story, every topic page shares the same shape:</p>
 <ol>
 <li><strong>The big picture</strong> — what the topic is for and what you should be able to do afterwards.</li>
 <li><strong>Key ideas</strong> — definitions and theorems in plain words, each followed by an intuition.</li>
 <li><strong>Worked examples</strong> — every step with its reason, ending with a check.</li>
-<li><strong>Common mistakes</strong> — the slips I saw most often when marking this term, and how to avoid them.</li>
+<li><strong>Common mistakes</strong> — the slips that come up most often when marking, and how to avoid them.</li>
 <li><strong>Practice ladder</strong> — warm-up → standard → exam level → challenge. Each question has a hint and a full solution, hidden until you ask for them.</li>
 <li><strong>Self-test</strong> — six quick questions to do without notes.</li>
 </ol>
-<p>Each unit also has a whole-unit summary, checklists for writing proofs and for checking computations, mixed
-exam-level practice, a two-week revision plan, and a PDF of the whole unit for working on paper.</p>
+<p>Each unit also includes a whole-unit summary with <strong>quick-recall flashcards</strong>, checklists for writing proofs and checking computations, timed mixed exam-level practice with self-marking scorecards, a two-week revision plan, a printable A4 PDF of the whole unit, and <a href="labs/">seven interactive visual labs</a> where you can manipulate matrices, row reduction, projections, complex roots, modular clocks, convergence bands, and bijections directly.</p>
 
 <h2 id="revise-the-way-that-works"><a class="anchor" href="#revise-the-way-that-works" aria-hidden="true">#</a>Revise the way that works</h2>
 <p>Research on learning is unusually clear on a few points, and the site is built around them.</p>
@@ -58,22 +185,19 @@ definition does it use?” This is the single habit that most improves proof wri
 each session.</li>
 <li><strong>Practise under exam conditions</strong> at the end: timed, closed book, then mark yourself honestly.</li>
 </ul>
-<p>Tick <strong>Done</strong> on a question when you can do it without help, or <strong>Flag</strong> it to retry later; your progress stays in this browser only and is not sent
-anywhere (you can export or import a JSON backup from the footer). Press <code>/</code> to search.</p>
+<p>Mark your <strong>confidence</strong> (<code>◯</code> Not started · <code>◐</code> Reviewing · <code>●</code> Confident) at the top of each topic, tick <strong>Done</strong> on any exercise you can solve unaided, or <strong>Flag</strong> it to retry later. All study progress stays strictly inside this browser’s <code>localStorage</code> (you can export or import a JSON backup from the footer). Optional, anonymous first-party visit statistics are off by default unless you accept them. Press <code>/</code> to search or <code>?</code> for keyboard shortcuts.</p>
 
 <h2 id="a-note-on-what-this-is"><a class="anchor" href="#a-note-on-what-this-is" aria-hidden="true">#</a>A note on what this is</h2>
-<p>These are your tutor’s own notes, not official course material. Definitions and theorems are written in my own
-words, so the lecture notes may phrase them differently; where they differ, follow the lecture notes. References
-such as “Section 9.3” point you to the right place in the lecture notes. None of the questions here are taken from
-the problem sheets, quizzes or hand-ins, and nothing here is a prediction of what the exam will contain.</p>
-</div></article>
+<p>Compiled from tutorial notes by Xiaoxiao Zhouyi · SEMT, not official University of Bristol course material. Definitions and theorems are written in plain words, so the lecture notes may phrase them differently; where they differ, follow the lecture notes. References such as “Section 9.3” point you to the right place in the lecture notes. None of the questions here are taken from the problem sheets, quizzes or hand-ins, and nothing here is a prediction of what the exam will contain.</p>
+</div>
+  </article>
 <footer class="foot">
-  <p><strong>Unofficial.</strong> Written by your tutor for Group 07 tutorials in MATH10015 &amp; MATH10027 — open to anyone revising either unit. These notes are not official course material. If anything here differs from the lecture notes or anything your lecturers say, the lecturers are right.</p>
-  <p class="foot-meta">Group 07 tutorials · Teaching Block 1, 2026/27 · updated 2026-12-06 · <a href="#" data-print>Print this page</a> · <button type="button" class="foot-link" data-export-progress>Export progress</button> · <button type="button" class="foot-link" data-import-progress>Import progress</button><input type="file" accept="application/json,.json" data-import-file hidden><span class="foot-status" data-backup-status aria-live="polite"></span></p>
+  <p><strong>Unofficial.</strong> Compiled from tutorial notes by Xiaoxiao Zhouyi · SEMT. An unofficial study resource open to all Year 1 MATH10015 &amp; MATH10027 students at the University of Bristol — not official course material. If anything here differs from the lecture notes or anything your lecturers say, the lecturers are right.</p>
+  <p class="foot-meta">University of Bristol · Year 1 MATH10015 &amp; MATH10027 · Teaching Block 1, 2026/27 · updated 2026-12-06 · <a href="#" data-print>Print this page</a> · <button type="button" class="foot-link" data-open-shortcuts>Shortcuts (?)</button> · <button type="button" class="foot-link" data-export-progress>Export progress</button> · <button type="button" class="foot-link" data-import-progress>Import progress</button> · <button type="button" class="foot-link" data-analytics-prefs data-zy-consent>Analytics preferences</button><input type="file" accept="application/json,.json" data-import-file hidden><span class="foot-status" data-backup-status aria-live="polite"></span></p>
 </footer>
 </main>
 </div>
 <button type="button" class="to-top" id="to-top" aria-label="Back to top" hidden>↑ Top</button>
-<script type="application/json" id="g07-course-meta">{"linear":[{"k":"linear/l01-vectors-complex","ids":["ex-la01-w1","ex-la01-w2","ex-la01-w3","ex-la01-w4","ex-la01-s1","ex-la01-s2","ex-la01-s3","ex-la01-s4","ex-la01-s5","ex-la01-e1","ex-la01-e2","ex-la01-e3","ex-la01-e4","ex-la01-c1","ex-la01-c2","ex-la01-t1","ex-la01-t2","ex-la01-t3","ex-la01-t4","ex-la01-t5","ex-la01-t6"]},{"k":"linear/l02-linear-systems","ids":["ex-la02-w1","ex-la02-w2","ex-la02-w3","ex-la02-w4","ex-la02-s1","ex-la02-s2","ex-la02-s3","ex-la02-s4","ex-la02-s5","ex-la02-e1","ex-la02-e2","ex-la02-e3","ex-la02-e4","ex-la02-c1","ex-la02-c2","ex-la02-t1","ex-la02-t2","ex-la02-t3","ex-la02-t4","ex-la02-t5","ex-la02-t6"]},{"k":"linear/l03-determinants","ids":["ex-la03-w1","ex-la03-w2","ex-la03-w3","ex-la03-w4","ex-la03-s1","ex-la03-s2","ex-la03-s3","ex-la03-s4","ex-la03-s5","ex-la03-e1","ex-la03-e2","ex-la03-e3","ex-la03-e4","ex-la03-c1","ex-la03-c2","ex-la03-t1","ex-la03-t2","ex-la03-t3","ex-la03-t4","ex-la03-t5","ex-la03-t6"]},{"k":"linear/l04-vector-spaces-span","ids":["ex-la04-w1","ex-la04-w2","ex-la04-w3","ex-la04-w4","ex-la04-s1","ex-la04-s2","ex-la04-s3","ex-la04-s4","ex-la04-s5","ex-la04-e1","ex-la04-e2","ex-la04-e3","ex-la04-e4","ex-la04-c1","ex-la04-c2","ex-la04-t1","ex-la04-t2","ex-la04-t3","ex-la04-t4","ex-la04-t5","ex-la04-t6"]},{"k":"linear/l05-independence-basis-dimension","ids":["ex-la05-w1","ex-la05-w2","ex-la05-w3","ex-la05-w4","ex-la05-s1","ex-la05-s2","ex-la05-s3","ex-la05-s4","ex-la05-s5","ex-la05-e1","ex-la05-e2","ex-la05-e3","ex-la05-e4","ex-la05-c1","ex-la05-c2","ex-la05-t1","ex-la05-t2","ex-la05-t3","ex-la05-t4","ex-la05-t5","ex-la05-t6"]},{"k":"linear/l07-linear-maps","ids":["ex-la07-w1","ex-la07-w2","ex-la07-w3","ex-la07-w4","ex-la07-s1","ex-la07-s2","ex-la07-s3","ex-la07-s4","ex-la07-s5","ex-la07-e1","ex-la07-e2","ex-la07-e3","ex-la07-e4","ex-la07-c1","ex-la07-c2","ex-la07-t1","ex-la07-t2","ex-la07-t3","ex-la07-t4","ex-la07-t5","ex-la07-t6"]},{"k":"linear/l08-fields-isomorphism","ids":["ex-la08-w1","ex-la08-w2","ex-la08-w3","ex-la08-w4","ex-la08-s1","ex-la08-s2","ex-la08-s3","ex-la08-s4","ex-la08-s5","ex-la08-e1","ex-la08-e2","ex-la08-e3","ex-la08-e4","ex-la08-c1","ex-la08-c2","ex-la08-t1","ex-la08-t2","ex-la08-t3","ex-la08-t4","ex-la08-t5","ex-la08-t6"]},{"k":"linear/l09-change-of-basis","ids":["ex-la09-w1","ex-la09-w2","ex-la09-w3","ex-la09-w4","ex-la09-s1","ex-la09-s2","ex-la09-s3","ex-la09-s4","ex-la09-s5","ex-la09-e1","ex-la09-e2","ex-la09-e3","ex-la09-e4","ex-la09-c1","ex-la09-c2","ex-la09-t1","ex-la09-t2","ex-la09-t3","ex-la09-t4","ex-la09-t5","ex-la09-t6"]},{"k":"linear/l10-eigen-diagonalisation","ids":["ex-la10-w1","ex-la10-w2","ex-la10-w3","ex-la10-w4","ex-la10-s1","ex-la10-s2","ex-la10-s3","ex-la10-s4","ex-la10-s5","ex-la10-e1","ex-la10-e2","ex-la10-e3","ex-la10-e4","ex-la10-c1","ex-la10-c2","ex-la10-t1","ex-la10-t2","ex-la10-t3","ex-la10-t4","ex-la10-t5","ex-la10-t6"]},{"k":"linear/l11-inner-products-unitary","ids":["ex-la11-w1","ex-la11-w2","ex-la11-w3","ex-la11-w4","ex-la11-s1","ex-la11-s2","ex-la11-s3","ex-la11-s4","ex-la11-s5","ex-la11-e1","ex-la11-e2","ex-la11-e3","ex-la11-e4","ex-la11-c1","ex-la11-c2","ex-la11-t1","ex-la11-t2","ex-la11-t3","ex-la11-t4","ex-la11-t5","ex-la11-t6"]},{"k":"linear/mock","ids":["ex-lam-a1","ex-lam-a2","ex-lam-a3","ex-lam-a4","ex-lam-a5","ex-lam-a6","ex-lam-a7","ex-lam-a8","ex-lam-b1","ex-lam-b2","ex-lam-b3","ex-lam-b4","ex-lam-b5","ex-lam-b6","ex-lam-b7","ex-lam-b8"]}],"pure":[{"k":"pure/p01-sets","ids":["ex-pm01-w1","ex-pm01-w2","ex-pm01-w3","ex-pm01-w4","ex-pm01-s1","ex-pm01-s2","ex-pm01-s3","ex-pm01-s4","ex-pm01-s5","ex-pm01-e1","ex-pm01-e2","ex-pm01-e3","ex-pm01-e4","ex-pm01-c1","ex-pm01-c2","ex-pm01-t1","ex-pm01-t2","ex-pm01-t3","ex-pm01-t4","ex-pm01-t5","ex-pm01-t6"]},{"k":"pure/p02-logic-proof","ids":["ex-pm02-w1","ex-pm02-w2","ex-pm02-w3","ex-pm02-w4","ex-pm02-s1","ex-pm02-s2","ex-pm02-s3","ex-pm02-s4","ex-pm02-s5","ex-pm02-e1","ex-pm02-e2","ex-pm02-e3","ex-pm02-e4","ex-pm02-c1","ex-pm02-c2","ex-pm02-t1","ex-pm02-t2","ex-pm02-t3","ex-pm02-t4","ex-pm02-t5","ex-pm02-t6"]},{"k":"pure/p03-integers","ids":["ex-pm03-w1","ex-pm03-w2","ex-pm03-w3","ex-pm03-w4","ex-pm03-s1","ex-pm03-s2","ex-pm03-s3","ex-pm03-s4","ex-pm03-s5","ex-pm03-e1","ex-pm03-e2","ex-pm03-e3","ex-pm03-e4","ex-pm03-c1","ex-pm03-c2","ex-pm03-t1","ex-pm03-t2","ex-pm03-t3","ex-pm03-t4","ex-pm03-t5","ex-pm03-t6"]},{"k":"pure/p04-real-numbers","ids":["ex-pm04-w1","ex-pm04-w2","ex-pm04-w3","ex-pm04-w4","ex-pm04-s1","ex-pm04-s2","ex-pm04-s3","ex-pm04-s4","ex-pm04-s5","ex-pm04-e1","ex-pm04-e2","ex-pm04-e3","ex-pm04-e4","ex-pm04-c1","ex-pm04-c2","ex-pm04-t1","ex-pm04-t2","ex-pm04-t3","ex-pm04-t4","ex-pm04-t5","ex-pm04-t6"]},{"k":"pure/p05-functions","ids":["ex-pm05-w1","ex-pm05-w2","ex-pm05-w3","ex-pm05-w4","ex-pm05-s1","ex-pm05-s2","ex-pm05-s3","ex-pm05-s4","ex-pm05-s5","ex-pm05-e1","ex-pm05-e2","ex-pm05-e3","ex-pm05-e4","ex-pm05-c1","ex-pm05-c2","ex-pm05-t1","ex-pm05-t2","ex-pm05-t3","ex-pm05-t4","ex-pm05-t5","ex-pm05-t6"]},{"k":"pure/p07-cardinality-groups","ids":["ex-pm07-w1","ex-pm07-w2","ex-pm07-w3","ex-pm07-w4","ex-pm07-s1","ex-pm07-s2","ex-pm07-s3","ex-pm07-s4","ex-pm07-s5","ex-pm07-e1","ex-pm07-e2","ex-pm07-e3","ex-pm07-e4","ex-pm07-c1","ex-pm07-c2","ex-pm07-t1","ex-pm07-t2","ex-pm07-t3","ex-pm07-t4","ex-pm07-t5","ex-pm07-t6"]},{"k":"pure/p08-permutations-dihedral-subgroups","ids":["ex-pm08-w1","ex-pm08-w2","ex-pm08-w3","ex-pm08-w4","ex-pm08-s1","ex-pm08-s2","ex-pm08-s3","ex-pm08-s4","ex-pm08-s5","ex-pm08-e1","ex-pm08-e2","ex-pm08-e3","ex-pm08-e4","ex-pm08-c1","ex-pm08-c2","ex-pm08-t1","ex-pm08-t2","ex-pm08-t3","ex-pm08-t4","ex-pm08-t5","ex-pm08-t6"]},{"k":"pure/p09-cyclic-homomorphisms-products","ids":["ex-pm09-w1","ex-pm09-w2","ex-pm09-w3","ex-pm09-w4","ex-pm09-s1","ex-pm09-s2","ex-pm09-s3","ex-pm09-s4","ex-pm09-s5","ex-pm09-e1","ex-pm09-e2","ex-pm09-e3","ex-pm09-e4","ex-pm09-c1","ex-pm09-c2","ex-pm09-t1","ex-pm09-t2","ex-pm09-t3","ex-pm09-t4","ex-pm09-t5","ex-pm09-t6"]},{"k":"pure/p10-equivalence-modular","ids":["ex-pm10-w1","ex-pm10-w2","ex-pm10-w3","ex-pm10-w4","ex-pm10-s1","ex-pm10-s2","ex-pm10-s3","ex-pm10-s4","ex-pm10-s5","ex-pm10-e1","ex-pm10-e2","ex-pm10-e3","ex-pm10-e4","ex-pm10-c1","ex-pm10-c2","ex-pm10-t1","ex-pm10-t2","ex-pm10-t3","ex-pm10-t4","ex-pm10-t5","ex-pm10-t6"]},{"k":"pure/p11-lagrange-countability","ids":["ex-pm11-w1","ex-pm11-w2","ex-pm11-w3","ex-pm11-w4","ex-pm11-s1","ex-pm11-s2","ex-pm11-s3","ex-pm11-s4","ex-pm11-s5","ex-pm11-e1","ex-pm11-e2","ex-pm11-e3","ex-pm11-e4","ex-pm11-c1","ex-pm11-c2","ex-pm11-t1","ex-pm11-t2","ex-pm11-t3","ex-pm11-t4","ex-pm11-t5","ex-pm11-t6"]},{"k":"pure/mock","ids":["ex-pmm-a1","ex-pmm-a2","ex-pmm-a3","ex-pmm-a4","ex-pmm-a5","ex-pmm-a6","ex-pmm-a7","ex-pmm-a8","ex-pmm-b1","ex-pmm-b2","ex-pmm-b3","ex-pmm-b4","ex-pmm-b5","ex-pmm-b6","ex-pmm-b7","ex-pmm-b8"]}]}</script>
+<script type="application/json" id="g07-course-meta">{"linear":[{"k":"linear/l01-vectors-complex","ids":["ex-la01-w1","ex-la01-w2","ex-la01-w3","ex-la01-w4","ex-la01-s1","ex-la01-s2","ex-la01-s3","ex-la01-s4","ex-la01-s5","ex-la01-e1","ex-la01-e2","ex-la01-e3","ex-la01-e4","ex-la01-c1","ex-la01-c2","ex-la01-t1","ex-la01-t2","ex-la01-t3","ex-la01-t4","ex-la01-t5","ex-la01-t6"]},{"k":"linear/l02-linear-systems","ids":["ex-la02-w1","ex-la02-w2","ex-la02-w3","ex-la02-w4","ex-la02-s1","ex-la02-s2","ex-la02-s3","ex-la02-s4","ex-la02-s5","ex-la02-e1","ex-la02-e2","ex-la02-e3","ex-la02-e4","ex-la02-c1","ex-la02-c2","ex-la02-t1","ex-la02-t2","ex-la02-t3","ex-la02-t4","ex-la02-t5","ex-la02-t6"]},{"k":"linear/l03-determinants","ids":["ex-la03-w1","ex-la03-w2","ex-la03-w3","ex-la03-w4","ex-la03-s1","ex-la03-s2","ex-la03-s3","ex-la03-s4","ex-la03-s5","ex-la03-e1","ex-la03-e2","ex-la03-e3","ex-la03-e4","ex-la03-c1","ex-la03-c2","ex-la03-t1","ex-la03-t2","ex-la03-t3","ex-la03-t4","ex-la03-t5","ex-la03-t6"]},{"k":"linear/l04-vector-spaces-span","ids":["ex-la04-w1","ex-la04-w2","ex-la04-w3","ex-la04-w4","ex-la04-s1","ex-la04-s2","ex-la04-s3","ex-la04-s4","ex-la04-s5","ex-la04-e1","ex-la04-e2","ex-la04-e3","ex-la04-e4","ex-la04-c1","ex-la04-c2","ex-la04-t1","ex-la04-t2","ex-la04-t3","ex-la04-t4","ex-la04-t5","ex-la04-t6"]},{"k":"linear/l05-independence-basis-dimension","ids":["ex-la05-w1","ex-la05-w2","ex-la05-w3","ex-la05-w4","ex-la05-s1","ex-la05-s2","ex-la05-s3","ex-la05-s4","ex-la05-s5","ex-la05-e1","ex-la05-e2","ex-la05-e3","ex-la05-e4","ex-la05-c1","ex-la05-c2","ex-la05-t1","ex-la05-t2","ex-la05-t3","ex-la05-t4","ex-la05-t5","ex-la05-t6"]},{"k":"linear/l07-linear-maps","ids":["ex-la07-w1","ex-la07-w2","ex-la07-w3","ex-la07-w4","ex-la07-s1","ex-la07-s2","ex-la07-s3","ex-la07-s4","ex-la07-s5","ex-la07-e1","ex-la07-e2","ex-la07-e3","ex-la07-e4","ex-la07-c1","ex-la07-c2","ex-la07-t1","ex-la07-t2","ex-la07-t3","ex-la07-t4","ex-la07-t5","ex-la07-t6"]},{"k":"linear/l08-fields-isomorphism","ids":["ex-la08-w1","ex-la08-w2","ex-la08-w3","ex-la08-w4","ex-la08-s1","ex-la08-s2","ex-la08-s3","ex-la08-s4","ex-la08-s5","ex-la08-e1","ex-la08-e2","ex-la08-e3","ex-la08-e4","ex-la08-c1","ex-la08-c2","ex-la08-t1","ex-la08-t2","ex-la08-t3","ex-la08-t4","ex-la08-t5","ex-la08-t6"]},{"k":"linear/l09-change-of-basis","ids":["ex-la09-w1","ex-la09-w2","ex-la09-w3","ex-la09-w4","ex-la09-s1","ex-la09-s2","ex-la09-s3","ex-la09-s4","ex-la09-s5","ex-la09-e1","ex-la09-e2","ex-la09-e3","ex-la09-e4","ex-la09-c1","ex-la09-c2","ex-la09-t1","ex-la09-t2","ex-la09-t3","ex-la09-t4","ex-la09-t5","ex-la09-t6"]},{"k":"linear/l10-eigen-diagonalisation","ids":["ex-la10-w1","ex-la10-w2","ex-la10-w3","ex-la10-w4","ex-la10-s1","ex-la10-s2","ex-la10-s3","ex-la10-s4","ex-la10-s5","ex-la10-e1","ex-la10-e2","ex-la10-e3","ex-la10-e4","ex-la10-c1","ex-la10-c2","ex-la10-t1","ex-la10-t2","ex-la10-t3","ex-la10-t4","ex-la10-t5","ex-la10-t6"]},{"k":"linear/l11-inner-products-unitary","ids":["ex-la11-w1","ex-la11-w2","ex-la11-w3","ex-la11-w4","ex-la11-s1","ex-la11-s2","ex-la11-s3","ex-la11-s4","ex-la11-s5","ex-la11-e1","ex-la11-e2","ex-la11-e3","ex-la11-e4","ex-la11-c1","ex-la11-c2","ex-la11-t1","ex-la11-t2","ex-la11-t3","ex-la11-t4","ex-la11-t5","ex-la11-t6"]},{"k":"linear/mock","ids":["ex-lam-a1","ex-lam-a2","ex-lam-a3","ex-lam-a4","ex-lam-a5","ex-lam-a6","ex-lam-a7","ex-lam-a8","ex-lam-b1","ex-lam-b2","ex-lam-b3","ex-lam-b4","ex-lam-b5","ex-lam-b6","ex-lam-b7","ex-lam-b8"]}],"pure":[{"k":"pure/p01-sets","ids":["ex-pm01-w1","ex-pm01-w2","ex-pm01-w3","ex-pm01-w4","ex-pm01-s1","ex-pm01-s2","ex-pm01-s3","ex-pm01-s4","ex-pm01-s5","ex-pm01-e1","ex-pm01-e2","ex-pm01-e3","ex-pm01-e4","ex-pm01-c1","ex-pm01-c2","ex-pm01-t1","ex-pm01-t2","ex-pm01-t3","ex-pm01-t4","ex-pm01-t5","ex-pm01-t6"]},{"k":"pure/p02-logic-proof","ids":["ex-pm02-w1","ex-pm02-w2","ex-pm02-w3","ex-pm02-w4","ex-pm02-s1","ex-pm02-s2","ex-pm02-s3","ex-pm02-s4","ex-pm02-s5","ex-pm02-e1","ex-pm02-e2","ex-pm02-e3","ex-pm02-e4","ex-pm02-c1","ex-pm02-c2","ex-pm02-t1","ex-pm02-t2","ex-pm02-t3","ex-pm02-t4","ex-pm02-t5","ex-pm02-t6"]},{"k":"pure/p03-integers","ids":["ex-pm03-w1","ex-pm03-w2","ex-pm03-w3","ex-pm03-w4","ex-pm03-s1","ex-pm03-s2","ex-pm03-s3","ex-pm03-s4","ex-pm03-s5","ex-pm03-e1","ex-pm03-e2","ex-pm03-e3","ex-pm03-e4","ex-pm03-c1","ex-pm03-c2","ex-pm03-t1","ex-pm03-t2","ex-pm03-t3","ex-pm03-t4","ex-pm03-t5","ex-pm03-t6"]},{"k":"pure/p04-real-numbers","ids":["ex-pm04-w1","ex-pm04-w2","ex-pm04-w3","ex-pm04-w4","ex-pm04-s1","ex-pm04-s2","ex-pm04-s3","ex-pm04-s4","ex-pm04-s5","ex-pm04-e1","ex-pm04-e2","ex-pm04-e3","ex-pm04-e4","ex-pm04-c1","ex-pm04-c2","ex-pm04-t1","ex-pm04-t2","ex-pm04-t3","ex-pm04-t4","ex-pm04-t5","ex-pm04-t6"]},{"k":"pure/p05-functions","ids":["ex-pm05-w1","ex-pm05-w2","ex-pm05-w3","ex-pm05-w4","ex-pm05-s1","ex-pm05-s2","ex-pm05-s3","ex-pm05-s4","ex-pm05-s5","ex-pm05-e1","ex-pm05-e2","ex-pm05-e3","ex-pm05-e4","ex-pm05-c1","ex-pm05-c2","ex-pm05-t1","ex-pm05-t2","ex-pm05-t3","ex-pm05-t4","ex-pm05-t5","ex-pm05-t6"]},{"k":"pure/p07-cardinality-groups","ids":["ex-pm07-w1","ex-pm07-w2","ex-pm07-w3","ex-pm07-w4","ex-pm07-s1","ex-pm07-s2","ex-pm07-s3","ex-pm07-s4","ex-pm07-s5","ex-pm07-e1","ex-pm07-e2","ex-pm07-e3","ex-pm07-e4","ex-pm07-c1","ex-pm07-c2","ex-pm07-t1","ex-pm07-t2","ex-pm07-t3","ex-pm07-t4","ex-pm07-t5","ex-pm07-t6"]},{"k":"pure/p08-permutations-dihedral-subgroups","ids":["ex-pm08-w1","ex-pm08-w2","ex-pm08-w3","ex-pm08-w4","ex-pm08-s1","ex-pm08-s2","ex-pm08-s3","ex-pm08-s4","ex-pm08-s5","ex-pm08-e1","ex-pm08-e2","ex-pm08-e3","ex-pm08-e4","ex-pm08-c1","ex-pm08-c2","ex-pm08-t1","ex-pm08-t2","ex-pm08-t3","ex-pm08-t4","ex-pm08-t5","ex-pm08-t6"]},{"k":"pure/p09-cyclic-homomorphisms-products","ids":["ex-pm09-w1","ex-pm09-w2","ex-pm09-w3","ex-pm09-w4","ex-pm09-s1","ex-pm09-s2","ex-pm09-s3","ex-pm09-s4","ex-pm09-s5","ex-pm09-e1","ex-pm09-e2","ex-pm09-e3","ex-pm09-e4","ex-pm09-c1","ex-pm09-c2","ex-pm09-t1","ex-pm09-t2","ex-pm09-t3","ex-pm09-t4","ex-pm09-t5","ex-pm09-t6"]},{"k":"pure/p10-equivalence-modular","ids":["ex-pm10-w1","ex-pm10-w2","ex-pm10-w3","ex-pm10-w4","ex-pm10-s1","ex-pm10-s2","ex-pm10-s3","ex-pm10-s4","ex-pm10-s5","ex-pm10-e1","ex-pm10-e2","ex-pm10-e3","ex-pm10-e4","ex-pm10-c1","ex-pm10-c2","ex-pm10-t1","ex-pm10-t2","ex-pm10-t3","ex-pm10-t4","ex-pm10-t5","ex-pm10-t6"]},{"k":"pure/p11-lagrange-countability","ids":["ex-pm11-w1","ex-pm11-w2","ex-pm11-w3","ex-pm11-w4","ex-pm11-s1","ex-pm11-s2","ex-pm11-s3","ex-pm11-s4","ex-pm11-s5","ex-pm11-e1","ex-pm11-e2","ex-pm11-e3","ex-pm11-e4","ex-pm11-c1","ex-pm11-c2","ex-pm11-t1","ex-pm11-t2","ex-pm11-t3","ex-pm11-t4","ex-pm11-t5","ex-pm11-t6"]},{"k":"pure/mock","ids":["ex-pmm-a1","ex-pmm-a2","ex-pmm-a3","ex-pmm-a4","ex-pmm-a5","ex-pmm-a6","ex-pmm-a7","ex-pmm-a8","ex-pmm-b1","ex-pmm-b2","ex-pmm-b3","ex-pmm-b4","ex-pmm-b5","ex-pmm-b6","ex-pmm-b7","ex-pmm-b8"]}]}</script><script type="application/json" id="g07-topic-keys">{"linear":["linear/l01-vectors-complex","linear/l02-linear-systems","linear/l03-determinants","linear/l04-vector-spaces-span","linear/l05-independence-basis-dimension","linear/l07-linear-maps","linear/l08-fields-isomorphism","linear/l09-change-of-basis","linear/l10-eigen-diagonalisation","linear/l11-inner-products-unitary"],"pure":["pure/p01-sets","pure/p02-logic-proof","pure/p03-integers","pure/p04-real-numbers","pure/p05-functions","pure/p07-cardinality-groups","pure/p08-permutations-dihedral-subgroups","pure/p09-cyclic-homomorphisms-products","pure/p10-equivalence-modular","pure/p11-lagrange-countability"]}</script>
 </body>
 </html>
