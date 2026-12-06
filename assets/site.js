@@ -2,6 +2,11 @@
 // Study progress stays strictly inside this browser's localStorage.
 (function () {
   const root = document.body.dataset.root || './';
+  const isZh = () => Boolean(window.G07I18N && window.G07I18N.isZh());
+  const T = (en, zh) => (isZh() ? zh : en);
+  const track = (lbl, url, opts) => { if (window.__zyTrack) window.__zyTrack(lbl, url || '', opts); };
+  const onLang = [];
+  window.addEventListener('g07:langchange', () => onLang.forEach(fn => { try { fn(); } catch (e) {} }));
   const store = {
     get(k) { try { return JSON.parse(localStorage.getItem('g07:' + k) || 'null'); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem('g07:' + k, JSON.stringify(v)); } catch (e) {} },
@@ -40,10 +45,12 @@
   function syncThemeBtn() {
     if (!themeBtn) return;
     const isDark = effectiveTheme() === 'dark';
+    const lbl = isDark ? T('Switch to light mode', '切换浅色模式') : T('Switch to dark mode', '切换深色模式');
     themeBtn.setAttribute('aria-pressed', String(isDark));
-    themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-    themeBtn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    themeBtn.setAttribute('aria-label', lbl);
+    themeBtn.title = lbl;
   }
+  onLang.push(syncThemeBtn);
   if (themeBtn) {
     syncThemeBtn();
     themeBtn.addEventListener('click', () => {
@@ -51,6 +58,7 @@
       document.documentElement.dataset.theme = next;
       try { localStorage.setItem('g07:theme', next); } catch (e) {}
       syncThemeBtn();
+      track('btn:theme', '', {cooldownMs: 300});
       window.dispatchEvent(new CustomEvent('g07:themechange', {detail: {theme: next}}));
     });
     if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', () => {
@@ -82,11 +90,18 @@
     if (!topbar || !searchToggle) return;
     topbar.classList.toggle('search-open', open);
     searchToggle.setAttribute('aria-expanded', String(open));
-    searchToggle.setAttribute('aria-label', open ? 'Close search' : 'Open search');
+    searchToggle.setAttribute('aria-label', open ? T('Close search', '关闭搜索') : T('Open search', '打开搜索'));
     syncTopH();
     const inp = document.getElementById('q');
+    if (open) track('study:search', '', {onceKey: 'study:search'});
     if (open && focusInput && inp) inp.focus();
   }
+  onLang.push(() => {
+    if (searchToggle && topbar) {
+      const open = topbar.classList.contains('search-open');
+      searchToggle.setAttribute('aria-label', open ? T('Close search', '关闭搜索') : T('Open search', '打开搜索'));
+    }
+  });
   if (searchToggle && topbar) {
     searchToggle.addEventListener('click', () => {
       const isOpen = topbar.classList.contains('search-open');
@@ -96,11 +111,12 @@
 
   // ---------- 2d. Topic confidence tracker (◯ Not started · ◐ Reviewing · ● Confident) ----------
   const CONF_STATES = [
-    {val: '', glyph: '◯', label: 'Not started'},
-    {val: 'rev', glyph: '◐', label: 'Reviewing'},
-    {val: 'ok', glyph: '●', label: 'Confident'},
+    {val: '', glyph: '◯', label: 'Not started', zh: '未开始'},
+    {val: 'rev', glyph: '◐', label: 'Reviewing', zh: '复习中'},
+    {val: 'ok', glyph: '●', label: 'Confident', zh: '已掌握'},
   ];
   const confMeta = v => CONF_STATES.find(s => s.val === v) || CONF_STATES[0];
+  const confLabel = m => (isZh() ? m.zh : m.label);
   const getConf = k => {
     const v = store.get('conf:' + k);
     return v === 'rev' || v === 'ok' ? v : '';
@@ -115,13 +131,13 @@
       const m = confMeta(st);
       el.textContent = m.glyph;
       el.dataset.state = st || 'none';
-      el.title = `Confidence: ${m.label}`;
+      el.title = T(`Confidence: ${m.label}`, `掌握程度：${m.zh}`);
     });
     document.querySelectorAll('[data-card-conf]').forEach(el => {
       const st = getConf(el.dataset.cardConf);
       if (!st) { el.textContent = ''; delete el.dataset.state; return; }
       const m = confMeta(st);
-      el.textContent = `${m.glyph} ${m.label}`;
+      el.textContent = `${m.glyph} ${confLabel(m)}`;
       el.dataset.state = st;
     });
     const tkEl = document.getElementById('g07-topic-keys');
@@ -141,9 +157,9 @@
           const pRev = Math.round((rev / keys.length) * 100);
           el.innerHTML =
             `<span class="mastery-counts">` +
-              `<span class="mc-ok">● ${ok} confident</span>` +
-              `<span class="mc-rev">◐ ${rev} reviewing</span>` +
-              `<span class="mc-none">◯ ${none} not started</span>` +
+              `<span class="mc-ok">● ${ok} ${T('confident', '已掌握')}</span>` +
+              `<span class="mc-rev">◐ ${rev} ${T('reviewing', '复习中')}</span>` +
+              `<span class="mc-none">◯ ${none} ${T('not started', '未开始')}</span>` +
             `</span>` +
             `<span class="mastery-bar" aria-hidden="true"><span class="mb-ok" style="width:${pOk}%"></span><span class="mb-rev" style="width:${pRev}%"></span></span>`;
         });
@@ -156,21 +172,24 @@
     const renderConfCtrl = () => {
       const cur = getConf(key);
       confHost.innerHTML =
-        `<span class="conf-lbl" id="conf-lbl">Confidence</span>` +
+        `<span class="conf-lbl" id="conf-lbl">${T('Confidence', '掌握程度')}</span>` +
         `<div class="conf-ctrl" role="radiogroup" aria-labelledby="conf-lbl">` +
-          CONF_STATES.map(s => `<button type="button" role="radio" data-conf="${s.val}" aria-checked="${cur === s.val}"><span class="cg" aria-hidden="true">${s.glyph}</span>${s.label}</button>`).join('') +
+          CONF_STATES.map(s => `<button type="button" role="radio" data-conf="${s.val}" aria-checked="${cur === s.val}"><span class="cg" aria-hidden="true">${s.glyph}</span>${confLabel(s)}</button>`).join('') +
         `</div>`;
       confHost.querySelectorAll('[data-conf]').forEach(btn => {
         btn.addEventListener('click', () => {
           setConf(key, btn.dataset.conf);
           renderConfCtrl();
           syncConfDisplays();
+          track('study:confidence', '', {cooldownMs: 600});
         });
       });
     };
     renderConfCtrl();
+    onLang.push(renderConfCtrl);
   }
   syncConfDisplays();
+  onLang.push(syncConfDisplays);
 
   // ---------- 2e. Keyboard shortcuts modal (?) & Prev/Next ([ / ]) ----------
   let kbdOverlay = null, kbdOpener = null;
@@ -181,35 +200,40 @@
     if (kbdOpener && typeof kbdOpener.focus === 'function') kbdOpener.focus();
     kbdOpener = null;
   }
+  function renderKbdContent() {
+    if (!kbdOverlay) return;
+    kbdOverlay.innerHTML = `
+      <div class="kbd-dialog" role="dialog" aria-modal="true" aria-labelledby="kbd-heading">
+        <div class="fc-top">
+          <span class="fc-title" id="kbd-heading">${T('Keyboard shortcuts', '键盘快捷键')}</span>
+          <button type="button" class="fc-close" data-kbd-close aria-label="${T('Close shortcuts', '关闭快捷键窗口')}">✕</button>
+        </div>
+        <dl class="kbd-list">
+          <div><dt>${T('Focus search notes &amp; labs', '聚焦搜索笔记与实验台')}</dt><dd><kbd>/</kbd></dd></div>
+          <div><dt>${T('Close search, drawer, or modal', '关闭搜索、侧栏或弹窗')}</dt><dd><kbd>Esc</kbd></dd></div>
+          <div><dt>${T('Previous / next chapter', '上一章 / 下一章')}</dt><dd><kbd>[</kbd><kbd>]</kbd></dd></div>
+          <div><dt>${T('Open this shortcut guide', '打开快捷键指南')}</dt><dd><kbd>?</kbd></dd></div>
+          <div><dt>${T('Flashcards: flip card', '闪卡：翻转查看答案')}</dt><dd><kbd>Space</kbd></dd></div>
+          <div><dt>${T('Flashcards: Got it / Again / Skip', '闪卡：已掌握 / 再练一次 / 跳过')}</dt><dd><kbd>G</kbd><kbd>A</kbd><kbd>→</kbd></dd></div>
+        </dl>
+      </div>`;
+    kbdOverlay.querySelector('[data-kbd-close]').addEventListener('click', closeKbd);
+  }
   function openKbd(opener) {
     if (!kbdOverlay) {
       kbdOverlay = document.createElement('div');
       kbdOverlay.className = 'kbd-overlay';
       kbdOverlay.hidden = true;
-      kbdOverlay.innerHTML = `
-        <div class="kbd-dialog" role="dialog" aria-modal="true" aria-labelledby="kbd-heading">
-          <div class="fc-top">
-            <span class="fc-title" id="kbd-heading">Keyboard shortcuts</span>
-            <button type="button" class="fc-close" data-kbd-close aria-label="Close shortcuts">✕</button>
-          </div>
-          <dl class="kbd-list">
-            <div><dt>Focus search notes &amp; labs</dt><dd><kbd>/</kbd></dd></div>
-            <div><dt>Close search, drawer, or modal</dt><dd><kbd>Esc</kbd></dd></div>
-            <div><dt>Previous / next chapter</dt><dd><kbd>[</kbd><kbd>]</kbd></dd></div>
-            <div><dt>Open this shortcut guide</dt><dd><kbd>?</kbd></dd></div>
-            <div><dt>Flashcards: flip card</dt><dd><kbd>Space</kbd></dd></div>
-            <div><dt>Flashcards: Got it / Again / Skip</dt><dd><kbd>G</kbd><kbd>A</kbd><kbd>→</kbd></dd></div>
-          </dl>
-        </div>`;
       document.body.appendChild(kbdOverlay);
-      kbdOverlay.querySelector('[data-kbd-close]').addEventListener('click', closeKbd);
       kbdOverlay.addEventListener('click', e => { if (e.target === kbdOverlay) closeKbd(); });
     }
+    renderKbdContent();
     kbdOpener = opener || document.activeElement;
     kbdOverlay.hidden = false;
     document.body.classList.add('modal-open');
     kbdOverlay.querySelector('[data-kbd-close]').focus();
   }
+  onLang.push(() => { if (kbdOverlay && !kbdOverlay.hidden) renderKbdContent(); });
   document.querySelectorAll('[data-open-shortcuts]').forEach(btn => btn.addEventListener('click', () => openKbd(btn)));
   document.addEventListener('keydown', e => {
     if (kbdOverlay && !kbdOverlay.hidden) {
@@ -336,14 +360,28 @@
   document.querySelectorAll('[data-print]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); window.print(); }));
 
   // ---------- 6. Show/hide all hints, answers, solutions (single rAF batch) ----------
+  const TOGGLE_LABELS = {
+    hint: ['Show all hints', 'Hide all hints', '显示全部提示', '隐藏全部提示'],
+    answer: ['Show all answers', 'Hide all answers', '显示全部答案', '隐藏全部答案'],
+    recall: ['Show all recall answers', 'Hide all recall answers', '显示全部回忆答案', '隐藏全部回忆答案'],
+    solution: ['Show all solutions', 'Hide all solutions', '显示全部解答', '隐藏全部解答'],
+  };
+  function syncToggleBtnText(b) {
+    const kind = b.dataset.toggleKind || b.dataset.toggleAll;
+    const row = TOGGLE_LABELS[kind];
+    const open = b.classList.contains('on');
+    if (row) b.textContent = isZh() ? (open ? row[3] : row[2]) : (open ? row[1] : row[0]);
+  }
   document.querySelectorAll('[data-toggle-all]').forEach(b => {
     const kind = b.dataset.toggleAll;
-    const label = b.textContent;
+    const isRecall = /recall|回忆/i.test(b.textContent || '');
+    b.dataset.toggleKind = (kind === 'answer' && isRecall) ? 'recall' : kind;
     b.setAttribute('aria-pressed', 'false');
+    syncToggleBtnText(b);
     b.addEventListener('click', () => {
       if (document.body.classList.contains('exam-mode')) {
         const notice = document.querySelector('[data-exam-banner]');
-        if (notice) { notice.hidden = false; notice.textContent = 'Turn off Exam mode to reveal hints, answers or solutions.'; }
+        if (notice) { notice.hidden = false; notice.textContent = T('Turn off Exam mode to reveal hints, answers or solutions.', '请先关闭考试模式再查看提示、答案或解答。'); }
         return;
       }
       const ds = document.querySelectorAll('details.reveal.' + kind);
@@ -353,14 +391,17 @@
       bulkToggling = false;
       b.classList.toggle('on', open);
       b.setAttribute('aria-pressed', String(open));
-      b.textContent = open ? label.replace('Show', 'Hide') : label;
+      syncToggleBtnText(b);
       if (open) scheduleFit(document);
     });
   });
+  onLang.push(() => document.querySelectorAll('[data-toggle-all]').forEach(syncToggleBtnText));
 
   // ---------- 7. Exercise 3-state progress (validated) + filter chips ----------
   const pageEl = document.querySelector('[data-page]');
   const TIER_LABELS = {warmup: 'Warm-up', standard: 'Standard', exam: 'Exam level', challenge: 'Challenge', selftest: 'Self-test'};
+  const TIER_LABELS_ZH = {warmup: '热身', standard: '标准', exam: '考试难度', challenge: '挑战', selftest: '自测'};
+  const tierLbl = k => (isZh() ? (TIER_LABELS_ZH[k] || TIER_LABELS[k]) : TIER_LABELS[k]);
   let resetFilterFn = null;
 
   if (pageEl) {
@@ -390,13 +431,19 @@
       let activeTier = 'all';   // 'all' | tier
 
       let emptyMsg = null;
+      const syncEmptyMsg = () => {
+        if (!emptyMsg) return;
+        emptyMsg.innerHTML = isZh()
+          ? '没有符合该筛选条件的习题。<button type="button">显示全部</button>'
+          : 'No exercises match this filter. <button type="button">Show all</button>';
+        emptyMsg.querySelector('button').addEventListener('click', () => { if (resetFilterFn) resetFilterFn(); });
+      };
       const ensureEmptyMsg = () => {
         if (emptyMsg) return emptyMsg;
         emptyMsg = document.createElement('p');
         emptyMsg.className = 'filter-empty';
         emptyMsg.hidden = true;
-        emptyMsg.innerHTML = 'No exercises match this filter. <button type="button">Show all</button>';
-        emptyMsg.querySelector('button').addEventListener('click', () => { if (resetFilterFn) resetFilterFn(); });
+        syncEmptyMsg();
         const content = pageEl.querySelector('.content');
         const firstEx = exs[0];
         if (firstEx && firstEx.parentElement) firstEx.parentElement.insertBefore(emptyMsg, firstEx);
@@ -435,9 +482,9 @@
         if (!filterBar) return;
         const nTodo = exs.length - done.size;
         const statusBtns = [
-          ['all', 'All', exs.length],
-          ['todo', 'To do', nTodo],
-          ['flagged', 'Flagged', flagged.size]
+          ['all', T('All', '全部'), exs.length],
+          ['todo', T('To do', '待完成'), nTodo],
+          ['flagged', T('Flagged', '已标记'), flagged.size]
         ];
         const parts = statusBtns.map(([k, lbl, cnt]) =>
           `<button type="button" data-fs="${k}" class="${activeStatus === k ? 'on' : ''}" aria-pressed="${activeStatus === k}">${lbl} <span class="fc">${cnt}</span></button>`
@@ -447,7 +494,7 @@
           presentTiers.forEach(t => {
             const cnt = exs.filter(e => e.dataset.tier === t).length;
             const on = activeTier === t;
-            parts.push(`<button type="button" data-ft="${t}" class="${on ? 'on' : ''}" aria-pressed="${on}">${TIER_LABELS[t]} <span class="fc">${cnt}</span></button>`);
+            parts.push(`<button type="button" data-ft="${t}" class="${on ? 'on' : ''}" aria-pressed="${on}">${tierLbl(t)} <span class="fc">${cnt}</span></button>`);
           });
         }
         filterBar.innerHTML = parts.join('');
@@ -469,13 +516,15 @@
       }
 
       const updProg = () => {
-        if (prog) prog.textContent = done.size ? `${done.size}/${exs.length} done` : '';
-        if (flagProg) flagProg.textContent = flagged.size ? `⚑ ${flagged.size} flagged` : '';
+        if (prog) prog.textContent = done.size ? T(`${done.size}/${exs.length} done`, `已完成 ${done.size}/${exs.length}`) : '';
+        if (flagProg) flagProg.textContent = flagged.size ? T(`⚑ ${flagged.size} flagged`, `⚑ ${flagged.size} 已标记`) : '';
         store.set(doneKey, [...done]);
         store.set(flagKey, [...flagged]);
         updateFilterChips();
       };
 
+      const flagSyncers = [];
+      const doneSpans = [];
       exs.forEach(ex => {
         const id = ex.id;
         const h = ex.querySelector('header');
@@ -489,11 +538,14 @@
         const syncFlag = () => {
           const on = flagged.has(id);
           flagBtn.setAttribute('aria-pressed', String(on));
-          flagBtn.innerHTML = on ? '<span aria-hidden="true">⚑</span> Flagged' : '<span aria-hidden="true">⚐</span> Flag';
-          flagBtn.title = on ? 'Remove retry flag' : 'Flag for retry';
+          flagBtn.innerHTML = on
+            ? `<span aria-hidden="true">⚑</span> ${T('Flagged', '已标记')}`
+            : `<span aria-hidden="true">⚐</span> ${T('Flag', '标记')}`;
+          flagBtn.title = on ? T('Remove retry flag', '取消重做标记') : T('Flag for retry', '标记留待重做');
           ex.classList.toggle('is-flagged', on);
         };
         syncFlag();
+        flagSyncers.push(syncFlag);
         flagBtn.addEventListener('click', () => {
           flagged.has(id) ? flagged.delete(id) : flagged.add(id);
           syncFlag();
@@ -506,7 +558,10 @@
         const cb = document.createElement('input');
         cb.type = 'checkbox';
         cb.checked = done.has(id);
-        lab.append(cb, document.createTextNode(' Done'));
+        const doneTxt = document.createElement('span');
+        doneTxt.textContent = T('Done', '已完成');
+        doneSpans.push(doneTxt);
+        lab.append(cb, doneTxt);
         ex.classList.toggle('is-done', cb.checked);
         cb.addEventListener('change', () => {
           cb.checked ? done.add(id) : done.delete(id);
@@ -519,6 +574,12 @@
         h.appendChild(actions);
       });
       updProg();
+      onLang.push(() => {
+        flagSyncers.forEach(fn => fn());
+        doneSpans.forEach(sp => { sp.textContent = T('Done', '已完成'); });
+        syncEmptyMsg();
+        updProg();
+      });
 
       // If hash targets an exercise currently filtered out, reveal it
       const ensureHashVisible = () => {
@@ -548,10 +609,11 @@
           const pill = document.createElement('span');
           pill.className = 'goal-prog';
           const syncGoal = () => {
-            pill.textContent = checked.size ? `${checked.size}/${items.length} ticked` : '';
+            pill.textContent = checked.size ? T(`${checked.size}/${items.length} ticked`, `已勾选 ${checked.size}/${items.length}`) : '';
             pill.hidden = !checked.size;
             store.set(gKey, [...checked]);
           };
+          onLang.push(syncGoal);
           introP.appendChild(pill);
           goalUl.classList.add('is-checkable');
           items.forEach((li, i) => {
@@ -589,9 +651,10 @@
       const checked = new Set((store.get(cKey) || []).filter(i => Number.isInteger(i) && i >= 0 && i < allLis.length));
       const cProg = pageEl.querySelector('[data-chk-progress]');
       const syncChk = () => {
-        if (cProg) cProg.textContent = checked.size ? `${checked.size}/${allLis.length} checked` : '';
+        if (cProg) cProg.textContent = checked.size ? T(`${checked.size}/${allLis.length} checked`, `已勾选 ${checked.size}/${allLis.length}`) : '';
         store.set(cKey, [...checked]);
       };
+      onLang.push(syncChk);
       const cbs = [];
       allLis.forEach((li, i) => {
         const cb = document.createElement('input');
@@ -631,9 +694,10 @@
         const checked = new Set((store.get(pKey) || []).filter(i => Number.isInteger(i) && i >= 0 && i < rows.length));
         const pProg = pageEl.querySelector('[data-plan-progress]');
         const syncPlan = () => {
-          if (pProg) pProg.textContent = checked.size ? `${checked.size}/${rows.length} days done` : '';
+          if (pProg) pProg.textContent = checked.size ? T(`${checked.size}/${rows.length} days done`, `已完成 ${checked.size}/${rows.length} 天`) : '';
           store.set(pKey, [...checked]);
         };
+        onLang.push(syncPlan);
         const items = [];
         rows.forEach((tr, i) => {
           const td = tr.querySelector('td');
@@ -677,10 +741,10 @@
       const mKey = 'exammode:' + courseKey;
       const sKey = 'scores:' + courseKey;
       const PRESETS = [
-        {label: '90m', sec: 90 * 60},
-        {label: '2h', sec: 120 * 60},
-        {label: '2h 15m', sec: 135 * 60},
-        {label: '2h 30m', sec: 150 * 60},
+        {label: '90m', zh: '90分', sec: 90 * 60},
+        {label: '2h', zh: '2小时', sec: 120 * 60},
+        {label: '2h 15m', zh: '2h 15m', sec: 135 * 60},
+        {label: '2h 30m', zh: '2h 30m', sec: 150 * 60},
       ];
       const defaultSec = 135 * 60; // 90 marks x 1.5 min/mark
       let st = store.get(tKey) || {preset: defaultSec, rem: defaultSec, running: false, endAt: null};
@@ -704,10 +768,10 @@
           <div class="exam-presets" role="group" aria-label="Timer preset">
             ${PRESETS.map(p => `<button type="button" class="preset${st.preset === p.sec ? ' on' : ''}" data-preset="${p.sec}">${p.label}</button>`).join('')}
           </div>
-          <label class="exam-mode-lbl"><input type="checkbox" data-exam-mode ${examMode ? 'checked' : ''}> Exam mode (hide solutions)</label>
+          <label class="exam-mode-lbl"><input type="checkbox" data-exam-mode ${examMode ? 'checked' : ''}> <span data-em-txt>Exam mode (hide solutions)</span></label>
         </div>
         <div class="exam-bar-sub">
-          <span>Timed sitting helper · 90 marks per set (~1.5 min/mark = 2h 15m). Enter self-marks inside each question header.</span>
+          <span data-em-sub>Timed sitting helper · 90 marks per set (~1.5 min/mark = 2h 15m). Enter self-marks inside each question header.</span>
           <span class="exam-banner" data-exam-banner hidden></span>
         </div>`;
 
@@ -720,16 +784,32 @@
 
       const saveTimer = () => store.set(tKey, st);
       const getRem = () => st.running && st.endAt ? Math.max(0, (st.endAt - Date.now()) / 1000) : st.rem;
+      const syncExamLabels = () => {
+        resetBtn.textContent = T('Reset', '重置');
+        examBar.querySelectorAll('[data-preset]').forEach((b, i) => { b.textContent = isZh() ? PRESETS[i].zh : PRESETS[i].label; });
+        const emTxt = examBar.querySelector('[data-em-txt]');
+        if (emTxt) emTxt.textContent = T('Exam mode (hide solutions)', '考试模式（隐藏解答）');
+        const emSub = examBar.querySelector('[data-em-sub]');
+        if (emSub) emSub.textContent = T(
+          'Timed sitting helper · 90 marks per set (~1.5 min/mark = 2h 15m). Enter self-marks inside each question header.',
+          '限时模考助手 · 每套 90 分（约 1.5 分钟/分 = 2 小时 15 分）。可在每题标题栏填写自评分。'
+        );
+        if (examMode && getRem() > 0) {
+          bannerEl.textContent = T('Exam mode active — hints, answers & solutions hidden.', '已开启考试模式——提示、答案与解答已隐藏。');
+        } else if (getRem() <= 0) {
+          bannerEl.textContent = T('Time is up! Switch off Exam mode to mark your script.', '时间到！请关闭考试模式对照解答自评。');
+        }
+      };
       const renderClock = () => {
         const rem = getRem();
         clockEl.textContent = fmtClock(rem);
         clockEl.classList.toggle('is-done', rem <= 0);
-        startBtn.textContent = st.running ? 'Pause' : (rem < st.preset && rem > 0 ? 'Resume' : 'Start');
+        startBtn.textContent = st.running ? T('Pause', '暂停') : (rem < st.preset && rem > 0 ? T('Resume', '继续') : T('Start', '开始'));
         if (st.running && rem <= 0) {
           st.running = false; st.rem = 0; st.endAt = null;
           clearInterval(tickId); tickId = 0;
           saveTimer();
-          bannerEl.textContent = 'Time is up! Switch off Exam mode to mark your script.';
+          bannerEl.textContent = T('Time is up! Switch off Exam mode to mark your script.', '时间到！请关闭考试模式对照解答自评。');
           bannerEl.hidden = false;
         }
       };
@@ -742,6 +822,7 @@
           if (st.rem <= 0) st.rem = st.preset;
           st.running = true; st.endAt = Date.now() + st.rem * 1000;
           bannerEl.hidden = !examMode;
+          track('study:mock', '', {cooldownMs: 2000});
           startLoop();
         }
         saveTimer(); renderClock();
@@ -774,9 +855,9 @@
           document.querySelectorAll('[data-toggle-all]').forEach(b => {
             b.classList.remove('on');
             b.setAttribute('aria-pressed', 'false');
-            b.textContent = b.textContent.replace('Hide', 'Show');
+            syncToggleBtnText(b);
           });
-          bannerEl.textContent = 'Exam mode active — hints, answers & solutions hidden.';
+          bannerEl.textContent = T('Exam mode active — hints, answers & solutions hidden.', '已开启考试模式——提示、答案与解答已隐藏。');
           bannerEl.hidden = false;
         } else if (getRem() > 0) {
           bannerEl.hidden = true;
@@ -784,8 +865,10 @@
       };
       modeCb.addEventListener('change', () => applyExamMode(modeCb.checked));
       applyExamMode(examMode);
+      syncExamLabels();
       if (st.running) startLoop();
       renderClock();
+      onLang.push(() => { syncExamLabels(); renderClock(); });
 
       // Self-marking inputs & per-set scorecards
       const scores = store.get(sKey) || {};
@@ -823,12 +906,14 @@
         const fmt = n => Number.isInteger(n) ? String(n) : n.toFixed(1);
         const pct = maxTot ? Math.round((sum / maxTot) * 100) : 0;
         if (pillEl) {
-          pillEl.textContent = entered ? `Set ${setName} score: ${fmt(sum)} / ${maxTot} (${pct}% · ${entered}/${items.length} marked)` : `Set ${setName} · ${maxTot} marks total`;
+          pillEl.textContent = entered
+            ? T(`Set ${setName} score: ${fmt(sum)} / ${maxTot} (${pct}% · ${entered}/${items.length} marked)`, `${setName} 卷得分：${fmt(sum)} / ${maxTot}（${pct}% · 已评 ${entered}/${items.length} 题）`)
+            : T(`Set ${setName} · ${maxTot} marks total`, `${setName} 卷 · 满分 ${maxTot} 分`);
         }
         if (cardEl) {
           cardEl.innerHTML = `
             <div class="scorecard-head">
-              <span class="scorecard-title">Set ${setName} self-marking scorecard</span>
+              <span class="scorecard-title">${T(`Set ${setName} self-marking scorecard`, `${setName} 卷自评记分卡`)}</span>
               <span class="scorecard-total">${entered ? `${fmt(sum)} / ${maxTot} (${pct}%)` : `— / ${maxTot}`}</span>
             </div>
             <div class="scorecard-grid">
@@ -839,8 +924,8 @@
               }).join('')}
             </div>
             <div class="scorecard-foot">
-              <span>${entered} of ${items.length} questions marked (saved in this browser)</span>
-              ${entered ? `<button type="button" data-clear-set="${setName}">Clear Set ${setName} scores</button>` : ''}
+              <span>${T(`${entered} of ${items.length} questions marked (saved in this browser)`, `已自评 ${entered} / ${items.length} 题（仅保存在本地浏览器）`)}</span>
+              ${entered ? `<button type="button" data-clear-set="${setName}">${T(`Clear Set ${setName} scores`, `清空 ${setName} 卷分数`)}</button>` : ''}
             </div>`;
           const clr = cardEl.querySelector('[data-clear-set]');
           if (clr) clr.addEventListener('click', () => {
@@ -877,6 +962,7 @@
               }
             }
             store.set(sKey, scores);
+            track('study:mock', '', {onceKey: 'study:mock:score:' + setName});
             renderScorecard(setName, items, pillEl, cardEl);
           });
           x.inp.addEventListener('blur', () => {
@@ -884,6 +970,7 @@
           });
         });
         renderScorecard(setName, items, pillEl, cardEl);
+        onLang.push(() => renderScorecard(setName, items, pillEl, cardEl));
       });
     }
 
@@ -909,7 +996,7 @@
       if (!cards.length) {
         fcBtn.hidden = true;
       } else {
-        fcBtn.textContent = `Practice flashcards (${cards.length})`;
+        fcBtn.textContent = T(`Practice flashcards (${cards.length})`, `开始闪卡自测 (${cards.length})`);
         const overlay = document.createElement('div');
         overlay.className = 'fc-overlay';
         overlay.hidden = true;
@@ -928,7 +1015,7 @@
             <div class="fc-bar"><span data-fc-bar></span></div>
             <div class="fc-card" data-fc-card tabindex="0" role="button" aria-label="Flip flashcard"></div>
             <div class="fc-actions" data-fc-actions></div>
-            <div class="fc-keys">Shortcuts: Space to flip · G = Got it · A = Again · → next · Esc to close</div>
+            <div class="fc-keys" data-fc-keys>Shortcuts: Space to flip · G = Got it · A = Again · → next · Esc to close</div>
           </div>`;
         document.body.appendChild(overlay);
 
@@ -940,6 +1027,27 @@
         const barEl = overlay.querySelector('[data-fc-bar]');
         const cardEl = overlay.querySelector('[data-fc-card]');
         const actEl = overlay.querySelector('[data-fc-actions]');
+
+        const syncFcChrome = () => {
+          fcBtn.textContent = T(`Practice flashcards (${cards.length})`, `开始闪卡自测 (${cards.length})`);
+          overlay.querySelector('#fc-heading').textContent = T('Quick recall flashcards', '快速回忆闪卡');
+          shufBtn.textContent = T('Shuffle', '打乱顺序');
+          closeBtn.setAttribute('aria-label', T('Close flashcards', '关闭闪卡'));
+          const optAll = selWk.querySelector('option[value="all"]');
+          if (optAll) optAll.textContent = T(`All weeks (${cards.length})`, `全部教学周 (${cards.length})`);
+          weeks.forEach(w => {
+            const o = selWk.querySelector(`option[value="${w.replace(/"/g, '\\"')}"]`);
+            if (!o) return;
+            const n = cards.filter(c => c.wk === w).length;
+            const m = w.match(/^Week\s+(\d+)/i);
+            o.textContent = isZh() && m ? `第 ${m[1]} 周 (${n})` : `${w} (${n})`;
+          });
+          overlay.querySelector('[data-fc-keys]').textContent = T(
+            'Shortcuts: Space to flip · G = Got it · A = Again · → next · Esc to close',
+            '快捷键：Space 翻转 · G 已掌握 · A 再练一次 · → 下一张 · Esc 关闭'
+          );
+        };
+        syncFcChrome();
 
         let deck = [], missed = [], totalStart = 0, gotCount = 0, againCount = 0, flipped = false;
         const shuffleArr = arr => {
@@ -963,26 +1071,29 @@
         const renderCard = () => {
           const pct = totalStart ? Math.min(100, Math.round((gotCount / totalStart) * 100)) : 0;
           barEl.style.width = pct + '%';
-          tallyEl.textContent = `${gotCount} got it · ${againCount} again`;
+          tallyEl.textContent = T(`${gotCount} got it · ${againCount} again`, `${gotCount} 已掌握 · ${againCount} 再练一次`);
           if (!deck.length) {
-            posEl.textContent = `Done (${totalStart} cards)`;
-            cardEl.innerHTML = `<div class="fc-wk">Session complete</div><p class="fc-q">You worked through all ${totalStart} recall cards${missed.length ? ` (${missed.length} marked “Again” along the way)` : ' without missing one'}.</p>`;
-            actEl.innerHTML = `${missed.length ? '<button type="button" class="fc-again" data-fc-review>Review missed</button>' : ''}<button type="button" class="fc-flip" data-fc-restart>Restart shuffled</button><button type="button" data-fc-done>Close</button>`;
+            posEl.textContent = T(`Done (${totalStart} cards)`, `已完成（共 ${totalStart} 张）`);
+            cardEl.innerHTML = `<div class="fc-wk">${T('Session complete', '本轮完成')}</div><p class="fc-q">${isZh()
+              ? `你已完成全部 ${totalStart} 张回忆闪卡${missed.length ? `（其中 ${missed.length} 张曾标记“再练一次”）` : '，全部一次通过！'}`
+              : `You worked through all ${totalStart} recall cards${missed.length ? ` (${missed.length} marked “Again” along the way)` : ' without missing one'}.`}</p>`;
+            actEl.innerHTML = `${missed.length ? `<button type="button" class="fc-again" data-fc-review>${T('Review missed', '复习错题')}</button>` : ''}<button type="button" class="fc-flip" data-fc-restart>${T('Restart shuffled', '重新打乱')}</button><button type="button" data-fc-done>${T('Close', '关闭')}</button>`;
             return;
           }
           const cur = deck[0];
-          posEl.textContent = `${deck.length} left of ${totalStart}`;
+          posEl.textContent = T(`${deck.length} left of ${totalStart}`, `剩余 ${deck.length} / ${totalStart} 张`);
           cardEl.innerHTML = `
             <div class="fc-wk">${escH(cur.wkTitle)}</div>
             <div class="fc-q">${cur.q}</div>
-            ${flipped ? `<div class="fc-a"><div class="fc-a-lbl">Answer</div>${cur.a}</div>` : '<div class="fc-prompt">Tap card or press Space to reveal answer</div>'}`;
+            ${flipped ? `<div class="fc-a"><div class="fc-a-lbl">${T('Answer', '参考答案')}</div>${cur.a}</div>` : `<div class="fc-prompt">${T('Tap card or press Space to reveal answer', '点击卡片或按空格键翻转看答案')}</div>`}`;
           cardEl.classList.remove('is-flipping');
           void cardEl.offsetWidth;
           cardEl.classList.add('is-flipping');
           actEl.innerHTML = flipped
-            ? `<button type="button" class="fc-again" data-fc-again>Again (re-queue)</button><button type="button" class="fc-got" data-fc-got>Got it ✓</button>`
-            : `<button type="button" class="fc-flip" data-fc-flip>Reveal answer</button><button type="button" data-fc-skip>Skip →</button>`;
+            ? `<button type="button" class="fc-again" data-fc-again>${T('Again (re-queue)', '再练一次')}</button><button type="button" class="fc-got" data-fc-got>${T('Got it ✓', '已掌握 ✓')}</button>`
+            : `<button type="button" class="fc-flip" data-fc-flip>${T('Reveal answer', '翻转看答案')}</button><button type="button" data-fc-skip>${T('Skip →', '下一张 →')}</button>`;
         };
+        onLang.push(() => { syncFcChrome(); if (!overlay.hidden) renderCard(); });
         const markGot = () => { if (!deck.length) return; deck.shift(); gotCount++; flipped = false; renderCard(); };
         const markAgain = () => {
           if (!deck.length) return;
@@ -1009,11 +1120,11 @@
         overlay.addEventListener('click', e => { if (e.target === overlay) closeFc(); });
         selWk.addEventListener('change', () => startDeck(currentPool(), true));
         shufBtn.addEventListener('click', () => startDeck(currentPool(), true));
-        cardEl.addEventListener('click', () => { if (deck.length) { flipped = !flipped; renderCard(); } });
+        cardEl.addEventListener('click', () => { if (deck.length) { flipped = !flipped; if (flipped) track('study:flashcard', '', {onceKey: 'study:flashcard'}); renderCard(); } });
         actEl.addEventListener('click', e => {
           const b = e.target.closest('button');
           if (!b) return;
-          if ('fcFlip' in b.dataset) { flipped = true; renderCard(); }
+          if ('fcFlip' in b.dataset) { flipped = true; track('study:flashcard', '', {onceKey: 'study:flashcard'}); renderCard(); }
           else if ('fcGot' in b.dataset) markGot();
           else if ('fcAgain' in b.dataset) markAgain();
           else if ('fcSkip' in b.dataset) skipCard();
@@ -1024,7 +1135,7 @@
         document.addEventListener('keydown', e => {
           if (overlay.hidden) return;
           if (e.key === 'Escape') { e.preventDefault(); closeFc(); }
-          else if (e.key === ' ' && document.activeElement !== selWk) { e.preventDefault(); if (deck.length) { flipped = !flipped; renderCard(); } }
+          else if (e.key === ' ' && document.activeElement !== selWk) { e.preventDefault(); if (deck.length) { flipped = !flipped; if (flipped) track('study:flashcard', '', {onceKey: 'study:flashcard'}); renderCard(); } }
           else if ((e.key === 'g' || e.key === 'G') && flipped) { e.preventDefault(); markGot(); }
           else if ((e.key === 'a' || e.key === 'A') && flipped) { e.preventDefault(); markAgain(); }
           else if (e.key === 'ArrowRight' && document.activeElement !== selWk) { e.preventDefault(); flipped ? markGot() : skipCard(); }
@@ -1034,55 +1145,66 @@
   }
 
   // ---------- 11. Validated card & course progress bars (/ and /<course>/) ----------
-  document.querySelectorAll('[data-progress-for]').forEach(el => {
-    const key = el.dataset.progressFor;
-    const total = parseInt(el.dataset.total || '0', 10);
-    const valid = el.dataset.ids ? new Set(el.dataset.ids.split(',').filter(Boolean)) : null;
-    const rawD = store.get('done:' + key) || [];
-    const rawF = store.get('flag:' + key) || [];
-    const d = (Array.isArray(rawD) ? (valid ? rawD.filter(id => valid.has(id)) : rawD) : []).length;
-    const f = (Array.isArray(rawF) ? (valid ? rawF.filter(id => valid.has(id)) : rawF) : []).length;
-    if (d || f) {
-      const parts = [];
-      parts.push(`${d} of ${total} done`);
-      if (f) parts.push(`⚑ ${f} flagged`);
-      el.textContent = parts.join(' · ');
-    }
-    const bar = el.parentElement && el.parentElement.querySelector('.card-bar > span');
-    if (bar && total > 0 && d > 0) {
-      bar.style.width = Math.min(100, Math.round((d / total) * 100)) + '%';
-    }
-  });
+  function syncCardAndCourseProgress() {
+    document.querySelectorAll('[data-progress-for]').forEach(el => {
+      const key = el.dataset.progressFor;
+      const total = parseInt(el.dataset.total || '0', 10);
+      const isExam = el.dataset.exKind === 'exam';
+      const valid = el.dataset.ids ? new Set(el.dataset.ids.split(',').filter(Boolean)) : null;
+      const rawD = store.get('done:' + key) || [];
+      const rawF = store.get('flag:' + key) || [];
+      const d = (Array.isArray(rawD) ? (valid ? rawD.filter(id => valid.has(id)) : rawD) : []).length;
+      const f = (Array.isArray(rawF) ? (valid ? rawF.filter(id => valid.has(id)) : rawF) : []).length;
+      if (d || f) {
+        const parts = [];
+        parts.push(T(`${d} of ${total} done`, `已完成 ${d} / ${total}`));
+        if (f) parts.push(T(`⚑ ${f} flagged`, `⚑ ${f} 已标记`));
+        el.textContent = parts.join(' · ');
+      } else {
+        el.textContent = isExam
+          ? T(`${total} exam-level questions`, `${total} 道考试难度综合题`)
+          : T(`${total} exercises`, `${total} 道习题`);
+      }
+      const bar = el.parentElement && el.parentElement.querySelector('.card-bar > span');
+      if (bar && total > 0 && d > 0) {
+        bar.style.width = Math.min(100, Math.round((d / total) * 100)) + '%';
+      }
+    });
 
-  const metaEl = document.getElementById('g07-course-meta');
-  if (metaEl) {
-    let meta = null;
-    try { meta = JSON.parse(metaEl.textContent || 'null'); } catch (e) {}
-    if (meta) {
-      document.querySelectorAll('[data-course-progress]').forEach(el => {
-        const cKey = el.dataset.courseProgress;
-        const pages = meta[cKey] || [];
-        let total = 0, doneCount = 0, flagCount = 0;
-        pages.forEach(p => {
-          const valid = new Set(p.ids || []);
-          total += valid.size;
-          const rawD = store.get('done:' + p.k);
-          const rawF = store.get('flag:' + p.k);
-          if (Array.isArray(rawD)) doneCount += rawD.filter(id => valid.has(id)).length;
-          if (Array.isArray(rawF)) flagCount += rawF.filter(id => valid.has(id)).length;
-        });
-        if (!total) return;
-        const pct = Math.min(100, Math.round((doneCount / total) * 100));
-        if (el.classList.contains('unit-prog')) {
-          if (doneCount || flagCount) {
-            el.innerHTML = `<span>${doneCount} / ${total} done (${pct}%)${flagCount ? ` · ⚑ ${flagCount} flagged` : ''}</span><span class="unit-prog-bar"><span style="width:${pct}%"></span></span>`;
+    const metaEl = document.getElementById('g07-course-meta');
+    if (metaEl) {
+      let meta = null;
+      try { meta = JSON.parse(metaEl.textContent || 'null'); } catch (e) {}
+      if (meta) {
+        document.querySelectorAll('[data-course-progress]').forEach(el => {
+          const cKey = el.dataset.courseProgress;
+          const pages = meta[cKey] || [];
+          let total = 0, doneCount = 0, flagCount = 0;
+          pages.forEach(p => {
+            const valid = new Set(p.ids || []);
+            total += valid.size;
+            const rawD = store.get('done:' + p.k);
+            const rawF = store.get('flag:' + p.k);
+            if (Array.isArray(rawD)) doneCount += rawD.filter(id => valid.has(id)).length;
+            if (Array.isArray(rawF)) flagCount += rawF.filter(id => valid.has(id)).length;
+          });
+          if (!total) return;
+          const pct = Math.min(100, Math.round((doneCount / total) * 100));
+          if (el.classList.contains('unit-prog')) {
+            if (doneCount || flagCount) {
+              el.innerHTML = `<span>${T(`${doneCount} / ${total} done (${pct}%)`, `已完成 ${doneCount} / ${total}（${pct}%）`)}${flagCount ? T(` · ⚑ ${flagCount} flagged`, ` · ⚑ ${flagCount} 已标记`) : ''}</span><span class="unit-prog-bar"><span style="width:${pct}%"></span></span>`;
+            }
+          } else {
+            el.innerHTML = `<div class="course-prog-row"><span>${isZh()
+              ? `已完成 <strong>${doneCount} / ${total}</strong> 道习题（${pct}%）${flagCount ? ` · ⚑ ${flagCount} 已标记` : ''}`
+              : `<strong>${doneCount} / ${total}</strong> exercises done (${pct}%)${flagCount ? ` · ⚑ ${flagCount} flagged` : ''}`}</span></div><div class="course-prog-bar"><span style="width:${pct}%"></span></div>`;
           }
-        } else {
-          el.innerHTML = `<div class="course-prog-row"><span><strong>${doneCount} / ${total}</strong> exercises done (${pct}%)${flagCount ? ` · ⚑ ${flagCount} flagged` : ''}</span></div><div class="course-prog-bar"><span style="width:${pct}%"></span></div>`;
-        }
-      });
+        });
+      }
     }
   }
+  syncCardAndCourseProgress();
+  onLang.push(syncCardAndCourseProgress);
 
   // ---------- 12. Export / Import local progress JSON ----------
   const expBtn = document.querySelector('[data-export-progress]');
@@ -1113,9 +1235,9 @@
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-        sayStatus(n ? `Exported ${n} saved item${n === 1 ? '' : 's'}.` : 'Exported empty backup.');
+        sayStatus(n ? T(`Exported ${n} saved item${n === 1 ? '' : 's'}.`, `已导出 ${n} 项学习记录。`) : T('Exported empty backup.', '已导出空备份。'));
       } catch (e) {
-        sayStatus('Could not export progress.');
+        sayStatus(T('Could not export progress.', '无法导出进度。'));
       }
     });
   }
@@ -1124,21 +1246,21 @@
     impFile.addEventListener('change', () => {
       const f = impFile.files && impFile.files[0];
       if (!f) return;
-      if (f.size > 1024 * 1024) { sayStatus('Backup file too large.'); return; }
+      if (f.size > 1024 * 1024) { sayStatus(T('Backup file too large.', '备份文件过大。')); return; }
       const reader = new FileReader();
       reader.onload = () => {
         try {
           const data = JSON.parse(String(reader.result || ''));
           if (!data || typeof data !== 'object' || typeof data.keys !== 'object' || Array.isArray(data.keys)) {
-            sayStatus('Invalid backup file.'); return;
+            sayStatus(T('Invalid backup file.', '备份文件格式无效。')); return;
           }
           const entries = Object.entries(data.keys).filter(([k, v]) => typeof k === 'string' && k.startsWith('g07:') && typeof v === 'string');
-          if (entries.length > 300) { sayStatus('Backup file has too many keys.'); return; }
+          if (entries.length > 300) { sayStatus(T('Backup file has too many keys.', '备份文件包含过多条目。')); return; }
           entries.forEach(([k, v]) => localStorage.setItem(k, v));
-          sayStatus(`Imported ${entries.length} item${entries.length === 1 ? '' : 's'} — reloading…`);
+          sayStatus(T(`Imported ${entries.length} item${entries.length === 1 ? '' : 's'} — reloading…`, `已导入 ${entries.length} 项记录，正在刷新…`));
           setTimeout(() => location.reload(), 600);
         } catch (e) {
-          sayStatus('Could not read JSON backup.');
+          sayStatus(T('Could not read JSON backup.', '无法读取 JSON 备份文件。'));
         }
       };
       reader.readAsText(f);
@@ -1180,7 +1302,11 @@
     }
     return loading;
   };
-  const names = {linear: 'Linear Algebra', pure: 'Intro to Pure', labs: 'Interactive Lab'};
+  const courseLabel = c => ({
+    linear: T('Linear Algebra', '线性代数'),
+    pure: T('Intro to Pure', '纯数学入门'),
+    labs: T('Interactive Lab', '交互实验台'),
+  }[c] || '');
 
   // Map normalised string positions back to original UTF-16 indices so diacritics/dashes highlight cleanly without breaking HTML
   function buildNormMap(raw) {
@@ -1257,42 +1383,59 @@
   }
   let seq = 0;
   function run() {
-    const v = normSearch(q.value).trim();
-    if (v.length < 2) { setOpen(false); return; }
+    const rawQ = q.value.trim();
+    const v = normSearch(rawQ);
+    const hasCjk = /[\u4e00-\u9fff]/.test(rawQ);
+    if (!hasCjk && v.length < 2) { setOpen(false); return; }
+    if (hasCjk && rawQ.length < 1) { setOpen(false); return; }
     const mySeq = ++seq;
     load().then(ix => {
       if (mySeq !== seq) return;
-      const terms = v.split(/\s+/).filter(Boolean);
+      const zhAliases = hasCjk && window.G07I18N ? window.G07I18N.zhSearchTerms(rawQ) : [];
+      const terms = hasCjk ? [] : v.split(/\s+/).filter(Boolean);
       const compact = v.replace(/\s+/g, '');
       const hits = [];
       for (const e of ix) {
-        if (!terms.every(t => e.nl.includes(t))) continue;
         let s = 0;
-        if (e.idl && e.idl === compact) s += 120;
-        else if (e.idl && e.idl.startsWith(compact)) s += 60;
-        if (e.tl.includes(v)) s += 18;
-        for (const t of terms) {
-          if (e.tl.includes(t)) s += 6;
-          s += Math.min(5, e.nl.split(t).length - 1);
+        if (hasCjk) {
+          if (!zhAliases.length) continue;
+          let matched = 0;
+          for (const a of zhAliases) {
+            const na = normSearch(a);
+            if (!na) continue;
+            if (e.tl.includes(na)) { s += 20; matched++; }
+            else if (e.nl.includes(na)) { s += 6; matched++; }
+          }
+          if (!matched) continue;
+        } else {
+          if (!terms.every(t => e.nl.includes(t))) continue;
+          if (e.idl && e.idl === compact) s += 120;
+          else if (e.idl && e.idl.startsWith(compact)) s += 60;
+          if (e.tl.includes(v)) s += 18;
+          for (const t of terms) {
+            if (e.tl.includes(t)) s += 6;
+            s += Math.min(5, e.nl.split(t).length - 1);
+          }
         }
         if (!e.id && e.k) s += 2; // slight boost to named definitions/theorems for concept queries
         hits.push([s, e]);
       }
       hits.sort((a, b) => b[0] - a[0]);
       const top = hits.slice(0, 14);
+      const hiTerms = hasCjk ? zhAliases.map(a => normSearch(a)).filter(Boolean) : terms;
       box.innerHTML = top.length
-        ? top.map(([, e], i) => `<a id="sr-${i}" role="option" aria-selected="false" href="${root}${escH(e.u)}"><span class="r-where"><span>${escH(names[e.c] || '')} · ${escH(e.p)}</span>${e.k ? `<span class="r-kind">${escH(e.k)}</span>` : ''}</span><span class="r-t">${highlightPlain(e.t, terms)}</span><span class="r-x">${snippet(e.x, terms)}</span></a>`).join('')
-        : '<div class="none" role="status">No matches. Try a shorter word, e.g. “kernel”, “coset”, or “LA10-E1”.</div>';
+        ? top.map(([, e], i) => `<a id="sr-${i}" role="option" aria-selected="false" href="${root}${escH(e.u)}"><span class="r-where"><span>${escH(courseLabel(e.c))} · ${escH(e.p)}</span>${e.k ? `<span class="r-kind">${escH(e.k)}</span>` : ''}</span><span class="r-t">${highlightPlain(e.t, hiTerms)}</span><span class="r-x">${snippet(e.x, hiTerms)}</span></a>`).join('')
+        : `<div class="none" role="status">${T('No matches. Try a shorter word, e.g. “kernel”, “coset”, or “LA10-E1”.', '未找到匹配项。试试更短的关键词，如 “kernel”、“特征值”、“陪集” 或 “LA10-E1”。')}</div>`;
       sel = -1;
       setOpen(true);
     }).catch(() => {
       if (mySeq !== seq) return;
-      box.innerHTML = '<div class="none" role="status">Search index could not be loaded (check connection or try reloading).</div>';
+      box.innerHTML = `<div class="none" role="status">${T('Search index could not be loaded (check connection or try reloading).', '无法加载搜索索引，请检查网络或刷新重试。')}</div>`;
       setOpen(true);
     });
   }
   q.addEventListener('input', run);
-  q.addEventListener('focus', () => { load().catch(() => {}); if (q.value.trim().length > 1) run(); });
+  q.addEventListener('focus', () => { track('study:search', '', {onceKey: 'study:search'}); load().catch(() => {}); if (q.value.trim().length > 1 || /[\u4e00-\u9fff]/.test(q.value)) run(); });
   q.addEventListener('keydown', e => {
     const as = [...box.querySelectorAll('a[role="option"]')];
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {

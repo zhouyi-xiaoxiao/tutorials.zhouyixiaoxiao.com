@@ -6,25 +6,27 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Revision notes for Linear Algebra and Introduction to Pure Mathematics · Bristol Maths Notes</title>
 <meta name="description" content="Open revision notes and interactive visual labs for all Year 1 MATH10015 &amp; MATH10027 students at the University of Bristol — key ideas, worked examples, common mistakes, and graded practice with full solutions.">
-<script>(function(){try{var t=localStorage.getItem('g07:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('g07:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get('lang');var lg=q==='zh'||q==='en'?q:localStorage.getItem('g07:lang');if(lg==='zh'||lg==='en'){document.documentElement.dataset.lang=lg;if(lg==='zh')document.documentElement.lang='zh-CN';if(q==='zh'||q==='en')localStorage.setItem('g07:lang',lg);}}catch(e){}})();</script>
 <link rel="stylesheet" href="./assets/katex/katex.min.css">
 <link rel="stylesheet" href="./assets/site.css">
+<script defer src="./assets/i18n.js"></script>
+<script defer src="./assets/site.js"></script>
 
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<script defer src="./assets/site.js"></script>
-<script defer src="./assets/zy-stats.js" data-site="tutorials.zhouyixiaoxiao.com" data-lang="en"></script>
+<script defer src="./assets/zy-stats.js" data-site="tutorials.zhouyixiaoxiao.com"></script>
 </head>
-<body class="c-home" data-root="./">
+<body class="c-home" data-root="./" data-built="2026-12-06">
 <div class="read-bar" id="read-bar" aria-hidden="true"><span></span></div>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 <header class="top" id="topbar">
   <div class="top-in">
-    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">M1</span><span class="brand-txt">Revision notes</span></a>
-    <nav class="top-courses" aria-label="Units and labs"><a class="tc-linear" href="linear/"><span class="nav-full">Linear Algebra</span><span class="nav-short" aria-hidden="true">Linear</span></a><a class="tc-pure" href="pure/"><span class="nav-full">Intro to Pure</span><span class="nav-short" aria-hidden="true">Pure</span></a><a class="tc-labs" href="labs/">Labs</a></nav>
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">M1</span><span class="brand-txt" data-i18n="brand">Revision notes</span></a>
+    <nav class="top-courses" aria-label="Units and labs"><a class="tc-linear" data-nav-key="linear" href="linear/"><span class="nav-full">Linear Algebra</span><span class="nav-short" aria-hidden="true">Linear</span></a><a class="tc-pure" data-nav-key="pure" href="pure/"><span class="nav-full">Intro to Pure</span><span class="nav-short" aria-hidden="true">Pure</span></a><a class="tc-labs" data-nav-key="labs" href="labs/"><span class="nav-full">Labs</span><span class="nav-short" aria-hidden="true">Labs</span></a></nav>
     <div class="top-actions">
       <button type="button" class="icon-btn search-toggle" id="search-toggle" aria-label="Open search" aria-expanded="false" aria-controls="search-wrap"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg></button>
+      <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language to Chinese" title="切换到中文"><span class="lang-full">中文</span><span class="lang-short" aria-hidden="true">中</span></button>
       <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
       
     </div>
@@ -34,39 +36,43 @@
 <div class="layout wide">
 
 <main id="main">
+<div class="zh-study-bar" id="zh-study-bar" hidden>
+  <p>为贴合布大英文闭卷考试并确保严谨性，定理证明与 452 道习题正文保留英文原表述；界面、全部 7 个交互实验台、章节导览及核心数学术语均已中文化。</p>
+  <button type="button" class="zh-glossary-btn" data-open-glossary>中英术语表</button>
+</div>
 <article class="page home">
     <header class="hero">
-      <p class="eyebrow">University of Bristol · Year 1 · MATH10015 &amp; MATH10027</p>
-      <h1>Revision notes for Linear Algebra and Introduction to Pure Mathematics</h1>
-      <p class="lede">Open revision notes and interactive visual labs for all Year 1 MATH10015 &amp; MATH10027 students at the University of Bristol — key ideas, worked examples, common mistakes, and graded practice with full solutions.</p>
-      <p class="hero-note">Compiled from tutorial notes by Xiaoxiao Zhouyi · SEMT · Teaching Block 1, 2026/27</p>
+      <p class="eyebrow" data-i18n="home-eyebrow">University of Bristol · Year 1 · MATH10015 &amp; MATH10027</p>
+      <h1 data-i18n="home-title">Revision notes for Linear Algebra and Introduction to Pure Mathematics</h1>
+      <p class="lede" data-i18n="home-tagline">Open revision notes and interactive visual labs for all Year 1 MATH10015 &amp; MATH10027 students at the University of Bristol — key ideas, worked examples, common mistakes, and graded practice with full solutions.</p>
+      <p class="hero-note" data-i18n="home-byline">Compiled from tutorial notes by <a href="https://zhouyixiaoxiao.com/" data-href-en="https://zhouyixiaoxiao.com/" data-href-zh="https://zhouyixiaoxiao.com/zh/" target="_blank" rel="noopener" data-zy-track="out:personal-site">Xiaoxiao Zhouyi</a> · SEMT · Teaching Block 1, 2026/27</p>
       <div class="title-rule" aria-hidden="true"></div>
     </header>
-    <div class="units"><a class="unit unit-linear" href="linear/">
+    <div class="units"><a class="unit unit-linear" data-unit-key="linear" data-topics="10" data-total="226" href="linear/">
       <span class="unit-code">MATH10015 · Linear Algebra</span>
       <span class="unit-name">Linear Algebra</span>
       <span class="unit-lede">From vectors and row reduction to eigenvalues and unitary diagonalisation: ten topics, each with worked examples and a four-step practice ladder.</span>
-      <span class="unit-meta"><span>10 topics · 226 exercises with solutions</span><span class="unit-go" aria-hidden="true">Open unit →</span></span>
+      <span class="unit-meta"><span class="unit-count">10 topics · 226 exercises with solutions</span><span class="unit-go" aria-hidden="true">Open unit →</span></span>
       <span class="unit-prog" data-course-progress="linear" data-total="226"></span>
       <span class="mastery-summary" data-course-mastery="linear"></span>
-    </a><a class="unit unit-pure" href="pure/">
+    </a><a class="unit unit-pure" data-unit-key="pure" data-topics="10" data-total="226" href="pure/">
       <span class="unit-code">MATH10027 · Introduction to Pure Mathematics</span>
       <span class="unit-name">Introduction to Pure Mathematics</span>
       <span class="unit-lede">From sets, logic and the integers to groups, Lagrange's theorem and countability: ten topics, each with model proofs and a four-step practice ladder.</span>
-      <span class="unit-meta"><span>10 topics · 226 exercises with solutions</span><span class="unit-go" aria-hidden="true">Open unit →</span></span>
+      <span class="unit-meta"><span class="unit-count">10 topics · 226 exercises with solutions</span><span class="unit-go" aria-hidden="true">Open unit →</span></span>
       <span class="unit-prog" data-course-progress="pure" data-total="226"></span>
       <span class="mastery-summary" data-course-mastery="pure"></span>
     </a></div>
     <section class="home-labs" aria-label="Interactive mathematical labs">
       <div class="home-labs-head">
         <div>
-          <span class="eyebrow">Interactive Studio · 7 Visual Plates</span>
-          <h2>See the algebra &amp; proofs move</h2>
-          <p>Drag basis vectors, step through exact rational row reduction, inspect eigenlines, roots of unity, Bézout steps, ε–N convergence bands, and bijections.</p>
+          <span class="eyebrow" data-i18n="hl-eyebrow">Interactive Studio · 7 Visual Plates</span>
+          <h2 data-i18n="hl-title">See the algebra &amp; proofs move</h2>
+          <p data-i18n="hl-desc">Drag basis vectors, step through exact rational row reduction, inspect eigenlines, roots of unity, Bézout steps, ε–N convergence bands, and bijections.</p>
         </div>
-        <a class="home-labs-cta" href="labs/">Explore all 7 labs →</a>
+        <a class="home-labs-cta" href="labs/" data-i18n="hl-cta">Explore all 7 labs →</a>
       </div>
-      <div class="home-labs-grid"><a class="hl-card hl-linear" href="labs/#matrix-2d"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <div class="home-labs-grid"><a class="hl-card hl-linear" data-lab-id="matrix-2d" data-zy-track="lab:matrix-2d" href="labs/#matrix-2d"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
       <rect width="96" height="72" rx="4" fill="var(--well)"/>
       <g stroke="var(--cv-minor)" stroke-width="0.7">
         <line x1="20" y1="0" x2="20" y2="72"/><line x1="40" y1="0" x2="40" y2="72"/><line x1="60" y1="0" x2="60" y2="72"/><line x1="80" y1="0" x2="80" y2="72"/>
@@ -80,7 +86,7 @@
       <circle cx="64" cy="44" r="2.6" fill="var(--cv-e1)"/>
       <line x1="24" y1="54" x2="36" y2="28" stroke="var(--cv-e2)" stroke-width="2.2" stroke-linecap="round"/>
       <circle cx="36" cy="28" r="2.6" fill="var(--cv-e2)"/>
-    </svg><div><span class="hl-card-code">LA · 01</span><span class="hl-card-name">Matrix transformations &amp; eigenlines</span></div></a><a class="hl-card hl-linear" href="labs/#rref-stepper"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+    </svg><div><span class="hl-card-code">LA · 01</span><span class="hl-card-name">Matrix transformations &amp; eigenlines</span></div></a><a class="hl-card hl-linear" data-lab-id="rref-stepper" data-zy-track="lab:rref-stepper" href="labs/#rref-stepper"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
       <rect width="96" height="72" rx="4" fill="var(--well)"/>
       <path d="M18 14h-5v44h5M78 14h5v44h-5" fill="none" stroke="var(--cv-axis)" stroke-width="1.6"/>
       <line x1="63" y1="15" x2="63" y2="57" stroke="var(--cv-major)" stroke-width="1.1" stroke-dasharray="2.5 2"/>
@@ -92,7 +98,7 @@
         <text x="26.5" y="39">0</text><text x="41.5" y="39">1</text><text x="55.5" y="39">0</text><text x="71" y="39">-1</text>
         <text x="26.5" y="52">0</text><text x="41.5" y="52">0</text><text x="55.5" y="52">1</text><text x="71" y="52">½</text>
       </g>
-    </svg><div><span class="hl-card-code">LA · 02</span><span class="hl-card-name">Exact rational RREF stepper</span></div></a><a class="hl-card hl-linear" href="labs/#projection-gs"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+    </svg><div><span class="hl-card-code">LA · 02</span><span class="hl-card-name">Exact rational RREF stepper</span></div></a><a class="hl-card hl-linear" data-lab-id="projection-gs" data-zy-track="lab:projection-gs" href="labs/#projection-gs"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
       <rect width="96" height="72" rx="4" fill="var(--well)"/>
       <line x1="12" y1="54" x2="86" y2="54" stroke="var(--cv-axis)" stroke-width="1"/>
       <line x1="18" y1="54" x2="82" y2="38" stroke="var(--cv-e1)" stroke-width="2" stroke-linecap="round"/>
@@ -101,7 +107,7 @@
       <line x1="55" y1="44.8" x2="48" y2="17" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 2.5"/>
       <path d="M53.5 39.2 L48.2 40.5 L49.6 46.1" fill="none" stroke="var(--ink)" stroke-width="1"/>
       <circle cx="82" cy="38" r="2.3" fill="var(--cv-e1)"/><circle cx="48" cy="17" r="2.3" fill="var(--cv-e2)"/>
-    </svg><div><span class="hl-card-code">LA · 03</span><span class="hl-card-name">Projection &amp; Gram–Schmidt</span></div></a><a class="hl-card hl-pure" href="labs/#complex-argand"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+    </svg><div><span class="hl-card-code">LA · 03</span><span class="hl-card-name">Projection &amp; Gram–Schmidt</span></div></a><a class="hl-card hl-pure" data-lab-id="complex-argand" data-zy-track="lab:complex-argand" href="labs/#complex-argand"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
       <rect width="96" height="72" rx="4" fill="var(--well)"/>
       <line x1="12" y1="36" x2="84" y2="36" stroke="var(--cv-axis)" stroke-width="0.9"/>
       <line x1="48" y1="6" x2="48" y2="66" stroke="var(--cv-axis)" stroke-width="0.9"/>
@@ -112,7 +118,7 @@
         <circle cx="72" cy="36" r="2.2"/><circle cx="60" cy="15.2" r="2.2"/><circle cx="36" cy="15.2" r="2.2"/>
         <circle cx="24" cy="36" r="2.2"/><circle cx="36" cy="56.8" r="2.2"/><circle cx="60" cy="56.8" r="2.2"/>
       </g>
-    </svg><div><span class="hl-card-code">PM · 01</span><span class="hl-card-name">Argand plane &amp; roots of unity</span></div></a><a class="hl-card hl-pure" href="labs/#euclid-mod"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+    </svg><div><span class="hl-card-code">PM · 01</span><span class="hl-card-name">Argand plane &amp; roots of unity</span></div></a><a class="hl-card hl-pure" data-lab-id="euclid-mod" data-zy-track="lab:euclid-mod" href="labs/#euclid-mod"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
       <rect width="96" height="72" rx="4" fill="var(--well)"/>
       <circle cx="48" cy="36" r="24" fill="none" stroke="var(--cv-axis)" stroke-width="1"/>
       <g stroke="var(--cv-root)" stroke-width="1" stroke-opacity="0.65">
@@ -128,7 +134,7 @@
         <circle cx="48" cy="12" r="2"/><circle cx="48" cy="60" r="2"/>
         <circle cx="36" cy="15.2" r="2"/><circle cx="60" cy="56.8" r="2"/>
       </g>
-    </svg><div><span class="hl-card-code">PM · 02</span><span class="hl-card-name">Euclid, Bézout &amp; mod n clock</span></div></a><a class="hl-card hl-pure" href="labs/#epsilon-n"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+    </svg><div><span class="hl-card-code">PM · 02</span><span class="hl-card-name">Euclid, Bézout &amp; mod n clock</span></div></a><a class="hl-card hl-pure" data-lab-id="epsilon-n" data-zy-track="lab:epsilon-n" href="labs/#epsilon-n"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
       <rect width="96" height="72" rx="4" fill="var(--well)"/>
       <rect x="10" y="27" width="78" height="18" fill="var(--cv-eps)" fill-opacity="0.18"/>
       <line x1="10" y1="27" x2="88" y2="27" stroke="var(--cv-eps)" stroke-width="1" stroke-dasharray="3 2"/>
@@ -142,7 +148,7 @@
         <circle cx="52" cy="42" r="2.4"/><circle cx="62" cy="31" r="2.4"/>
         <circle cx="72" cy="39" r="2.4"/><circle cx="82" cy="34" r="2.4"/>
       </g>
-    </svg><div><span class="hl-card-code">PM · 03</span><span class="hl-card-name">ε–N convergence &amp; supremum</span></div></a><a class="hl-card hl-pure" href="labs/#bijection-logic"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+    </svg><div><span class="hl-card-code">PM · 03</span><span class="hl-card-name">ε–N convergence &amp; supremum</span></div></a><a class="hl-card hl-pure" data-lab-id="bijection-logic" data-zy-track="lab:bijection-logic" href="labs/#bijection-logic"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
       <rect width="96" height="72" rx="4" fill="var(--well)"/>
       <rect x="16" y="10" width="18" height="52" rx="9" fill="none" stroke="var(--cv-major)" stroke-width="1.2"/>
       <rect x="62" y="10" width="18" height="52" rx="9" fill="none" stroke="var(--cv-major)" stroke-width="1.2"/>
@@ -157,7 +163,7 @@
       </g>
     </svg><div><span class="hl-card-code">PM · 04</span><span class="hl-card-name">Bijection mapper &amp; truth tables</span></div></a></div>
     </section>
-    <div class="content"><h2 id="how-to-use-these-notes"><a class="anchor" href="#how-to-use-these-notes" aria-hidden="true">#</a>How to use these notes</h2>
+    <div class="content" data-home-prose><h2 id="how-to-use-these-notes"><a class="anchor" href="#how-to-use-these-notes" aria-hidden="true">#</a>How to use these notes</h2>
 <p>Welcome! Whether you are revising from scratch, filling gaps after a busy week, or sharpening exam technique, these pages are open to <strong>all Year 1 Linear Algebra (MATH10015) and Introduction to Pure Mathematics (MATH10027) students at the University of Bristol</strong>. Compiled from tutorial notes and fleshed out so each unit reads as one connected story, every topic page shares the same shape:</p>
 <ol>
 <li><strong>The big picture</strong> — what the topic is for and what you should be able to do afterwards.</li>
@@ -185,15 +191,50 @@ definition does it use?” This is the single habit that most improves proof wri
 each session.</li>
 <li><strong>Practise under exam conditions</strong> at the end: timed, closed book, then mark yourself honestly.</li>
 </ul>
-<p>Mark your <strong>confidence</strong> (<code>◯</code> Not started · <code>◐</code> Reviewing · <code>●</code> Confident) at the top of each topic, tick <strong>Done</strong> on any exercise you can solve unaided, or <strong>Flag</strong> it to retry later. All study progress stays strictly inside this browser’s <code>localStorage</code> (you can export or import a JSON backup from the footer). Optional, anonymous first-party visit statistics are off by default unless you accept them. Press <code>/</code> to search or <code>?</code> for keyboard shortcuts.</p>
+<p>Mark your <strong>confidence</strong> (<code>◯</code> Not started · <code>◐</code> Reviewing · <code>●</code> Confident) at the top of each topic, tick <strong>Done</strong> on any exercise you can solve unaided, or <strong>Flag</strong> it to retry later. All study progress stays strictly inside this browser’s <code>localStorage</code> (you can export or import a JSON backup from the footer). Anonymous, cookieless first-party visit statistics run automatically without tracking cookies or raw IP addresses (you can opt out anytime via <strong>Analytics</strong> in the footer). Press <code>/</code> to search or <code>?</code> for keyboard shortcuts.</p>
 
 <h2 id="a-note-on-what-this-is"><a class="anchor" href="#a-note-on-what-this-is" aria-hidden="true">#</a>A note on what this is</h2>
 <p>Compiled from tutorial notes by Xiaoxiao Zhouyi · SEMT, not official University of Bristol course material. Definitions and theorems are written in plain words, so the lecture notes may phrase them differently; where they differ, follow the lecture notes. References such as “Section 9.3” point you to the right place in the lecture notes. None of the questions here are taken from the problem sheets, quizzes or hand-ins, and nothing here is a prediction of what the exam will contain.</p>
 </div>
+    <section class="author-plate" aria-label="About the author and more sites">
+      <div class="author-head">
+        <div>
+          <span class="eyebrow" data-i18n="author-kicker">About the author &amp; more sites</span>
+          <h2 class="author-name"><a href="https://zhouyixiaoxiao.com/" data-href-en="https://zhouyixiaoxiao.com/" data-href-zh="https://zhouyixiaoxiao.com/zh/" target="_blank" rel="noopener" data-zy-track="out:personal-site">Xiaoxiao Zhouyi</a> <span class="author-zh" aria-hidden="true">· 周易潇潇</span></h2>
+          <p class="author-bio" data-i18n="author-bio">PhD researcher, School of Engineering Mathematics and Technology (SEMT), University of Bristol — first-passage times of random walks and evaluation of AI agents.</p>
+        </div>
+      </div>
+      <div class="author-pills" role="list" aria-label="Author profile links">
+        <a role="listitem" class="apill apill-primary" href="https://zhouyixiaoxiao.com/" data-href-en="https://zhouyixiaoxiao.com/" data-href-zh="https://zhouyixiaoxiao.com/zh/" target="_blank" rel="noopener" data-zy-track="out:personal-site"><span data-i18n="ap-site">Personal site</span> <span class="apill-sub">zhouyixiaoxiao.com</span></a>
+        <a role="listitem" class="apill" href="https://www.linkedin.com/in/zhouyixiaoxiao/" target="_blank" rel="noopener" data-zy-track="out:linkedin">LinkedIn</a>
+        <a role="listitem" class="apill" href="https://github.com/zhouyi-xiaoxiao" target="_blank" rel="noopener" data-zy-track="out:github">GitHub</a>
+        <a role="listitem" class="apill" href="https://x.com/xiaoxiaozhouyi" target="_blank" rel="noopener" data-zy-track="out:x">X (@xiaoxiaozhouyi)</a>
+        <a role="listitem" class="apill" href="https://research-information.bris.ac.uk/en/persons/xiaoxiao-zhouyi/" target="_blank" rel="noopener" data-zy-track="out:bristol-pure">Bristol Pure</a>
+      </div>
+      <div class="author-sites">
+        <a class="asite" href="https://github.com/zhouyi-xiaoxiao/revision-notes-kit" target="_blank" rel="noopener" data-zy-track="out:revision-notes-kit">
+          <span class="asite-tag" data-i18n="as-kit-tag">Open-source template</span>
+          <strong class="asite-title">revision-notes-kit</strong>
+          <span class="asite-desc" data-i18n="as-kit-desc">Static site &amp; A4 KaTeX PDF generator behind these revision notes.</span>
+        </a>
+        <a class="asite" href="https://fusion.zhouyixiaoxiao.com/" target="_blank" rel="noopener" data-zy-track="out:fusion">
+          <span class="asite-tag" data-i18n="as-fus-tag">Interactive research</span>
+          <strong class="asite-title">fusion.zhouyixiaoxiao.com</strong>
+          <span class="asite-desc" data-i18n="as-fus-desc">NeurIPS 2026 Fusion Equilibrium Challenge — solo 2nd place.</span>
+        </a>
+        <a class="asite" href="https://ime.zhouyixiaoxiao.com/" target="_blank" rel="noopener" data-zy-track="out:ime">
+          <span class="asite-tag" data-i18n="as-ime-tag">UKAIRS 2026 study</span>
+          <strong class="asite-title">ime.zhouyixiaoxiao.com</strong>
+          <span class="asite-desc" data-i18n="as-ime-desc">IME-Bench · instructing coding agents in pinyin without Chinese characters.</span>
+        </a>
+      </div>
+    </section>
   </article>
 <footer class="foot">
-  <p><strong>Unofficial.</strong> Compiled from tutorial notes by Xiaoxiao Zhouyi · SEMT. An unofficial study resource open to all Year 1 MATH10015 &amp; MATH10027 students at the University of Bristol — not official course material. If anything here differs from the lecture notes or anything your lecturers say, the lecturers are right.</p>
-  <p class="foot-meta">University of Bristol · Year 1 MATH10015 &amp; MATH10027 · Teaching Block 1, 2026/27 · updated 2026-12-06 · <a href="#" data-print>Print this page</a> · <button type="button" class="foot-link" data-open-shortcuts>Shortcuts (?)</button> · <button type="button" class="foot-link" data-export-progress>Export progress</button> · <button type="button" class="foot-link" data-import-progress>Import progress</button> · <button type="button" class="foot-link" data-analytics-prefs data-zy-consent>Analytics preferences</button><input type="file" accept="application/json,.json" data-import-file hidden><span class="foot-status" data-backup-status aria-live="polite"></span></p>
+  <p class="foot-disc"><strong data-i18n="unofficial">Unofficial.</strong> <span data-i18n="disclaimer">Compiled from tutorial notes by <a href="https://zhouyixiaoxiao.com/" data-href-en="https://zhouyixiaoxiao.com/" data-href-zh="https://zhouyixiaoxiao.com/zh/" target="_blank" rel="noopener" data-zy-track="out:personal-site">Xiaoxiao Zhouyi</a> · SEMT. An unofficial study resource open to all Year 1 MATH10015 &amp; MATH10027 students at the University of Bristol — not official course material. If anything here differs from the lecture notes or anything your lecturers say, the lecturers are right.</span></p>
+  <p class="foot-links" aria-label="Author and related sites"><span class="foot-links-lbl" data-i18n="foot-elsewhere">Elsewhere</span><a href="https://zhouyixiaoxiao.com/" data-href-en="https://zhouyixiaoxiao.com/" data-href-zh="https://zhouyixiaoxiao.com/zh/" target="_blank" rel="noopener" data-zy-track="out:personal-site">zhouyixiaoxiao.com</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://www.linkedin.com/in/zhouyixiaoxiao/" target="_blank" rel="noopener" data-zy-track="out:linkedin">LinkedIn</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://github.com/zhouyi-xiaoxiao" target="_blank" rel="noopener" data-zy-track="out:github">GitHub</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://x.com/xiaoxiaozhouyi" target="_blank" rel="noopener" data-zy-track="out:x">X</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://github.com/zhouyi-xiaoxiao/revision-notes-kit" target="_blank" rel="noopener" data-zy-track="out:revision-notes-kit">revision-notes-kit</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://research-information.bris.ac.uk/en/persons/xiaoxiao-zhouyi/" target="_blank" rel="noopener" data-zy-track="out:bristol-pure">Bristol Pure</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://fusion.zhouyixiaoxiao.com/" target="_blank" rel="noopener" data-zy-track="out:fusion">Fusion</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://ime.zhouyixiaoxiao.com/" target="_blank" rel="noopener" data-zy-track="out:ime">IME-Bench</a></p>
+  <p class="foot-meta"><span data-i18n="foot-term">University of Bristol · Year 1 MATH10015 &amp; MATH10027 · Teaching Block 1, 2026/27 · updated 2026-12-06</span> · <a href="#" data-print data-i18n="foot-print">Print this page</a> · <button type="button" class="foot-link" data-open-glossary data-i18n="foot-glossary">EN–ZH Glossary</button> · <button type="button" class="foot-link" data-open-shortcuts data-i18n="foot-shortcuts">Shortcuts (?)</button> · <button type="button" class="foot-link" data-export-progress data-i18n="foot-export">Export progress</button> · <button type="button" class="foot-link" data-import-progress data-i18n="foot-import">Import progress</button> · <button type="button" class="foot-link" data-analytics-prefs data-zy-consent data-i18n="foot-analytics">Analytics</button><input type="file" accept="application/json,.json" data-import-file hidden><span class="foot-status" data-backup-status aria-live="polite"></span></p>
+  <p class="foot-print-attr">Author: Xiaoxiao Zhouyi · https://zhouyixiaoxiao.com</p>
 </footer>
 </main>
 </div>

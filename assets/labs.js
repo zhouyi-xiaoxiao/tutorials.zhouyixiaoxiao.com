@@ -7,6 +7,21 @@
   const SERIF = 'Charter, "Bitstream Charter", "Iowan Old Style", Cambria, Georgia, serif';
   const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
   const MONO = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+  const isZh = () => (window.G07I18N ? window.G07I18N.isZh() : document.documentElement.dataset.lang === 'zh');
+  const L = (en, zh) => (isZh() ? zh : en);
+  const trackLab = (id, action) => {
+    if (!window.__zyTrack) return;
+    window.__zyTrack('lab:' + id, '', {onceKey: 'lab:' + id});
+    if (action) window.__zyTrack(`lab:${id}:${action}`, '', {cooldownMs: 1800});
+  };
+  const trackCopy = id => {
+    if (window.__zyTrack) window.__zyTrack('copy:' + id, '', {cooldownMs: 800});
+  };
+  const langSyncers = [];
+  window.addEventListener('g07:langchange', () => {
+    langSyncers.forEach(fn => { try { fn(); } catch (e) {} });
+    redrawAll();
+  });
   const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const fmt = (n, d = 2) => {
@@ -140,10 +155,11 @@
     ctx.restore();
   }
 
-  function copyText(text, btn) {
+  function copyText(text, btn, copyId) {
+    if (copyId) trackCopy(copyId);
     const done = () => {
       const old = btn.textContent;
-      btn.textContent = 'Copied ✓';
+      btn.textContent = L('Copied ✓', '已复制 ✓');
       setTimeout(() => { btn.textContent = old; }, 1600);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -197,18 +213,19 @@
     const host = document.getElementById('mount-matrix-2d');
     if (!host) return;
     const PRESETS = [
-      {name: 'Symmetric', m: [1.5, 0.5, 0.5, 1.5]},
-      {name: 'Rotation 45°', m: [0.71, -0.71, 0.71, 0.71]},
-      {name: 'Shear', m: [1, 1.25, 0, 1]},
-      {name: 'Reflection', m: [0, 1, 1, 0]},
-      {name: 'Projection', m: [0.5, 0.5, 0.5, 0.5]},
-      {name: 'Singular (rank 1)', m: [2, -1, 1, -0.5]},
-      {name: 'Squeeze (det 1)', m: [2, 0, 0, 0.5]},
-      {name: 'Scaling', m: [1.75, 0, 0, 0.75]},
-      {name: 'Complex λ', m: [0.75, -1, 1, 0.75]},
-      {name: 'Identity', m: [1, 0, 0, 1]},
+      {id: 'sym', name: 'Symmetric', zh: '对称矩阵', m: [1.5, 0.5, 0.5, 1.5]},
+      {id: 'rot', name: 'Rotation 45°', zh: '旋转 45°', m: [0.71, -0.71, 0.71, 0.71]},
+      {id: 'shear', name: 'Shear', zh: '错切', m: [1, 1.25, 0, 1]},
+      {id: 'refl', name: 'Reflection', zh: '反射', m: [0, 1, 1, 0]},
+      {id: 'proj', name: 'Projection', zh: '正交投影', m: [0.5, 0.5, 0.5, 0.5]},
+      {id: 'sing', name: 'Singular (rank 1)', zh: '奇异 (秩 1)', m: [2, -1, 1, -0.5]},
+      {id: 'sqz', name: 'Squeeze (det 1)', zh: '挤压 (det=1)', m: [2, 0, 0, 0.5]},
+      {id: 'scale', name: 'Scaling', zh: '缩放', m: [1.75, 0, 0, 0.75]},
+      {id: 'cplx', name: 'Complex λ', zh: '复特征值 λ', m: [0.75, -1, 1, 0.75]},
+      {id: 'id', name: 'Identity', zh: '单位矩阵', m: [1, 0, 0, 1]},
     ];
     let a = 1.5, b = 0.5, c = 0.5, d = 1.5;
+    let activePresetId = 'sym';
     let t = 1;
     let showGrid = true, showEigen = true, showArea = true, showTest = true;
     let vx = 1.25, vy = -0.75;
@@ -219,24 +236,18 @@
         <div class="lab-stage-col">
           <div class="lab-well is-square">
             <canvas id="cv-matrix" aria-label="Interactive 2D matrix transformation canvas"></canvas>
-            <span class="lab-canvas-hint">Drag Ae₁, Ae₂, or test vector v · double-click sliders to reset</span>
+            <span class="lab-canvas-hint" data-m-hint>Drag Ae₁, Ae₂, or test vector v · double-click sliders to reset</span>
           </div>
-          <div class="lab-legend">
-            <span class="leg-item"><span class="leg-sw" style="background:var(--cv-e1)"></span>e₁ → Ae₁</span>
-            <span class="leg-item"><span class="leg-sw" style="background:var(--cv-e2)"></span>e₂ → Ae₂</span>
-            <span class="leg-item"><span class="leg-sq" style="color:var(--cv-det-pos);background:color-mix(in srgb, var(--cv-det-pos) 18%, transparent)"></span>det &gt; 0</span>
-            <span class="leg-item"><span class="leg-sq" style="color:var(--cv-det-neg);background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--cv-det-neg) 26%,transparent) 0 2px,transparent 2px 4px)"></span>det &lt; 0 (flipped)</span>
-            <span class="leg-item"><span class="leg-dash" style="color:var(--cv-eigen)"></span>Eigenlines</span>
-          </div>
+          <div class="lab-legend" data-m-leg></div>
           <div class="readouts" data-m-readouts></div>
         </div>
         <div class="lab-ctrl">
           <div class="ctrl-group">
-            <span class="ctrl-lbl">Exam Presets</span>
+            <span class="ctrl-lbl" data-ml="pre">Exam Presets</span>
             <div class="chip-row" data-m-presets></div>
           </div>
           <div class="ctrl-group">
-            <span class="ctrl-lbl">Matrix entries A = [[a, b], [c, d]] <span class="ctrl-hint">dbl-click resets</span></span>
+            <span class="ctrl-lbl" data-ml="ent">Matrix entries A = [[a, b], [c, d]] <span class="ctrl-hint">dbl-click resets</span></span>
             <div class="sl-grid-2">
               <div class="sl-item"><div class="sl-top"><label class="sl-name" for="m-a">a <span class="sl-sub">(Ae₁)ₓ</span></label><span class="sl-val" data-mv="a"></span></div><div class="sl-wrap"><input id="m-a" class="lab-slider" type="range" min="-3" max="3" step="0.05" value="${a}"></div></div>
               <div class="sl-item"><div class="sl-top"><label class="sl-name" for="m-b">b <span class="sl-sub">(Ae₂)ₓ</span></label><span class="sl-val" data-mv="b"></span></div><div class="sl-wrap"><input id="m-b" class="lab-slider" type="range" min="-3" max="3" step="0.05" value="${b}"></div></div>
@@ -255,12 +266,12 @@
             </div>
           </div>
           <div class="ctrl-group">
-            <span class="ctrl-lbl">Display layers</span>
+            <span class="ctrl-lbl" data-ml="lay">Display layers</span>
             <div class="lab-checks">
-              <label class="lab-check"><input type="checkbox" data-mc="grid" checked> Warped grid</label>
-              <label class="lab-check"><input type="checkbox" data-mc="area" checked> Unit square area</label>
-              <label class="lab-check"><input type="checkbox" data-mc="eigen" checked> Eigenlines</label>
-              <label class="lab-check"><input type="checkbox" data-mc="test" checked> Test vector v → Av</label>
+              <label class="lab-check"><input type="checkbox" data-mc="grid" checked> <span data-mct="grid">Warped grid</span></label>
+              <label class="lab-check"><input type="checkbox" data-mc="area" checked> <span data-mct="area">Unit square area</span></label>
+              <label class="lab-check"><input type="checkbox" data-mc="eigen" checked> <span data-mct="eigen">Eigenlines</span></label>
+              <label class="lab-check"><input type="checkbox" data-mc="test" checked> <span data-mct="test">Test vector v → Av</span></label>
             </div>
           </div>
         </div>
@@ -270,6 +281,7 @@
     const roEl = host.querySelector('[data-m-readouts]');
     const presetRow = host.querySelector('[data-m-presets]');
     const playBtn = host.querySelector('[data-m-play]');
+    const resetBtn = host.querySelector('[data-m-reset]');
     const sl = {
       a: host.querySelector('#m-a'),
       b: host.querySelector('#m-b'),
@@ -283,21 +295,24 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'chip' + (idx === 0 ? ' on' : '');
-      btn.textContent = p.name;
+      btn.dataset.pid = p.id;
+      btn.textContent = isZh() ? p.zh : p.name;
       btn.addEventListener('click', () => {
         stopAnim();
         [a, b, c, d] = p.m;
         syncInputs();
         updateReadouts();
-        markPreset(p.name);
+        markPreset(p.id);
+        trackLab('matrix-2d', p.id);
         if (!reducedMotion()) animateTo1();
         else { t = 1; sl.t.value = '1'; mv.t.textContent = '1.00'; update(); }
       });
       presetRow.appendChild(btn);
     });
 
-    function markPreset(name) {
-      presetRow.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('on', ch.textContent === name));
+    function markPreset(id) {
+      activePresetId = id;
+      presetRow.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('on', ch.dataset.pid === id));
     }
 
     function syncInputs() {
@@ -504,7 +519,7 @@
         drawArrow(ctx, X(0), Y(0), X(vx), Y(vy), vc, 1.7, 7, 0.48, [4, 3]);
         drawArrow(ctx, X(0), Y(0), X(avx), Y(avy), vc, 2.2, 8, 0.92);
         drawHandle(ctx, X(vx), Y(vy), vc, dragging === 'v');
-        drawLabel(ctx, isAligned ? 'v (eigen!)' : 'v', X(vx) + 9, Y(vy) - 9, vc, 12);
+        drawLabel(ctx, isAligned ? L('v (eigen!)', 'v (特征向量!)') : 'v', X(vx) + 9, Y(vy) - 9, vc, 12);
         if (Math.hypot(avx - vx, avy - vy) > 0.18) {
           drawLabel(ctx, 'Av', X(avx) + 9, Y(avy) + 10, vc, 12);
         }
@@ -524,40 +539,73 @@
     function updateReadouts() {
       const eig = computeEigen(a, b, c, d);
       const detCls = eig.det > 1e-5 ? 'is-pos' : eig.det < -1e-5 ? 'is-neg' : 'is-warn';
-      const detNote = eig.det > 1e-5 ? 'preserves orientation' : eig.det < -1e-5 ? 'reverses orientation' : 'singular (collapses area)';
+      const detNote = eig.det > 1e-5
+        ? L('preserves orientation', '保定向')
+        : eig.det < -1e-5
+          ? L('reverses orientation', '反定向（翻转）')
+          : L('singular (collapses area)', '奇异（面积坍缩为 0）');
       const rank = Math.abs(eig.det) > 1e-5 ? 2 : (Math.max(Math.abs(a), Math.abs(b), Math.abs(c), Math.abs(d)) > 1e-5 ? 1 : 0);
       const poly = `λ² ${fmtSign(-eig.tr)}λ ${fmtSign(eig.det)} = 0`;
       let eigTxt = '', eigCls = 'is-eigen', diagTxt = '';
       if (eig.kind === 'scalar') {
-        eigTxt = `λ = ${fmt(eig.l1)} (all v ≠ 0)`;
-        diagTxt = 'Diagonalisable (scalar matrix)';
+        eigTxt = L(`λ = ${fmt(eig.l1)} (all v ≠ 0)`, `λ = ${fmt(eig.l1)}（所有 v ≠ 0）`);
+        diagTxt = L('Diagonalisable (scalar matrix)', '可对角化（数量矩阵）');
       } else if (eig.kind === 'real2') {
         eigTxt = `λ₁ = ${fmt(eig.l1)}, λ₂ = ${fmt(eig.l2)}`;
-        diagTxt = 'Diagonalisable over ℝ (2 distinct λ)';
+        diagTxt = L('Diagonalisable over ℝ (2 distinct λ)', '在 ℝ 上可对角化（2 个不同实特征值）');
       } else if (eig.kind === 'defective') {
-        eigTxt = `λ = ${fmt(eig.l1)} (repeated)`;
-        diagTxt = 'NOT diagonalisable (1D eigenspace)';
+        eigTxt = L(`λ = ${fmt(eig.l1)} (repeated)`, `λ = ${fmt(eig.l1)}（重根）`);
+        diagTxt = L('NOT diagonalisable (1D eigenspace)', '不可对角化（特征空间仅 1 维）');
         eigCls = 'is-warn';
       } else {
         eigTxt = `${fmt(eig.re)} ± ${fmt(eig.im)}i`;
-        diagTxt = `No real eigenlines (rotates ±${fmt(eig.ang, 1)}°, scale ${fmt(eig.mod)})`;
+        diagTxt = L(
+          `No real eigenlines (rotates ±${fmt(eig.ang, 1)}°, scale ${fmt(eig.mod)})`,
+          `无实特征线（旋转 ±${fmt(eig.ang, 1)}°，缩放 ${fmt(eig.mod)}）`
+        );
         eigCls = '';
       }
       roEl.innerHTML = `
-        <div class="ro-box"><span class="ro-lbl">Determinant (det A)</span><span class="ro-val ${detCls}">${fmt(eig.det, 3)}</span><span class="ctrl-hint">${detNote}</span></div>
-        <div class="ro-box"><span class="ro-lbl">Trace &amp; Rank</span><span class="ro-val">tr = ${fmt(eig.tr)} · rank ${rank}</span><span class="ctrl-hint">${rank === 2 ? 'Invertible (det ≠ 0)' : `nullity = ${2 - rank}`}</span></div>
-        <div class="ro-box"><span class="ro-lbl">Char. polynomial</span><span class="ro-val is-serif">${poly}</span><span class="ctrl-hint">Δ = ${fmt(eig.disc)}</span></div>
-        <div class="ro-box"><span class="ro-lbl">Eigenvalues</span><span class="ro-val ${eigCls}">${eigTxt}</span><span class="ctrl-hint">${diagTxt}</span></div>`;
+        <div class="ro-box"><span class="ro-lbl">${L('Determinant (det A)', '行列式 (det A)')}</span><span class="ro-val ${detCls}">${fmt(eig.det, 3)}</span><span class="ctrl-hint">${detNote}</span></div>
+        <div class="ro-box"><span class="ro-lbl">${L('Trace &amp; Rank', '迹与秩')}</span><span class="ro-val">tr = ${fmt(eig.tr)} · ${L('rank', '秩')} ${rank}</span><span class="ctrl-hint">${rank === 2 ? L('Invertible (det ≠ 0)', '可逆 (det ≠ 0)') : `${L('nullity', '零度')} = ${2 - rank}`}</span></div>
+        <div class="ro-box"><span class="ro-lbl">${L('Char. polynomial', '特征多项式')}</span><span class="ro-val is-serif">${poly}</span><span class="ctrl-hint">Δ = ${fmt(eig.disc)}</span></div>
+        <div class="ro-box"><span class="ro-lbl">${L('Eigenvalues', '特征值')}</span><span class="ro-val ${eigCls}">${eigTxt}</span><span class="ctrl-hint">${diagTxt}</span></div>`;
+    }
+
+    function syncStaticLang() {
+      host.querySelector('[data-m-hint]').textContent = L('Drag Ae₁, Ae₂, or test vector v · double-click sliders to reset', '拖拽 Ae₁、Ae₂ 或测试向量 v · 双击滑块重置');
+      host.querySelector('[data-m-leg]').innerHTML = `
+        <span class="leg-item"><span class="leg-sw" style="background:var(--cv-e1)"></span>e₁ → Ae₁</span>
+        <span class="leg-item"><span class="leg-sw" style="background:var(--cv-e2)"></span>e₂ → Ae₂</span>
+        <span class="leg-item"><span class="leg-sq" style="color:var(--cv-det-pos);background:color-mix(in srgb, var(--cv-det-pos) 18%, transparent)"></span>det &gt; 0</span>
+        <span class="leg-item"><span class="leg-sq" style="color:var(--cv-det-neg);background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--cv-det-neg) 26%,transparent) 0 2px,transparent 2px 4px)"></span>${L('det &lt; 0 (flipped)', 'det &lt; 0（反定向）')}</span>
+        <span class="leg-item"><span class="leg-dash" style="color:var(--cv-eigen)"></span>${L('Eigenlines', '特征线')}</span>`;
+      host.querySelector('[data-ml="pre"]').textContent = L('Exam Presets', '考题预设');
+      host.querySelector('[data-ml="ent"]').innerHTML = isZh()
+        ? '矩阵元素 A = [[a, b], [c, d]] <span class="ctrl-hint">双击重置</span>'
+        : 'Matrix entries A = [[a, b], [c, d]] <span class="ctrl-hint">dbl-click resets</span>';
+      host.querySelector('[data-ml="lay"]').textContent = L('Display layers', '显示图层');
+      host.querySelector('[data-mct="grid"]').textContent = L('Warped grid', '变形网格');
+      host.querySelector('[data-mct="area"]').textContent = L('Unit square area', '单位正方形面积');
+      host.querySelector('[data-mct="eigen"]').textContent = L('Eigenlines', '特征线');
+      host.querySelector('[data-mct="test"]').textContent = L('Test vector v → Av', '测试向量 v → Av');
+      playBtn.textContent = animId ? L('Stop', '停止') : L('Animate 0 → 1', '动画 0 → 1');
+      resetBtn.textContent = L('Reset', '重置');
+      presetRow.querySelectorAll('.chip').forEach((ch, idx) => {
+        ch.textContent = isZh() ? PRESETS[idx].zh : PRESETS[idx].name;
+      });
+      markPreset(activePresetId);
+      updateReadouts();
     }
 
     function update() { syncInputs(); updateReadouts(); draw(); }
 
-    function stopAnim() { if (animId) { cancelAnimationFrame(animId); animId = 0; playBtn.textContent = 'Animate 0 → 1'; } }
+    function stopAnim() { if (animId) { cancelAnimationFrame(animId); animId = 0; playBtn.textContent = L('Animate 0 → 1', '动画 0 → 1'); } }
     function animateTo1() {
       stopAnim();
       t = 0;
       const start = performance.now(), dur = 750;
-      playBtn.textContent = 'Stop';
+      playBtn.textContent = L('Stop', '停止');
       const step = now => {
         const u = Math.min(1, (now - start) / dur);
         t = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
@@ -565,7 +613,7 @@
         mv.t.textContent = t.toFixed(2);
         draw();
         if (u < 1) animId = requestAnimationFrame(step);
-        else { t = 1; sl.t.value = '1'; mv.t.textContent = '1.00'; animId = 0; playBtn.textContent = 'Animate 0 → 1'; draw(); }
+        else { t = 1; sl.t.value = '1'; mv.t.textContent = '1.00'; animId = 0; playBtn.textContent = L('Animate 0 → 1', '动画 0 → 1'); draw(); }
       };
       animId = requestAnimationFrame(step);
     }
@@ -577,22 +625,24 @@
         if (k === 'a') a = val; else if (k === 'b') b = val; else if (k === 'c') c = val; else d = val;
         t = 1; sl.t.value = '1';
         markPreset('');
+        trackLab('matrix-2d');
         update();
       };
       sl[k].addEventListener('input', () => apply(parseFloat(sl[k].value)));
       bindDblClickReset(sl[k], def, apply);
     });
-    sl.t.addEventListener('input', () => { stopAnim(); t = parseFloat(sl.t.value); mv.t.textContent = t.toFixed(2); draw(); });
+    sl.t.addEventListener('input', () => { stopAnim(); t = parseFloat(sl.t.value); mv.t.textContent = t.toFixed(2); trackLab('matrix-2d'); draw(); });
     bindDblClickReset(sl.t, 1, v => { stopAnim(); t = v; mv.t.textContent = '1.00'; draw(); });
     playBtn.addEventListener('click', () => {
+      trackLab('matrix-2d', 'anim');
       if (animId) { stopAnim(); return; }
       if (reducedMotion()) { t = t > 0.5 ? 0 : 1; sl.t.value = String(t); mv.t.textContent = t.toFixed(2); draw(); return; }
       animateTo1();
     });
-    host.querySelector('[data-m-reset]').addEventListener('click', () => {
+    resetBtn.addEventListener('click', () => {
       stopAnim();
       a = 1.5; b = 0.5; c = 0.5; d = 1.5; t = 1; vx = 1.25; vy = -0.75;
-      sl.t.value = '1'; markPreset('Symmetric'); update();
+      sl.t.value = '1'; markPreset('sym'); trackLab('matrix-2d', 'reset'); update();
     });
     host.querySelectorAll('[data-mc]').forEach(cb => cb.addEventListener('change', () => {
       const k = cb.dataset.mc;
@@ -619,6 +669,7 @@
       }
       if (best) {
         dragging = best;
+        trackLab('matrix-2d');
         canvas.classList.add('is-dragging');
         canvas.setPointerCapture(e.pointerId);
         stopAnim();
@@ -642,6 +693,8 @@
     canvas.addEventListener('pointerup', endDrag);
     canvas.addEventListener('pointercancel', endDrag);
 
+    syncStaticLang();
+    langSyncers.push(syncStaticLang);
     update();
   })();
 
@@ -702,8 +755,9 @@
     const varCols = augmented ? cols - 1 : cols;
     const M = clone(rawMat);
     const steps = [{
-      mat: clone(M), opHtml: 'Initial matrix', opPlain: 'Initial matrix',
+      mat: clone(M), opHtml: 'Initial matrix', opHtmlZh: '初始矩阵', opPlain: 'Initial matrix',
       why: augmented ? `Augmented system [A | b] with ${m} equations and ${varCols} unknowns.` : `${m}×${cols} matrix A.`,
+      whyZh: augmented ? `增广矩阵 [A | b]：共 ${m} 个方程、${varCols} 个未知数。` : `${m}×${cols} 系数矩阵 A。`,
       pivot: null, changed: new Set(), pivots: []
     }];
     const pivots = [];
@@ -726,6 +780,7 @@
           opHtml: `R<sub>${pr + 1}</sub> ↔ R<sub>${found + 1}</sub>`,
           opPlain: `R${pr + 1} <-> R${found + 1}`,
           why: `Move a non-zero pivot into row ${pr + 1}, column ${pc + 1}.`,
+          whyZh: `将非零主元换至第 ${pr + 1} 行、第 ${pc + 1} 列。`,
           pivot: [pr, pc], changed: ch, pivots: pivots.slice()
         });
       }
@@ -743,6 +798,7 @@
           opHtml: `R<sub>${pr + 1}</sub> ← ${k.toHtml()} · R<sub>${pr + 1}</sub>`,
           opPlain: `R${pr + 1} <- (${k.toPlain()}) * R${pr + 1}`,
           why: `Scale pivot entry to 1 (leading 1 in column ${pc + 1}).`,
+          whyZh: `将第 ${pc + 1} 列主元缩放为首 1。`,
           pivot: [pr, pc], changed: ch, pivots: [...pivots, [pr, pc]]
         });
       }
@@ -765,6 +821,7 @@
           opHtml: `R<sub>${r + 1}</sub> ← R<sub>${r + 1}</sub> ${opSign} ${fHtml}R<sub>${pr + 1}</sub>`,
           opPlain: `R${r + 1} <- R${r + 1} ${opSign === '+' ? '+' : '-'} ${fPlain}R${pr + 1}`,
           why: `Eliminate column ${pc + 1} entry in row ${r + 1} using pivot in row ${pr + 1}.`,
+          whyZh: `用第 ${pr + 1} 行主元消去第 ${r + 1} 行第 ${pc + 1} 列元素。`,
           pivot: [pr, pc], changed: ch, pivots: pivots.slice()
         });
       }
@@ -780,13 +837,13 @@
     const host = document.getElementById('mount-rref-stepper');
     if (!host) return;
     const PRESETS = [
-      {name: 'Unique (3×4)', aug: true, rows: [['1', '2', '-1', '3'], ['2', '5', '1', '11'], ['-1', '1', '4', '8']]},
-      {name: '1 free variable', aug: true, rows: [['1', '2', '-1', '3'], ['2', '4', '1', '9'], ['3', '6', '0', '12']]},
-      {name: '2 free variables', aug: true, rows: [['1', '-2', '3', '4'], ['2', '-4', '6', '8'], ['-1', '2', '-3', '-4']]},
-      {name: 'Inconsistent', aug: true, rows: [['1', '1', '2', '4'], ['2', '-1', '1', '5'], ['3', '0', '3', '12']]},
-      {name: 'Exact fractions', aug: true, rows: [['2', '3', '-1', '5'], ['4', '1', '2', '3'], ['-2', '2', '3', '1']]},
-      {name: 'Invertible 3×3', aug: false, rows: [['1', '0', '2'], ['2', '-1', '3'], ['4', '1', '8']]},
-      {name: 'Rank-2 (3×3)', aug: false, rows: [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9']]},
+      {id: 'uniq', name: 'Unique (3×4)', zh: '唯一解 (3×4)', aug: true, rows: [['1', '2', '-1', '3'], ['2', '5', '1', '11'], ['-1', '1', '4', '8']]},
+      {id: 'free1', name: '1 free variable', zh: '1 个自由变量', aug: true, rows: [['1', '2', '-1', '3'], ['2', '4', '1', '9'], ['3', '6', '0', '12']]},
+      {id: 'free2', name: '2 free variables', zh: '2 个自由变量', aug: true, rows: [['1', '-2', '3', '4'], ['2', '-4', '6', '8'], ['-1', '2', '-3', '-4']]},
+      {id: 'incon', name: 'Inconsistent', zh: '无解（不相容）', aug: true, rows: [['1', '1', '2', '4'], ['2', '-1', '1', '5'], ['3', '0', '3', '12']]},
+      {id: 'frac', name: 'Exact fractions', zh: '精确分数', aug: true, rows: [['2', '3', '-1', '5'], ['4', '1', '2', '3'], ['-2', '2', '3', '1']]},
+      {id: 'inv3', name: 'Invertible 3×3', zh: '可逆 3×3', aug: false, rows: [['1', '0', '2'], ['2', '-1', '3'], ['4', '1', '8']]},
+      {id: 'rk2', name: 'Rank-2 (3×3)', zh: '秩为 2 (3×3)', aug: false, rows: [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9']]},
     ];
     let curPreset = PRESETS[0];
     let augmented = curPreset.aug;
@@ -854,7 +911,7 @@
     const modeBtns = [...host.querySelectorAll('[data-r-mode]')];
     const playBtn = host.querySelector('[data-r-nav="play"]');
 
-    const stopPlay = () => { if (playTimer) { clearInterval(playTimer); playTimer = 0; playBtn.textContent = 'Auto-step'; } };
+    const stopPlay = () => { if (playTimer) { clearInterval(playTimer); playTimer = 0; playBtn.textContent = L('Auto-step', '自动演示'); } };
 
     function renderEditor() {
       const cols = augmented ? 4 : 3;
@@ -892,11 +949,15 @@
       const params = ['t', 's', 'u', 'v'];
       let solHtml = '', solPlain = '';
       if (!augmented) {
-        solHtml = `<strong>Final RREF of A:</strong> rank(<em>A</em>) = ${rank}, nullity(<em>A</em>) = ${nullity}. ${rank === n ? 'All columns are pivots ⇒ <strong>invertible</strong> (ker <em>A</em> = {0}).' : `Free column${freeCols.length > 1 ? 's' : ''}: ${freeCols.map(c => `x<sub>${c + 1}</sub>`).join(', ')} ⇒ <strong>singular</strong> (dim ker <em>A</em> = ${nullity}).`}`;
+        solHtml = isZh()
+          ? `<strong>A 的最终 RREF：</strong>rank(<em>A</em>) = ${rank}，nullity(<em>A</em>) = ${nullity}。${rank === n ? '所有列均为主元列 ⇒ <strong>可逆</strong>（ker <em>A</em> = {0}）。' : `自由列：${freeCols.map(c => `x<sub>${c + 1}</sub>`).join('、')} ⇒ <strong>奇异</strong>（dim ker <em>A</em> = ${nullity}）。`}`
+          : `<strong>Final RREF of A:</strong> rank(<em>A</em>) = ${rank}, nullity(<em>A</em>) = ${nullity}. ${rank === n ? 'All columns are pivots ⇒ <strong>invertible</strong> (ker <em>A</em> = {0}).' : `Free column${freeCols.length > 1 ? 's' : ''}: ${freeCols.map(c => `x<sub>${c + 1}</sub>`).join(', ')} ⇒ <strong>singular</strong> (dim ker <em>A</em> = ${nullity}).`}`;
         solPlain = `rank(A)=${rank}, nullity(A)=${nullity}`;
       } else if (badRow >= 0) {
         const cVal = finalM[badRow][n].toHtml();
-        solHtml = `<strong>Inconsistent system (no solutions):</strong> row ${badRow + 1} reduces to <code>0 = ${cVal}</code>, a contradiction.`;
+        solHtml = isZh()
+          ? `<strong>不相容方程组（无解）：</strong>第 ${badRow + 1} 行化简为 <code>0 = ${cVal}</code>，产生矛盾。`
+          : `<strong>Inconsistent system (no solutions):</strong> row ${badRow + 1} reduces to <code>0 = ${cVal}</code>, a contradiction.`;
         solPlain = `Inconsistent: 0 = ${finalM[badRow][n].toPlain()}`;
       } else if (freeCols.length === 0) {
         const vals = Array.from({length: n}, (_, i) => {
@@ -904,7 +965,7 @@
           return `<em>x</em><sub>${i + 1}</sub> = ${finalM[pr][n].toHtml()}`;
         });
         const pv = Array.from({length: n}, (_, i) => finalM[trace.pivots.find(p => p[1] === i)[0]][n].toPlain());
-        solHtml = `<strong>Unique solution:</strong> ${vals.join(',&ensp;')}.`;
+        solHtml = `<strong>${L('Unique solution:', '唯一解：')}</strong> ${vals.join(',&ensp;')}.`;
         solPlain = `Unique solution: (${pv.join(', ')})`;
       } else {
         const eqs = [];
@@ -926,7 +987,9 @@
           });
           eqs.push(`<em>x</em><sub>${c + 1}</sub> = ${terms.length ? terms.join('') : '0'}`);
         }
-        solHtml = `<strong>Infinitely many solutions</strong> (${freeCols.length} free parameter${freeCols.length > 1 ? 's' : ''}: ${freeCols.map((_, k) => `<em>${params[k]}</em>`).join(', ')} ∈ ℝ):<br>${eqs.join(',&ensp;')}.`;
+        solHtml = isZh()
+          ? `<strong>无穷多解</strong>（${freeCols.length} 个自由参数：${freeCols.map((_, k) => `<em>${params[k]}</em>`).join(', ')} ∈ ℝ）：<br>${eqs.join(',&ensp;')}`
+          : `<strong>Infinitely many solutions</strong> (${freeCols.length} free parameter${freeCols.length > 1 ? 's' : ''}: ${freeCols.map((_, k) => `<em>${params[k]}</em>`).join(', ')} ∈ ℝ):<br>${eqs.join(',&ensp;')}.`;
         solPlain = `Infinite solutions (${freeCols.length} free): rank=${rank}, nullity=${nullity}`;
       }
       return {rank, nullity, n, badRow, pivColSet, freeCols, solHtml, solPlain};
@@ -937,9 +1000,11 @@
       const total = trace.steps.length;
       const isFinal = stepIdx === total - 1;
       const info = solveSummary();
-      countEl.textContent = `Step ${stepIdx} / ${total - 1}${isFinal ? ' · RREF' : ''}`;
-      opEl.innerHTML = st.opHtml;
-      whyEl.textContent = st.why;
+      countEl.textContent = isZh()
+        ? `第 ${stepIdx} / ${total - 1} 步${isFinal ? ' · 最简行阶梯形' : ''}`
+        : `Step ${stepIdx} / ${total - 1}${isFinal ? ' · RREF' : ''}`;
+      opEl.innerHTML = (isZh() && st.opHtmlZh) ? st.opHtmlZh : st.opHtml;
+      whyEl.textContent = (isZh() && st.whyZh) ? st.whyZh : st.why;
 
       const cols = st.mat[0].length;
       const pivNow = new Set(st.pivots.map(([r, c]) => `${r},${c}`));
@@ -947,7 +1012,7 @@
         if (augmented && c === cols - 1) return `<span class="rref-col-tag is-rhs">b</span>`;
         if (isFinal) {
           const isP = info.pivColSet.has(c);
-          return `<span class="rref-col-tag ${isP ? 'is-pivot' : 'is-free'}">x${c + 1} ${isP ? 'piv' : 'free'}</span>`;
+          return `<span class="rref-col-tag ${isP ? 'is-pivot' : 'is-free'}">x${c + 1} ${isP ? L('piv', '主元') : L('free', '自由')}</span>`;
         }
         return `<span class="rref-col-tag">x${c + 1}</span>`;
       }).join('');
@@ -981,13 +1046,34 @@
       host.querySelector('[data-r-nav="last"]').disabled = isFinal;
 
       solEl.className = 'rref-solution-box' + (info.badRow >= 0 ? ' is-inconsistent' : '');
-      solEl.innerHTML = isFinal ? info.solHtml : `<span class="ctrl-hint">Preview at RREF (step ${total - 1}):</span> ${info.solHtml}`;
+      solEl.innerHTML = isFinal ? info.solHtml : `<span class="ctrl-hint">${L(`Preview at RREF (step ${total - 1}):`, `最终 RREF 预览（第 ${total - 1} 步）：`)}</span> ${info.solHtml}`;
 
       roEl.innerHTML = `
-        <div class="ro-box"><span class="ro-lbl">rank(A)</span><span class="ro-val is-pos">${info.rank}</span><span class="ctrl-hint">${info.rank} pivot column${info.rank === 1 ? '' : 's'}</span></div>
-        <div class="ro-box"><span class="ro-lbl">nullity(A)</span><span class="ro-val">${info.nullity}</span><span class="ctrl-hint">${info.nullity} free variable${info.nullity === 1 ? '' : 's'}</span></div>
-        <div class="ro-box"><span class="ro-lbl">Rank–Nullity check</span><span class="ro-val">${info.rank} + ${info.nullity} = ${info.n}</span><span class="ctrl-hint">dim(col A) + dim(ker A) = n</span></div>
-        <div class="ro-box"><span class="ro-lbl">Row operations</span><span class="ro-val">${total - 1}</span><span class="ctrl-hint">exact ℚ arithmetic</span></div>`;
+        <div class="ro-box"><span class="ro-lbl">${L('rank(A)', '秩 rank(A)')}</span><span class="ro-val is-pos">${info.rank}</span><span class="ctrl-hint">${isZh() ? `${info.rank} 个主元列` : `${info.rank} pivot column${info.rank === 1 ? '' : 's'}`}</span></div>
+        <div class="ro-box"><span class="ro-lbl">${L('nullity(A)', '零度 nullity(A)')}</span><span class="ro-val">${info.nullity}</span><span class="ctrl-hint">${isZh() ? `${info.nullity} 个自由变量` : `${info.nullity} free variable${info.nullity === 1 ? '' : 's'}`}</span></div>
+        <div class="ro-box"><span class="ro-lbl">${L('Rank–Nullity check', '秩–零度定理检验')}</span><span class="ro-val">${info.rank} + ${info.nullity} = ${info.n}</span><span class="ctrl-hint">dim(col A) + dim(ker A) = n</span></div>
+        <div class="ro-box"><span class="ro-lbl">${L('Row operations', '初等行变换步数')}</span><span class="ro-val">${total - 1}</span><span class="ctrl-hint">${L('exact ℚ arithmetic', '精确 ℚ 有理数运算')}</span></div>`;
+    }
+
+    function syncRrefLang() {
+      const zh = isZh();
+      host.querySelector('[data-r-nav="first"]').textContent = L('⏮ Start', '⏮ 起点');
+      host.querySelector('[data-r-nav="prev"]').textContent = L('← Prev', '← 上一步');
+      host.querySelector('[data-r-nav="next"]').textContent = L('Next →', '下一步 →');
+      playBtn.textContent = playTimer ? L('Pause', '暂停') : L('Auto-step', '自动演示');
+      host.querySelector('[data-r-nav="last"]').textContent = L('Jump to RREF ⏭', '跳至 RREF ⏭');
+      const lbls = host.querySelectorAll('.lab-ctrl .ctrl-lbl');
+      if (lbls[0]) lbls[0].textContent = L('Exam-style systems', '考题风格方程组');
+      if (lbls[1]) lbls[1].textContent = L('Matrix mode', '矩阵模式');
+      if (lbls[2]) lbls[2].innerHTML = zh
+        ? '编辑元素 <span class="ctrl-hint">整数或分数，如 -3/2</span>'
+        : 'Edit entries <span class="ctrl-hint">integers or fractions like -3/2</span>';
+      host.querySelector('[data-r-mode="aug"]').textContent = L('Augmented [A | b] (3×4)', '增广矩阵 [A | b] (3×4)');
+      host.querySelector('[data-r-mode="coef"]').textContent = L('Coefficient A (3×3)', '系数矩阵 A (3×3)');
+      host.querySelector('[data-r-apply]').textContent = L('Compute steps', '计算步骤');
+      host.querySelector('[data-r-copy]').textContent = L('Copy RREF', '复制 RREF');
+      presetRow.querySelectorAll('.chip').forEach((b, i) => { b.textContent = zh ? PRESETS[i].zh : PRESETS[i].name; });
+      if (trace) renderStep(false);
     }
 
     function runCompute(jumpStart = true) {
@@ -1018,6 +1104,7 @@
         presetRow.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
         augmented = p.aug;
         rawRows = p.rows.map(r => r.slice());
+        trackLab('rref-stepper', p.id);
         renderEditor();
         runCompute(true);
       });
@@ -1031,6 +1118,7 @@
       augmented = nextAug;
       rawRows = rawRows.map((r, i) => augmented ? [...r.slice(0, 3), String(i + 1)] : r.slice(0, 3));
       presetRow.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+      trackLab('rref-stepper', b.dataset.rMode);
       renderEditor();
       runCompute(true);
     }));
@@ -1044,21 +1132,23 @@
       });
       rawRows = next;
       presetRow.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+      trackLab('rref-stepper', 'apply');
       runCompute(true);
     });
 
     host.querySelector('[data-r-copy]').addEventListener('click', e => {
       const lines = trace.steps.map((s, i) => `Step ${i}: ${s.opPlain}\n` + s.mat.map(r => '[ ' + r.map(x => x.toPlain()).join(', ') + ' ]').join('\n'));
-      copyText(lines.join('\n\n') + '\n\n' + solveSummary().solPlain, e.currentTarget);
+      copyText(lines.join('\n\n') + '\n\n' + solveSummary().solPlain, e.currentTarget, 'rref');
     });
 
     host.querySelectorAll('[data-r-nav]').forEach(btn => btn.addEventListener('click', () => {
       const act = btn.dataset.rNav;
+      trackLab('rref-stepper');
       if (act === 'play') {
         if (playTimer) { stopPlay(); return; }
         if (stepIdx >= trace.steps.length - 1) stepIdx = 0;
         renderStep(true);
-        playBtn.textContent = 'Pause';
+        playBtn.textContent = L('Pause', '暂停');
         playTimer = setInterval(() => {
           if (stepIdx >= trace.steps.length - 1) { stopPlay(); return; }
           stepIdx++; renderStep(true);
@@ -1075,6 +1165,8 @@
 
     renderEditor();
     runCompute(true);
+    syncRrefLang();
+    langSyncers.push(syncRrefLang);
   })();
 
   // =========================================================================
@@ -1088,17 +1180,17 @@
     let showGS = true, dragging = null;
 
     const PRESETS_2D = [
-      {name: 'Acute', u: [3, 1], v: [1.5, 2.75]},
-      {name: 'Orthogonal', u: [2.5, 1.25], v: [-1.25, 2.5]},
-      {name: 'Obtuse (u·v < 0)', u: [2.75, 0.75], v: [-2, 2.25]},
-      {name: 'Parallel (C–S eq.)', u: [2, 1], v: [3, 1.5]},
-      {name: '3–4–5 basis', u: [3, 0], v: [3, 4].map(x => x * 0.75)},
+      {id: 'acute', name: 'Acute', zh: '锐角', u: [3, 1], v: [1.5, 2.75]},
+      {id: 'ortho', name: 'Orthogonal', zh: '正交', u: [2.5, 1.25], v: [-1.25, 2.5]},
+      {id: 'obtuse', name: 'Obtuse (u·v < 0)', zh: '钝角 (u·v < 0)', u: [2.75, 0.75], v: [-2, 2.25]},
+      {id: 'par', name: 'Parallel (C–S eq.)', zh: '共线（取等号）', u: [2, 1], v: [3, 1.5]},
+      {id: '345', name: '3–4–5 basis', zh: '3–4–5 基', u: [3, 0], v: [3, 4].map(x => x * 0.75)},
     ];
 
     const PRESETS_3D = [
-      {name: 'Classic ℝ³', vs: [[1, 1, 0], [1, 0, 1], [0, 1, 1]]},
-      {name: 'Skewed', vs: [[2, 1, 0], [1, 2, 1], [0, 1, 2]]},
-      {name: 'Near-parallel', vs: [[2, 0.4, 0], [2, 1.2, 0.5], [0.2, 1, 1.8]]},
+      {id: 'r3', name: 'Classic ℝ³', zh: '经典 ℝ³', vs: [[1, 1, 0], [1, 0, 1], [0, 1, 1]]},
+      {id: 'skew', name: 'Skewed', zh: '斜交基', vs: [[2, 1, 0], [1, 2, 1], [0, 1, 2]]},
+      {id: 'near', name: 'Near-parallel', zh: '近似共线', vs: [[2, 0.4, 0], [2, 1.2, 0.5], [0.2, 1, 1.8]]},
     ];
     let p3Idx = 0, gsStep = 3, yaw = 0.68, pitch = 0.44, lastPtr = null;
 
@@ -1380,13 +1472,13 @@
 
     function update() {
       if (mode === '2d') {
-        hintEl.textContent = 'Drag vector tips u and v directly on the plane';
+        hintEl.textContent = L('Drag vector tips u and v directly on the plane', '直接在平面上拖拽向量 u 和 v 的终点');
         legEl.innerHTML = `
           <span class="leg-item"><span class="leg-sw" style="background:var(--cv-e1)"></span>u</span>
           <span class="leg-item"><span class="leg-sw" style="background:var(--cv-e2)"></span>v</span>
           <span class="leg-item"><span class="leg-sw" style="background:var(--cv-det-pos)"></span>projᵤ(v)</span>
           <span class="leg-item"><span class="leg-dash" style="color:var(--ink)"></span>v⊥ = v − projᵤ(v)</span>
-          <span class="leg-item"><span class="leg-sw" style="background:var(--cv-eigen)"></span>{q₁, q₂} orthonormal</span>`;
+          <span class="leg-item"><span class="leg-sw" style="background:var(--cv-eigen)"></span>${L('{q₁, q₂} orthonormal', '{q₁, q₂} 标准正交基')}</span>`;
         sl.ux.value = ux; sl.uy.value = uy; sl.vx.value = vx; sl.vy.value = vy;
         pv.ux.textContent = fmt(ux); pv.uy.textContent = fmt(uy);
         pv.vx.textContent = fmt(vx); pv.vy.textContent = fmt(vy);
@@ -1396,27 +1488,35 @@
         const theta = Math.acos(cosT) * 180 / Math.PI;
         const ratio = Math.abs(cosT);
         csBar.style.width = (ratio * 100).toFixed(1) + '%';
-        csNote.textContent = ratio > 0.996 ? `|u·v| = ‖u‖‖v‖ (${fmt(ratio, 3)}) — equality! Linearly dependent.` :
-          ratio < 0.01 ? `u·v = 0 — orthogonal vectors (θ = 90°).` : `Ratio = ${fmt(ratio, 3)} < 1 (strict inequality).`;
+        csNote.textContent = ratio > 0.996
+          ? L(`|u·v| = ‖u‖‖v‖ (${fmt(ratio, 3)}) — equality! Linearly dependent.`, `|u·v| = ‖u‖‖v‖ (${fmt(ratio, 3)}) — 取等号！两向量线性相关。`)
+          : ratio < 0.01
+            ? L('u·v = 0 — orthogonal vectors (θ = 90°).', 'u·v = 0 — 两向量正交（夹角 θ = 90°）。')
+            : L(`Ratio = ${fmt(ratio, 3)} < 1 (strict inequality).`, `比值 = ${fmt(ratio, 3)} < 1（严格不等式）。`);
         const c = uu > 1e-6 ? uv / uu : 0;
         const px = c * ux, py = c * uy, ox = vx - px, oy = vy - py, no = Math.hypot(ox, oy);
         const q1s = nu > 1e-5 ? `(${fmt(ux / nu)}, ${fmt(uy / nu)})` : '—';
-        const q2s = no > 1e-4 ? `(${fmt(ox / no)}, ${fmt(oy / no)})` : 'dep.';
+        const q2s = no > 1e-4 ? `(${fmt(ox / no)}, ${fmt(oy / no)})` : L('dep.', '相关');
         roEl.innerHTML = `
-          <div class="ro-box"><span class="ro-lbl">Inner product u·v</span><span class="ro-val ${uv > 1e-4 ? 'is-pos' : uv < -1e-4 ? 'is-neg' : ''}">${fmt(uv, 3)}</span><span class="ctrl-hint">θ = ${fmt(theta, 1)}° · cos θ = ${fmt(cosT, 3)}</span></div>
-          <div class="ro-box"><span class="ro-lbl">Norms ‖u‖, ‖v‖</span><span class="ro-val">${fmt(nu)} , ${fmt(nv)}</span><span class="ctrl-hint">‖u‖‖v‖ = ${fmt(nu * nv)}</span></div>
-          <div class="ro-box"><span class="ro-lbl">projᵤ(v)</span><span class="ro-val is-pos">(${fmt(px)}, ${fmt(py)})</span><span class="ctrl-hint">scalar ${(nu > 1e-5 ? fmt(c) : '—')} · u</span></div>
-          <div class="ro-box"><span class="ro-lbl">v⊥ &amp; {q₁, q₂}</span><span class="ro-val">(${fmt(ox)}, ${fmt(oy)})</span><span class="ctrl-hint">q₁=${q1s} · q₂=${q2s}</span></div>`;
+          <div class="ro-box"><span class="ro-lbl">${L('Inner product u·v', '内积 u·v')}</span><span class="ro-val ${uv > 1e-4 ? 'is-pos' : uv < -1e-4 ? 'is-neg' : ''}">${fmt(uv, 3)}</span><span class="ctrl-hint">${L('θ', '夹角 θ')} = ${fmt(theta, 1)}° · cos θ = ${fmt(cosT, 3)}</span></div>
+          <div class="ro-box"><span class="ro-lbl">${L('Norms ‖u‖, ‖v‖', '范数 ‖u‖, ‖v‖')}</span><span class="ro-val">${fmt(nu)} , ${fmt(nv)}</span><span class="ctrl-hint">‖u‖‖v‖ = ${fmt(nu * nv)}</span></div>
+          <div class="ro-box"><span class="ro-lbl">${L('projᵤ(v)', '正交投影 projᵤ(v)')}</span><span class="ro-val is-pos">(${fmt(px)}, ${fmt(py)})</span><span class="ctrl-hint">${L('scalar', '标量系数')} ${(nu > 1e-5 ? fmt(c) : '—')} · u</span></div>
+          <div class="ro-box"><span class="ro-lbl">${L('v⊥ &amp; {q₁, q₂}', '正交分量 v⊥ 与 {q₁, q₂}')}</span><span class="ro-val">(${fmt(ox)}, ${fmt(oy)})</span><span class="ctrl-hint">q₁=${q1s} · q₂=${q2s}</span></div>`;
       } else {
-        hintEl.textContent = 'Drag anywhere on the plate to orbit the 3D frame';
+        hintEl.textContent = L('Drag anywhere on the plate to orbit the 3D frame', '在图板任意位置拖拽以旋转三维坐标系');
         legEl.innerHTML = `
-          <span class="leg-item"><span class="leg-dash" style="color:var(--muted)"></span>input {v₁, v₂, v₃}</span>
+          <span class="leg-item"><span class="leg-dash" style="color:var(--muted)"></span>${L('input {v₁, v₂, v₃}', '输入基 {v₁, v₂, v₃}')}</span>
           <span class="leg-item"><span class="leg-sw" style="background:var(--cv-e1)"></span>q₁</span>
           <span class="leg-item"><span class="leg-sw" style="background:var(--cv-e2)"></span>q₂</span>
           <span class="leg-item"><span class="leg-sw" style="background:var(--cv-eigen)"></span>q₃</span>`;
         const g = gs3(PRESETS_3D[p3Idx].vs);
         const fv = a => `(${a.map(x => fmt(x)).join(', ')})`;
-        const texts = [
+        const texts = isZh() ? [
+          '从 ℝ³ 中三个线性无关的向量 v₁, v₂, v₃ 出发。',
+          '第 1 步：q₁ = v₁ / ‖v₁‖（沿 v₁ 方向的单位向量）。',
+          '第 2 步：u₂ = v₂ − (v₂·q₁)q₁，再单位化 q₂ = u₂ / ‖u₂‖（此时 q₁·q₂ = 0）。',
+          '第 3 步：u₃ = v₃ − (v₃·q₁)q₁ − (v₃·q₂)q₂，再单位化 q₃ = u₃ / ‖u₃‖（标准正交！）。'
+        ] : [
           'Starting from three linearly independent vectors v₁, v₂, v₃ ∈ ℝ³.',
           'Step 1: q₁ = v₁ / ‖v₁‖ (unit vector along v₁).',
           'Step 2: u₂ = v₂ − (v₂·q₁)q₁, then q₂ = u₂ / ‖u₂‖ (now q₁·q₂ = 0).',
@@ -1427,9 +1527,35 @@
           <div class="ro-box"><span class="ro-lbl">q₁</span><span class="ro-val">${fv(g.q1)}</span><span class="ctrl-hint">‖q₁‖ = ${fmt(norm3(g.q1))}</span></div>
           <div class="ro-box"><span class="ro-lbl">q₂</span><span class="ro-val">${fv(g.q2)}</span><span class="ctrl-hint">q₁·q₂ = ${fmt(dot3(g.q1, g.q2), 4)}</span></div>
           <div class="ro-box"><span class="ro-lbl">q₃</span><span class="ro-val is-eigen">${fv(g.q3)}</span><span class="ctrl-hint">q₁·q₃ = ${fmt(dot3(g.q1, g.q3), 4)}</span></div>
-          <div class="ro-box"><span class="ro-lbl">Orthonormality</span><span class="ro-val is-pos">QᵀQ = I₃ ✓</span><span class="ctrl-hint">q₂·q₃ = ${fmt(dot3(g.q2, g.q3), 4)}</span></div>`;
+          <div class="ro-box"><span class="ro-lbl">${L('Orthonormality', '标准正交性检验')}</span><span class="ro-val is-pos">QᵀQ = I₃ ✓</span><span class="ctrl-hint">q₂·q₃ = ${fmt(dot3(g.q2, g.q3), 4)}</span></div>`;
       }
       draw();
+    }
+
+    function syncProjLang() {
+      const zh = isZh();
+      host.querySelector('[data-pm="2d"]').textContent = L('2D Drag & Projection', '2D 拖拽与投影');
+      host.querySelector('[data-pm="3d"]').textContent = L('3D Gram–Schmidt (Orbit)', '3D 施密特正交化（旋转）');
+      const l2 = ctrl2.querySelectorAll('.ctrl-lbl');
+      if (l2[0]) l2[0].textContent = L('Presets', '预设');
+      if (l2[1]) l2[1].innerHTML = zh ? '向量 u 与向量 v <span class="ctrl-hint">双击重置</span>' : 'Vector u &amp; vector v <span class="ctrl-hint">dbl-click resets</span>';
+      if (l2[2]) l2[2].textContent = L('Cauchy–Schwarz ratio |u·v| / (‖u‖‖v‖) ≤ 1', '柯西–施瓦茨比值 |u·v| / (‖u‖‖v‖) ≤ 1');
+      const gsLbl = host.querySelector('[data-p-gs]')?.parentElement;
+      if (gsLbl && gsLbl.lastChild && gsLbl.lastChild.nodeType === 3) {
+        gsLbl.lastChild.textContent = L(' Show orthonormal basis {q₁, q₂} & unit circle', ' 显示标准正交基 {q₁, q₂} 与单位圆');
+      }
+      host.querySelector('[data-p-reset]').textContent = L('Reset', '重置');
+      const l3 = ctrl3.querySelectorAll('.ctrl-lbl');
+      if (l3[0]) l3[0].textContent = L('3D input basis {v₁, v₂, v₃}', '三维输入基 {v₁, v₂, v₃}');
+      if (l3[1]) l3[1].textContent = L('Gram–Schmidt step', '施密特正交化步骤');
+      const gsTexts = zh
+        ? ['0 · 原始基', '1 · 单位化 q₁', '2 · 正交化 q₂', '3 · 完成 q₃']
+        : ['0 · Raw basis', '1 · Normalise q₁', '2 · Orthogonalise q₂', '3 · Complete q₃'];
+      host.querySelectorAll('[data-gs]').forEach((b, i) => { b.textContent = gsTexts[i]; });
+      host.querySelector('[data-p3-reset]').textContent = L('Reset camera', '重置视角');
+      pre2.querySelectorAll('.chip').forEach((b, i) => { b.textContent = zh ? PRESETS_2D[i].zh : PRESETS_2D[i].name; });
+      pre3.querySelectorAll('.chip').forEach((b, i) => { b.textContent = zh ? PRESETS_3D[i].zh : PRESETS_3D[i].name; });
+      update();
     }
 
     const pre2 = host.querySelector('[data-p-pre2]');
@@ -1439,6 +1565,7 @@
       b.addEventListener('click', () => {
         [ux, uy] = p.u; [vx, vy] = p.v;
         pre2.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+        trackLab('projection-gs', p.id);
         update();
       });
       pre2.appendChild(b);
@@ -1449,6 +1576,7 @@
       b.className = 'chip' + (i === 0 ? ' on' : ''); b.textContent = p.name;
       b.addEventListener('click', () => {
         p3Idx = i; pre3.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+        trackLab('projection-gs', p.id);
         update();
       });
       pre3.appendChild(b);
@@ -1459,11 +1587,13 @@
       host.querySelectorAll('[data-pm]').forEach(b => { b.classList.toggle('on', b === btn); b.setAttribute('aria-selected', String(b === btn)); });
       ctrl2.hidden = mode !== '2d';
       ctrl3.hidden = mode !== '3d';
+      trackLab('projection-gs', mode);
       update();
     }));
     host.querySelectorAll('[data-gs]').forEach(b => b.addEventListener('click', () => {
       gsStep = parseInt(b.dataset.gs, 10);
       host.querySelectorAll('[data-gs]').forEach(x => x.classList.toggle('on', x === b));
+      trackLab('projection-gs');
       update();
     }));
 
@@ -1471,6 +1601,7 @@
       const apply = val => {
         if (k === 'ux') ux = val; else if (k === 'uy') uy = val; else if (k === 'vx') vx = val; else vy = val;
         pre2.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+        trackLab('projection-gs');
         update();
       };
       sl[k].addEventListener('input', () => apply(parseFloat(sl[k].value)));
@@ -1518,7 +1649,8 @@
     const end = () => { dragging = null; lastPtr = null; canvas.classList.remove('is-dragging'); draw(); };
     canvas.addEventListener('pointerup', end);
     canvas.addEventListener('pointercancel', end);
-    update();
+    syncProjLang();
+    langSyncers.push(syncProjLang);
   })();
 
   // =========================================================================
@@ -1731,69 +1863,92 @@
         const phi = Math.atan2(wPt[1], wPt[0]);
         const rr = Rw > 1e-6 ? Math.pow(Rw, 1 / nRoots) : 0;
         const isUnity = Math.abs(wPt[0] - 1) < 0.03 && Math.abs(wPt[1]) < 0.03;
-        hintEl.textContent = isUnity ? 'Drag w · ringed vertices are primitive roots (generators of μₙ ≅ Cₙ)' : 'Drag target w on the Argand plane';
+        hintEl.textContent = isUnity
+          ? L('Drag w · ringed vertices are primitive roots (generators of μₙ ≅ Cₙ)', '拖拽 w · 带外圈的顶点是本原单位根（循环群 μₙ ≅ Cₙ 的生成元）')
+          : L('Drag target w on the Argand plane', '在阿甘复平面上拖拽目标复数 w');
         let primCount = 0;
         tbody.innerHTML = Array.from({length: nRoots}, (_, k) => {
           const ang = (phi + 2 * Math.PI * k) / nRoots;
           const deg = ((ang * 180 / Math.PI) % 360 + 360) % 360;
           const prim = isUnity && gcd(k, nRoots) === 1;
           if (prim) primCount++;
-          return `<tr><td>${k}${prim ? ' <span class="root-prim">gen</span>' : ''}</td><td>${fmt(rr, 3)}</td><td>${fmt(deg, 1)}°</td><td>${fmtC(rr * Math.cos(ang), rr * Math.sin(ang))}</td></tr>`;
+          return `<tr><td>${k}${prim ? ` <span class="root-prim">${L('gen', '本原')}</span>` : ''}</td><td>${fmt(rr, 3)}</td><td>${fmt(deg, 1)}°</td><td>${fmtC(rr * Math.cos(ang), rr * Math.sin(ang))}</td></tr>`;
         }).join('');
         roEl.innerHTML = `
-          <div class="ro-box"><span class="ro-lbl">Target w</span><span class="ro-val">${fmtC(wPt[0], wPt[1])}</span><span class="ctrl-hint">|w| = ${fmt(Rw, 3)}, arg = ${fmt(phi * 180 / Math.PI, 1)}°</span></div>
-          <div class="ro-box"><span class="ro-lbl">Root radius |w|^(1/n)</span><span class="ro-val">${fmt(rr, 3)}</span><span class="ctrl-hint">regular ${nRoots}-gon</span></div>
-          <div class="ro-box"><span class="ro-lbl">Angular step 2π/n</span><span class="ro-val">${fmt(360 / nRoots, 1)}°</span><span class="ctrl-hint">${fmt(2 / nRoots, 3)}π rad</span></div>
-          <div class="ro-box"><span class="ro-lbl">${isUnity ? 'Primitive roots <span class="keep-case">φ(n)</span>' : 'Sum of all roots'}</span><span class="ro-val is-pos">${isUnity ? `${primCount} of ${nRoots}` : '0'}</span><span class="ctrl-hint">${isUnity ? 'gcd(k, n) = 1' : 'Vieta: Σ zₖ = 0'}</span></div>`;
+          <div class="ro-box"><span class="ro-lbl">${L('Target w', '目标复数 w')}</span><span class="ro-val">${fmtC(wPt[0], wPt[1])}</span><span class="ctrl-hint">|w| = ${fmt(Rw, 3)}, arg = ${fmt(phi * 180 / Math.PI, 1)}°</span></div>
+          <div class="ro-box"><span class="ro-lbl">${L('Root radius |w|^(1/n)', '方根半径 |w|^(1/n)')}</span><span class="ro-val">${fmt(rr, 3)}</span><span class="ctrl-hint">${isZh() ? `正 ${nRoots} 边形` : `regular ${nRoots}-gon`}</span></div>
+          <div class="ro-box"><span class="ro-lbl">${L('Angular step 2π/n', '角步长 2π/n')}</span><span class="ro-val">${fmt(360 / nRoots, 1)}°</span><span class="ctrl-hint">${fmt(2 / nRoots, 3)}π rad</span></div>
+          <div class="ro-box"><span class="ro-lbl">${isUnity ? L('Primitive roots <span class="keep-case">φ(n)</span>', '本原单位根 <span class="keep-case">φ(n)</span>') : L('Sum of all roots', '所有根之和')}</span><span class="ro-val is-pos">${isUnity ? (isZh() ? `${primCount} / ${nRoots} 个` : `${primCount} of ${nRoots}`) : '0'}</span><span class="ctrl-hint">${isUnity ? 'gcd(k, n) = 1' : L('Vieta: Σ zₖ = 0', '韦达定理：Σ zₖ = 0')}</span></div>`;
       } else if (mode === 'add') {
-        hintEl.textContent = 'Drag z₁ and z₂ to inspect parallelogram addition';
+        hintEl.textContent = L('Drag z₁ and z₂ to inspect parallelogram addition', '拖拽 z₁ 和 z₂ 观察平行四边形加法法则');
         const s = [z1[0] + z2[0], z1[1] + z2[1]];
         const r1 = Math.hypot(...z1), r2 = Math.hypot(...z2), rs = Math.hypot(...s);
         roEl.innerHTML = `
           <div class="ro-box"><span class="ro-lbl">z₁</span><span class="ro-val">${fmtC(...z1)}</span><span class="ctrl-hint">|z₁| = ${fmt(r1)}</span></div>
           <div class="ro-box"><span class="ro-lbl">z₂</span><span class="ro-val">${fmtC(...z2)}</span><span class="ctrl-hint">|z₂| = ${fmt(r2)}</span></div>
           <div class="ro-box"><span class="ro-lbl">z₁ + z₂</span><span class="ro-val">${fmtC(...s)}</span><span class="ctrl-hint">|z₁+z₂| = ${fmt(rs)}</span></div>
-          <div class="ro-box"><span class="ro-lbl">Triangle inequality</span><span class="ro-val is-pos">${fmt(rs)} ≤ ${fmt(r1 + r2)}</span><span class="ctrl-hint">|z₁+z₂| ≤ |z₁|+|z₂|</span></div>`;
+          <div class="ro-box"><span class="ro-lbl">${L('Triangle inequality', '三角不等式')}</span><span class="ro-val is-pos">${fmt(rs)} ≤ ${fmt(r1 + r2)}</span><span class="ctrl-hint">|z₁+z₂| ≤ |z₁|+|z₂|</span></div>`;
       } else if (mode === 'mul') {
-        hintEl.textContent = 'Drag z₁ and z₂ — moduli multiply, arguments add';
+        hintEl.textContent = L('Drag z₁ and z₂ — moduli multiply, arguments add', '拖拽 z₁ 和 z₂——模长相乘，辐角相加');
         const p = [z1[0] * z2[0] - z1[1] * z2[1], z1[0] * z2[1] + z1[1] * z2[0]];
         const r1 = Math.hypot(...z1), r2 = Math.hypot(...z2);
         const a1 = Math.atan2(z1[1], z1[0]) * 180 / Math.PI, a2 = Math.atan2(z2[1], z2[0]) * 180 / Math.PI;
         const ap = Math.atan2(p[1], p[0]) * 180 / Math.PI;
         roEl.innerHTML = `
-          <div class="ro-box"><span class="ro-lbl">z₁ · z₂</span><span class="ro-val">${fmtC(...p)}</span><span class="ctrl-hint">Cartesian product</span></div>
-          <div class="ro-box"><span class="ro-lbl">Moduli multiply</span><span class="ro-val">${fmt(r1)} × ${fmt(r2)} = ${fmt(r1 * r2)}</span><span class="ctrl-hint">|z₁z₂| = |z₁||z₂|</span></div>
-          <div class="ro-box"><span class="ro-lbl">Arguments add</span><span class="ro-val">${fmt(a1, 1)}° + ${fmt(a2, 1)}°</span><span class="ctrl-hint">principal Arg = ${fmt(ap, 1)}°</span></div>`;
+          <div class="ro-box"><span class="ro-lbl">z₁ · z₂</span><span class="ro-val">${fmtC(...p)}</span><span class="ctrl-hint">${L('Cartesian product', '代数形式乘积')}</span></div>
+          <div class="ro-box"><span class="ro-lbl">${L('Moduli multiply', '模长相乘')}</span><span class="ro-val">${fmt(r1)} × ${fmt(r2)} = ${fmt(r1 * r2)}</span><span class="ctrl-hint">|z₁z₂| = |z₁||z₂|</span></div>
+          <div class="ro-box"><span class="ro-lbl">${L('Arguments add', '辐角相加')}</span><span class="ro-val">${fmt(a1, 1)}° + ${fmt(a2, 1)}°</span><span class="ctrl-hint">${L('principal Arg', '主辐角 Arg')} = ${fmt(ap, 1)}°</span></div>`;
       } else {
-        hintEl.textContent = 'Drag z across the unit circle to see 1/z = z̄ / |z|² invert inside ↔ outside';
+        hintEl.textContent = L('Drag z across the unit circle to see 1/z = z̄ / |z|² invert inside ↔ outside', '将 z 拖过单位圆，观察 1/z = z̄ / |z|² 在圆内外反演');
         const r = Math.hypot(...z1), r2 = r * r;
         const inv = r2 > 1e-4 ? [z1[0] / r2, -z1[1] / r2] : [NaN, NaN];
         const a1 = Math.atan2(z1[1], z1[0]) * 180 / Math.PI;
         roEl.innerHTML = `
           <div class="ro-box"><span class="ro-lbl">z</span><span class="ro-val">${fmtC(...z1)}</span><span class="ctrl-hint">|z| = ${fmt(r)}, arg = ${fmt(a1, 1)}°</span></div>
-          <div class="ro-box"><span class="ro-lbl">Conjugate z̄</span><span class="ro-val">${fmtC(z1[0], -z1[1])}</span><span class="ctrl-hint">z·z̄ = |z|² = ${fmt(r2)}</span></div>
-          <div class="ro-box"><span class="ro-lbl">Inverse 1/z</span><span class="ro-val">${r2 > 1e-4 ? fmtC(...inv) : 'undefined (z=0)'}</span><span class="ctrl-hint">|1/z| = ${r > 1e-4 ? fmt(1 / r) : '∞'}</span></div>`;
+          <div class="ro-box"><span class="ro-lbl">${L('Conjugate z̄', '复共轭 z̄')}</span><span class="ro-val">${fmtC(z1[0], -z1[1])}</span><span class="ctrl-hint">z·z̄ = |z|² = ${fmt(r2)}</span></div>
+          <div class="ro-box"><span class="ro-lbl">${L('Inverse 1/z', '倒数 1/z')}</span><span class="ro-val">${r2 > 1e-4 ? fmtC(...inv) : L('undefined (z=0)', '无定义 (z=0)')}</span><span class="ctrl-hint">|1/z| = ${r > 1e-4 ? fmt(1 / r) : '∞'}</span></div>`;
       }
       draw();
+    }
+
+    function syncArgandLang() {
+      const zh = isZh();
+      host.querySelector('[data-cm="roots"]').textContent = L('n-th Roots (zⁿ = w)', 'n 次方根 (zⁿ = w)');
+      host.querySelector('[data-cm="add"]').textContent = L('Addition (z₁ + z₂)', '加法 (z₁ + z₂)');
+      host.querySelector('[data-cm="mul"]').textContent = L('Multiply (z₁ · z₂)', '乘法 (z₁ · z₂)');
+      host.querySelector('[data-cm="inv"]').textContent = L('Conjugate & 1/z', '共轭与反演 (1/z)');
+      const nSub = rootsUI.querySelector('.sl-sub');
+      if (nSub) nSub.textContent = L('degree of zⁿ = w', 'zⁿ = w 的次数');
+      const rLbls = rootsUI.querySelectorAll('.ctrl-lbl');
+      if (rLbls[0]) rLbls[0].textContent = L('Target w presets', '目标 w 预设');
+      if (rLbls[1]) rLbls[1].textContent = L('All n roots (polar & Cartesian)', '全部 n 个根（极坐标与代数形式）');
+      const wUnity = host.querySelector('[data-w="1,0"]');
+      if (wUnity) wUnity.textContent = L('w = 1 (unity)', 'w = 1（单位根）');
+      const pLbl = pairUI.querySelector('.ctrl-lbl');
+      if (pLbl) pLbl.innerHTML = zh ? '复数坐标 <span class="ctrl-hint">或直接拖拽</span>' : 'Complex coordinates <span class="ctrl-hint">or drag directly</span>';
+      host.querySelector('[data-c-reset]').textContent = L('Reset z₁, z₂', '重置 z₁, z₂');
+      update();
     }
 
     host.querySelectorAll('[data-cm]').forEach(btn => btn.addEventListener('click', () => {
       mode = btn.dataset.cm;
       host.querySelectorAll('[data-cm]').forEach(b => { b.classList.toggle('on', b === btn); b.setAttribute('aria-selected', String(b === btn)); });
+      trackLab('complex-argand', mode);
       update();
     }));
-    slN.addEventListener('input', () => { nRoots = parseInt(slN.value, 10); update(); });
+    slN.addEventListener('input', () => { nRoots = parseInt(slN.value, 10); trackLab('complex-argand'); update(); });
     bindDblClickReset(slN, 6, v => { nRoots = v; update(); });
     host.querySelectorAll('[data-w]').forEach(btn => btn.addEventListener('click', () => {
       wPt = btn.dataset.w.split(',').map(Number);
       host.querySelectorAll('[data-w]').forEach(x => x.classList.toggle('on', x === btn));
+      trackLab('complex-argand', 'w');
       update();
     }));
     [[sl1x, 0, z1, 1.5], [sl1y, 1, z1, 1], [sl2x, 0, z2, -0.5], [sl2y, 1, z2, 1.5]].forEach(([el, i, arr, def]) => {
-      el.addEventListener('input', () => { arr[i] = parseFloat(el.value); update(); });
+      el.addEventListener('input', () => { arr[i] = parseFloat(el.value); trackLab('complex-argand'); update(); });
       bindDblClickReset(el, def, v => { arr[i] = v; update(); });
     });
-    host.querySelector('[data-c-reset]').addEventListener('click', () => { z1[0] = 1.5; z1[1] = 1; z2[0] = -0.5; z2[1] = 1.5; update(); });
+    host.querySelector('[data-c-reset]').addEventListener('click', () => { z1[0] = 1.5; z1[1] = 1; z2[0] = -0.5; z2[1] = 1.5; trackLab('complex-argand', 'reset'); update(); });
 
     canvas.addEventListener('pointerdown', e => {
       const r = canvas.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
@@ -1821,7 +1976,8 @@
     const end = () => { dragging = null; canvas.classList.remove('is-dragging'); draw(); };
     canvas.addEventListener('pointerup', end);
     canvas.addEventListener('pointercancel', end);
-    update();
+    syncArgandLang();
+    langSyncers.push(syncArgandLang);
   })();
 
   // =========================================================================
@@ -1951,20 +2107,23 @@
       if (bStep < 1) bStep = 1;
       eBody.innerHTML = res.divs.map((d, i) => {
         const isGcd = d.r2 === res.g && (i === res.divs.length - 2);
-        return `<tr class="${isGcd ? 'is-gcd' : ''}"><td>${i + 1}</td><td>${d.r0} = ${d.q} · ${d.r1} + ${d.r2}</td><td>${d.r2}${d.r2 === 0 ? ' (stop)' : isGcd ? ' ← gcd' : ''}</td></tr>`;
+        return `<tr class="${isGcd ? 'is-gcd' : ''}"><td>${i + 1}</td><td>${d.r0} = ${d.q} · ${d.r1} + ${d.r2}</td><td>${d.r2}${d.r2 === 0 ? L(' (stop)', '（终止）') : isGcd ? L(' ← gcd', ' ← 最大公约数') : ''}</td></tr>`;
       }).join('');
-      eBack.innerHTML = res.subLines.slice(0, bStep).map((line, i) =>
-        `<li class="${i === bStep - 1 ? 'is-cur' : ''}">${esc(line).replace(/-/g, '−')}</li>`
-      ).join('');
+      eBack.innerHTML = res.subLines.slice(0, bStep).map((line, i) => {
+        const disp = isZh() ? line.replace(/^Substitute /, '代入 ') : line;
+        return `<li class="${i === bStep - 1 ? 'is-cur' : ''}">${esc(disp).replace(/-/g, '−')}</li>`;
+      }).join('');
       const fmtP = k => k < 0 ? `(−${-k})` : String(k);
       const check = a * res.x + b * res.y;
-      eBox.textContent = `${a}·${fmtP(res.x)} + ${b}·${fmtP(res.y)} = ${res.g}   (check: ${check})`;
+      eBox.textContent = `${a}·${fmtP(res.x)} + ${b}·${fmtP(res.y)} = ${res.g}   (${L('check', '验算')}: ${check})`;
       lastBezoutPlain = `${a}*(${res.x}) + ${b}*(${res.y}) = ${res.g} = gcd(${a}, ${b})`;
       if (res.g === 1 && b > 1) {
         const inv = ((res.x % b) + b) % b;
         eInv.textContent = `gcd = 1 ⇒ ${a}⁻¹ ≡ ${inv} (mod ${b})`;
       } else {
-        eInv.textContent = `gcd = ${res.g} > 1 ⇒ ${a} has NO inverse mod ${b}`;
+        eInv.textContent = isZh()
+          ? `gcd = ${res.g} > 1 ⇒ ${a} 在模 ${b} 下无逆元`
+          : `gcd = ${res.g} > 1 ⇒ ${a} has NO inverse mod ${b}`;
       }
     }
 
@@ -2049,50 +2208,102 @@
       }
       const isField = phi === modN - 1;
       clRo.innerHTML = `
-        <div class="ro-box"><span class="ro-lbl"><span class="keep-case">φ(${modN})</span> units</span><span class="ro-val is-pos">${phi}</span><span class="ctrl-hint">${isField ? 'prime ⇒ field 𝔽_' + modN : `${zd} zero divisor${zd === 1 ? '' : 's'}`}</span></div>
-        <div class="ro-box"><span class="ro-lbl">Class [${modA}]</span><span class="ro-val ${isUnit ? 'is-pos' : 'is-warn'}">${isUnit ? 'Unit' : 'Zero divisor'}</span><span class="ctrl-hint">ord₊ = ${ordPlus}</span></div>
-        <div class="ro-box"><span class="ro-lbl">Mult. order ord×</span><span class="ro-val">${ordMul}</span><span class="ctrl-hint">${isUnit ? `${ordMul} | ${phi} (Lagrange ✓)` : 'not in (ℤ/nℤ)×'}</span></div>`;
+        <div class="ro-box"><span class="ro-lbl"><span class="keep-case">φ(${modN})</span> ${L('units', '个可逆元')}</span><span class="ro-val is-pos">${phi}</span><span class="ctrl-hint">${isField ? L('prime ⇒ field 𝔽_' + modN, '素数 ⇒ 有限域 𝔽_' + modN) : (isZh() ? `${zd} 个零因子` : `${zd} zero divisor${zd === 1 ? '' : 's'}`)}</span></div>
+        <div class="ro-box"><span class="ro-lbl">${L(`Class [${modA}]`, `剩余类 [${modA}]`)}</span><span class="ro-val ${isUnit ? 'is-pos' : 'is-warn'}">${isUnit ? L('Unit', '可逆元') : L('Zero divisor', '零因子')}</span><span class="ctrl-hint">ord₊ = ${ordPlus}</span></div>
+        <div class="ro-box"><span class="ro-lbl">${L('Mult. order ord×', '乘法阶 ord×')}</span><span class="ro-val">${ordMul}</span><span class="ctrl-hint">${isUnit ? `${ordMul} | ${phi} (${L('Lagrange ✓', '拉格朗日 ✓')})` : L('not in (ℤ/nℤ)×', '不属于 (ℤ/nℤ)×')}</span></div>`;
       drawClock();
+    }
+
+    function syncEuclidLang() {
+      const zh = isZh();
+      const cards = host.querySelectorAll('.euclid-card');
+      if (cards[0]) {
+        const lbls = cards[0].querySelectorAll('.ctrl-lbl');
+        if (lbls[0]) lbls[0].textContent = L('Part A · Euclidean Algorithm & Bézout Identity', 'A 部分 · 欧几里得算法与裴蜀恒等式');
+        if (lbls[1] && lbls[1].firstChild && lbls[1].firstChild.nodeType === 3) {
+          lbls[1].firstChild.textContent = L('Back-substitution steps ', '回代步骤 ');
+        }
+        const ths = cards[0].querySelectorAll('.euclid-table thead th');
+        const h = zh ? ['步数', '带余除法 (rᵢ₋₁ = qᵢ·rᵢ + rᵢ₊₁)', '余数'] : ['Step', 'Division (rᵢ₋₁ = qᵢ·rᵢ + rᵢ₊₁)', 'Remainder'];
+        ths.forEach((th, i) => { if (h[i]) th.textContent = h[i]; });
+      }
+      if (cards[1]) {
+        const l0 = cards[1].querySelector('.ctrl-lbl');
+        if (l0) l0.textContent = L('Part B · Modular Arithmetic Clock (ℤ/nℤ)', 'B 部分 · 模算术时钟 (ℤ/nℤ)');
+        const leg = cards[1].querySelector('.lab-legend');
+        if (leg) leg.innerHTML = `
+          <span class="leg-item"><span class="leg-sq" style="color:var(--cv-det-pos);background:var(--cv-det-pos)"></span>${L('Unit (gcd=1)', '可逆元 (gcd=1)')}</span>
+          <span class="leg-item"><span class="leg-sq" style="color:var(--cv-eps);background:var(--cv-eps)"></span>${L('Zero divisor', '零因子')}</span>
+          <span class="leg-item"><span class="leg-sq" style="color:var(--cv-axis);background:var(--cv-axis)"></span>0</span>`;
+        const subs = cards[1].querySelectorAll('.sl-sub');
+        if (subs[0]) subs[0].textContent = L('modulus', '模数');
+        if (subs[1]) subs[1].textContent = L('element', '元素');
+      }
+      const abMap = {
+        '17,43': ['(17, 43) coprime', '(17, 43) 互素'],
+        '89,55': ['(89, 55) Fibonacci', '(89, 55) 斐波那契'],
+        '5,12': ['(5, 12) unit mod 12', '(5, 12) 模 12 可逆元'],
+      };
+      host.querySelectorAll('[data-ab]').forEach(b => {
+        const p = abMap[b.dataset.ab];
+        if (p) b.textContent = zh ? p[1] : p[0];
+      });
+      host.querySelector('[data-eb="all"]').textContent = L('All', '全部');
+      host.querySelector('[data-e-copy]').textContent = L('Copy Bézout identity', '复制裴蜀恒等式');
+      host.querySelector('[data-clm="chords"]').textContent = L('Multiply chords (k ↦ ak)', '乘法弦图 (k ↦ ak)');
+      host.querySelector('[data-clm="powers"]').textContent = L('Cyclic powers (aᵏ mod n)', '循环幂次 (aᵏ mod n)');
+      const c7 = host.querySelector('[data-clpre="7,3"]');
+      if (c7) c7.textContent = L('ℤ/7ℤ (prime field)', 'ℤ/7ℤ（素域）');
+      const c12 = host.querySelector('[data-clpre="12,4"]');
+      if (c12) c12.textContent = L('ℤ/12ℤ · a=4 (zd)', 'ℤ/12ℤ · a=4（零因子）');
+      host.querySelector('[data-cl-sync]').textContent = L('Send (a, n) to Euclid ←', '发送 (a, n) 到欧几里得 ←');
+      renderEuclid();
+      renderClock();
     }
 
     host.querySelectorAll('[data-ab]').forEach(b => b.addEventListener('click', () => {
       [A, B] = b.dataset.ab.split(',').map(Number);
       inpA.value = A; inpB.value = B; bStep = 99;
       host.querySelectorAll('[data-ab]').forEach(x => x.classList.toggle('on', x === b));
+      trackLab('euclid-mod', 'ab');
       renderEuclid();
     }));
-    const onInp = () => { A = parseInt(inpA.value, 10) || 1; B = parseInt(inpB.value, 10) || 1; bStep = 99; host.querySelectorAll('[data-ab]').forEach(x => x.classList.remove('on')); renderEuclid(); };
+    const onInp = () => { A = parseInt(inpA.value, 10) || 1; B = parseInt(inpB.value, 10) || 1; bStep = 99; host.querySelectorAll('[data-ab]').forEach(x => x.classList.remove('on')); trackLab('euclid-mod'); renderEuclid(); };
     inpA.addEventListener('input', onInp); inpB.addEventListener('input', onInp);
     host.querySelectorAll('[data-eb]').forEach(b => b.addEventListener('click', () => {
       const a = b.dataset.eb;
       if (a === 'prev') bStep = Math.max(1, bStep - 1);
       else if (a === 'next') bStep++;
       else bStep = 99;
+      trackLab('euclid-mod');
       renderEuclid();
     }));
-    host.querySelector('[data-e-copy]').addEventListener('click', e => copyText(lastBezoutPlain, e.currentTarget));
+    host.querySelector('[data-e-copy]').addEventListener('click', e => copyText(lastBezoutPlain, e.currentTarget, 'euclid'));
     host.querySelectorAll('[data-clm]').forEach(b => b.addEventListener('click', () => {
       clockMode = b.dataset.clm;
       host.querySelectorAll('[data-clm]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', String(x === b)); });
+      trackLab('euclid-mod', clockMode);
       drawClock();
     }));
-    slN.addEventListener('input', () => { modN = parseInt(slN.value, 10); host.querySelectorAll('[data-clpre]').forEach(x => x.classList.remove('on')); renderClock(); });
-    slA.addEventListener('input', () => { modA = parseInt(slA.value, 10); host.querySelectorAll('[data-clpre]').forEach(x => x.classList.remove('on')); renderClock(); });
+    slN.addEventListener('input', () => { modN = parseInt(slN.value, 10); host.querySelectorAll('[data-clpre]').forEach(x => x.classList.remove('on')); trackLab('euclid-mod'); renderClock(); });
+    slA.addEventListener('input', () => { modA = parseInt(slA.value, 10); host.querySelectorAll('[data-clpre]').forEach(x => x.classList.remove('on')); trackLab('euclid-mod'); renderClock(); });
     bindDblClickReset(slN, 12, v => { modN = v; renderClock(); });
     bindDblClickReset(slA, 5, v => { modA = v; renderClock(); });
     host.querySelectorAll('[data-clpre]').forEach(b => b.addEventListener('click', () => {
       [modN, modA] = b.dataset.clpre.split(',').map(Number);
       host.querySelectorAll('[data-clpre]').forEach(x => x.classList.toggle('on', x === b));
+      trackLab('euclid-mod', 'clk');
       renderClock();
     }));
     host.querySelector('[data-cl-sync]').addEventListener('click', () => {
       A = modA; B = modN; inpA.value = A; inpB.value = B; bStep = 99;
       host.querySelectorAll('[data-ab]').forEach(x => x.classList.remove('on'));
+      trackLab('euclid-mod', 'sync');
       renderEuclid();
     });
 
-    renderEuclid();
-    renderClock();
+    syncEuclidLang();
+    langSyncers.push(syncEuclidLang);
   })();
 
   // =========================================================================
@@ -2102,38 +2313,59 @@
     const host = document.getElementById('mount-epsilon-n');
     if (!host) return;
     const SEQS = [
-      {id: 'inv', label: '1 / n', L: 0, conv: true, ymin: -0.35, ymax: 1.25, fn: n => 1 / n,
+      {id: 'inv', label: '1 / n', labelZh: '1 / n', L: 0, conv: true, ymin: -0.35, ymax: 1.25, fn: n => 1 / n,
        sharp: eps => Math.floor(1 / eps),
-       proof: eps => `Given ε = ${fmt(eps, 2)} > 0, choose N = ⌊1/ε⌋ = ${Math.floor(1 / eps)}. For all n > N, we have n > 1/ε, hence |1/n − 0| = 1/n < ε.`},
-      {id: 'alt', label: '(−1)ⁿ / n', L: 0, conv: true, ymin: -1.15, ymax: 0.75, fn: n => Math.pow(-1, n) / n,
+       proof: eps => L(
+         `Given ε = ${fmt(eps, 2)} > 0, choose N = ⌊1/ε⌋ = ${Math.floor(1 / eps)}. For all n > N, we have n > 1/ε, hence |1/n − 0| = 1/n < ε.`,
+         `任给 ε = ${fmt(eps, 2)} > 0，取 N = ⌊1/ε⌋ = ${Math.floor(1 / eps)}。对一切 n > N，有 n > 1/ε，故 |1/n − 0| = 1/n < ε。`
+       )},
+      {id: 'alt', label: '(−1)ⁿ / n', labelZh: '(−1)ⁿ / n', L: 0, conv: true, ymin: -1.15, ymax: 0.75, fn: n => Math.pow(-1, n) / n,
        sharp: eps => Math.floor(1 / eps),
-       proof: eps => `Given ε = ${fmt(eps, 2)} > 0, choose N = ⌊1/ε⌋ = ${Math.floor(1 / eps)}. Then |(−1)ⁿ/n − 0| = 1/n < ε for every n > N.`},
-      {id: 'rat', label: '(2n+1)/(n+3)', L: 2, conv: true, ymin: 0.5, ymax: 2.5, fn: n => (2 * n + 1) / (n + 3),
+       proof: eps => L(
+         `Given ε = ${fmt(eps, 2)} > 0, choose N = ⌊1/ε⌋ = ${Math.floor(1 / eps)}. Then |(−1)ⁿ/n − 0| = 1/n < ε for every n > N.`,
+         `任给 ε = ${fmt(eps, 2)} > 0，取 N = ⌊1/ε⌋ = ${Math.floor(1 / eps)}。则对每个 n > N 均有 |(−1)ⁿ/n − 0| = 1/n < ε。`
+       )},
+      {id: 'rat', label: '(2n+1)/(n+3)', labelZh: '(2n+1)/(n+3)', L: 2, conv: true, ymin: 0.5, ymax: 2.5, fn: n => (2 * n + 1) / (n + 3),
        sharp: eps => Math.max(0, Math.floor(5 / eps - 3)),
-       proof: eps => `Compute |aₙ − 2| = |(2n+1 − 2n − 6)/(n+3)| = 5/(n+3). To force 5/(n+3) < ε, take n > 5/ε − 3 = ${fmt(5 / eps - 3, 2)}, so N = ${Math.max(0, Math.floor(5 / eps - 3))} works.`},
-      {id: 'geo', label: '(0.85)ⁿ', L: 0, conv: true, ymin: -0.25, ymax: 1.15, fn: n => Math.pow(0.85, n),
+       proof: eps => L(
+         `Compute |aₙ − 2| = |(2n+1 − 2n − 6)/(n+3)| = 5/(n+3). To force 5/(n+3) < ε, take n > 5/ε − 3 = ${fmt(5 / eps - 3, 2)}, so N = ${Math.max(0, Math.floor(5 / eps - 3))} works.`,
+         `计算 |aₙ − 2| = 5/(n+3)。要使 5/(n+3) < ε，只需 n > 5/ε − 3 = ${fmt(5 / eps - 3, 2)}，因此取 N = ${Math.max(0, Math.floor(5 / eps - 3))} 即可。`
+       )},
+      {id: 'geo', label: '(0.85)ⁿ', labelZh: '(0.85)ⁿ', L: 0, conv: true, ymin: -0.25, ymax: 1.15, fn: n => Math.pow(0.85, n),
        sharp: eps => eps >= 1 ? 0 : Math.floor(Math.log(eps) / Math.log(0.85)),
-       proof: eps => `Given ε = ${fmt(eps, 2)} > 0, solve 0.85ⁿ < ε ⇒ n > ln(ε)/ln(0.85) ≈ ${fmt(Math.log(eps) / Math.log(0.85), 2)} (note ln 0.85 < 0 flips the inequality!).`},
-      {id: 'osc', label: '(−1)ⁿ (diverges)', L: 0, conv: false, ymin: -1.4, ymax: 1.4, fn: n => Math.pow(-1, n),
+       proof: eps => L(
+         `Given ε = ${fmt(eps, 2)} > 0, solve 0.85ⁿ < ε ⇒ n > ln(ε)/ln(0.85) ≈ ${fmt(Math.log(eps) / Math.log(0.85), 2)} (note ln 0.85 < 0 flips the inequality!).`,
+         `任给 ε = ${fmt(eps, 2)} > 0，解 0.85ⁿ < ε ⇒ n > ln(ε)/ln(0.85) ≈ ${fmt(Math.log(eps) / Math.log(0.85), 2)}（注意 ln 0.85 < 0 会反转不等号方向！）。`
+       )},
+      {id: 'osc', label: '(−1)ⁿ (diverges)', labelZh: '(−1)ⁿ（发散）', L: 0, conv: false, ymin: -1.4, ymax: 1.4, fn: n => Math.pow(-1, n),
        sharp: null,
-       proof: () => `Suppose (−1)ⁿ → L. Take ε = 1. For even n > N, |1 − L| < 1; for odd n > N, |−1 − L| < 1. By triangle inequality, 2 = |1 − (−1)| ≤ |1 − L| + |L + 1| < 2, contradiction!`},
-      {id: 'unb', label: 'n / 12 (diverges)', L: 1.5, conv: false, ymin: -0.2, ymax: 4.0, fn: n => n / 12,
+       proof: () => L(
+         'Suppose (−1)ⁿ → L. Take ε = 1. For even n > N, |1 − L| < 1; for odd n > N, |−1 − L| < 1. By triangle inequality, 2 = |1 − (−1)| ≤ |1 − L| + |L + 1| < 2, contradiction!',
+         '反证：假设 (−1)ⁿ → L，取 ε = 1。对偶数 n > N 有 |1 − L| < 1，对奇数 n > N 有 |−1 − L| < 1。由三角不等式得 2 ≤ |1 − L| + |L + 1| < 2，矛盾！'
+       )},
+      {id: 'unb', label: 'n / 12 (diverges)', labelZh: 'n / 12（发散）', L: 1.5, conv: false, ymin: -0.2, ymax: 4.0, fn: n => n / 12,
        sharp: null,
-       proof: () => `Every convergent sequence is bounded. For any candidate L and M = |L| + 1, taking n > 12M gives n/12 > M, leaving any ε-band permanently.`},
+       proof: () => L(
+         'Every convergent sequence is bounded. For any candidate L and M = |L| + 1, taking n > 12M gives n/12 > M, leaving any ε-band permanently.',
+         '收敛数列必有界。对任意候选极限 L 与 M = |L| + 1，取 n > 12M 就有 n/12 > M，永久逃出任意 ε 邻域带。'
+       )},
     ];
     const SETS = [
       {label: '{1 − 1/n : n ≥ 1}', sup: 1, hasMax: false, inf: 0, hasMin: true, min: -0.2, max: 1.35,
        pts: Array.from({length: 36}, (_, i) => 1 - 1 / (i + 1)), interval: null,
        witness: eps => { const k = Math.floor(1 / eps) + 1; return {x: 1 - 1 / k, txt: `1 − 1/${k} = ${fmt(1 - 1 / k, 4)}`}; },
-       note: 'sup S = 1 ∉ S (no maximum!). For any ε > 0, pick n > 1/ε by the Archimedean property.'},
+       note: 'sup S = 1 ∉ S (no maximum!). For any ε > 0, pick n > 1/ε by the Archimedean property.',
+       noteZh: 'sup S = 1 ∉ S（无最大值！）。对任意 ε > 0，由阿基米德性质取 n > 1/ε 即可。'},
       {label: '(−1, 2]', sup: 2, hasMax: true, inf: -1, hasMin: false, min: -1.5, max: 2.5,
        pts: [], interval: [-1, 2, false, true],
-       witness: () => ({x: 2, txt: '2 ∈ S itself'}),
-       note: 'sup S = max S = 2 ∈ S, whereas inf S = −1 ∉ S (no minimum!).'},
+       witness: () => ({x: 2, txt: L('2 ∈ S itself', '2 ∈ S 本身')}),
+       note: 'sup S = max S = 2 ∈ S, whereas inf S = −1 ∉ S (no minimum!).',
+       noteZh: 'sup S = max S = 2 ∈ S，而 inf S = −1 ∉ S（无最小值！）。'},
       {label: '{q ∈ ℚ : q² < 2}', sup: Math.SQRT2, hasMax: false, inf: -Math.SQRT2, hasMin: false, min: -1.8, max: 1.8,
        pts: [], interval: [-Math.SQRT2, Math.SQRT2, false, false], rational: true,
        witness: eps => { const q = Math.floor((Math.SQRT2 - eps * 0.35) * 100) / 100; return {x: q, txt: `${q.toFixed(2)} ∈ ℚ (q² = ${(q * q).toFixed(4)} < 2)`}; },
-       note: 'Bounded above in ℚ, yet sup S = √2 ∉ ℚ — the canonical proof that ℝ is complete while ℚ is not.'},
+       note: 'Bounded above in ℚ, yet sup S = √2 ∉ ℚ — the canonical proof that ℝ is complete while ℚ is not.',
+       noteZh: '在 ℚ 中有上界，但 sup S = √2 ∉ ℚ——这正是 ℝ 完备而 ℚ 不完备的经典例证。'},
     ];
 
     let mode = 'seq', sIdx = 0, eps = 0.2, Nval = 6, setIdx = 0, setEps = 0.2;
@@ -2316,14 +2548,14 @@
         const xw = X(wit.x);
         ctx.beginPath(); ctx.arc(xw, ym, 7.5, 0, Math.PI * 2);
         ctx.strokeStyle = P.ok; ctx.lineWidth = 2; ctx.stroke();
-        drawLabel(ctx, `witness x ∈ S`, xw, ym + 34, P.ok, 11.5, 'center');
+        drawLabel(ctx, L('witness x ∈ S', '见证点 x ∈ S'), xw, ym + 34, P.ok, 11.5, 'center');
       }
     });
 
     function update() {
       if (mode === 'seq') {
         const sq = SEQS[sIdx];
-        hintEl.textContent = 'Filled dots = inside (L−ε, L+ε) · hollow dots = outside';
+        hintEl.textContent = L('Filled dots = inside (L−ε, L+ε) · hollow dots = outside', '实心点 = 落在 (L−ε, L+ε) 内 · 空心点 = 在邻域带外');
         host.querySelector('[data-epv="eps"]').textContent = eps.toFixed(2);
         host.querySelector('[data-epv="n"]').textContent = String(Nval);
         slEps.value = eps; slN.value = Nval;
@@ -2335,32 +2567,44 @@
         const sharpN = sq.conv ? sq.sharp(eps) : null;
         if (!sq.conv) {
           verdEl.className = 'verdict-pill bad';
-          verdEl.textContent = `✕ Diverges — fails at n = ${firstFail > 0 ? firstFail : '∞'} (no single L works)`;
+          verdEl.textContent = L(
+            `✕ Diverges — fails at n = ${firstFail > 0 ? firstFail : '∞'} (no single L works)`,
+            `✕ 发散——在 n = ${firstFail > 0 ? firstFail : '∞'} 处失效（不存在极限 L）`
+          );
         } else if (Nval >= sharpN) {
           verdEl.className = 'verdict-pill ok';
-          verdEl.textContent = `✓ Holds for ALL n > ${Nval} (sharp N(ε) = ${sharpN})`;
+          verdEl.textContent = L(
+            `✓ Holds for ALL n > ${Nval} (sharp N(ε) = ${sharpN})`,
+            `✓ 对所有 n > ${Nval} 均成立（紧界 N(ε) = ${sharpN}）`
+          );
         } else {
           verdEl.className = 'verdict-pill bad';
-          verdEl.textContent = `✕ Too small! Fails at n = ${firstFail} (need N ≥ ${sharpN})`;
+          verdEl.textContent = L(
+            `✕ Too small! Fails at n = ${firstFail} (need N ≥ ${sharpN})`,
+            `✕ N 太小！在 n = ${firstFail} 处超出邻域带（需 N ≥ ${sharpN}）`
+          );
         }
         roEl.innerHTML = `
-          <div class="ro-box"><span class="ro-lbl">Band <span class="keep-case">(L − ε, L + ε)</span></span><span class="ro-val">(${fmt(sq.L - eps)}, ${fmt(sq.L + eps)})</span></div>
-          <div class="ro-box"><span class="ro-lbl">Your <span class="keep-case">N</span></span><span class="ro-val">${Nval}</span></div>
-          <div class="ro-box"><span class="ro-lbl">Sharp <span class="keep-case">N(ε)</span></span><span class="ro-val ${sq.conv ? 'is-pos' : 'is-warn'}">${sq.conv ? sharpN : 'None'}</span></div>
+          <div class="ro-box"><span class="ro-lbl">${L('Band', '邻域带')} <span class="keep-case">(L − ε, L + ε)</span></span><span class="ro-val">(${fmt(sq.L - eps)}, ${fmt(sq.L + eps)})</span></div>
+          <div class="ro-box"><span class="ro-lbl">${L('Your', '你的')} <span class="keep-case">N</span></span><span class="ro-val">${Nval}</span></div>
+          <div class="ro-box"><span class="ro-lbl">${L('Sharp', '紧界')} <span class="keep-case">N(ε)</span></span><span class="ro-val ${sq.conv ? 'is-pos' : 'is-warn'}">${sq.conv ? sharpN : L('None', '不存在')}</span></div>
           <div class="ro-box"><span class="ro-lbl"><span class="keep-case">|aₙ₊₁ − L|</span></span><span class="ro-val">${fmt(Math.abs(sq.fn(Nval + 1) - sq.L), 3)}</span></div>`;
         proofEl.textContent = sq.proof(eps);
       } else {
         const st = SETS[setIdx];
-        hintEl.textContent = 'Amber strip = (sup S − ε, sup S] · ringed point witnesses x ∈ S';
+        hintEl.textContent = L('Amber strip = (sup S − ε, sup S] · ringed point witnesses x ∈ S', '琥珀色区域 = (sup S − ε, sup S] · 外圈点为见证元 x ∈ S');
         host.querySelector('[data-supv="eps"]').textContent = setEps.toFixed(2);
         const wit = st.witness(setEps);
         verdEl.className = 'verdict-pill ok';
-        verdEl.textContent = `✓ Found x = ${wit.txt} with sup S − ε < x ≤ sup S`;
+        verdEl.textContent = L(
+          `✓ Found x = ${wit.txt} with sup S − ε < x ≤ sup S`,
+          `✓ 找到见证点 x = ${wit.txt}，满足 sup S − ε < x ≤ sup S`
+        );
         roEl.innerHTML = `
-          <div class="ro-box"><span class="ro-lbl">sup S</span><span class="ro-val is-pos">${fmt(st.sup, 4)}</span><span class="ctrl-hint">${st.hasMax ? '∈ S (so max S exists)' : '∉ S (no maximum)'}</span></div>
-          <div class="ro-box"><span class="ro-lbl">inf S</span><span class="ro-val">${fmt(st.inf, 4)}</span><span class="ctrl-hint">${st.hasMin ? '∈ S (so min S exists)' : '∉ S (no minimum)'}</span></div>
-          <div class="ro-box"><span class="ro-lbl"><span class="keep-case">sup S − ε</span></span><span class="ro-val">${fmt(st.sup - setEps, 4)}</span><span class="ctrl-hint">not an upper bound</span></div>`;
-        proofEl.textContent = st.note;
+          <div class="ro-box"><span class="ro-lbl">${L('sup S', '上确界 sup S')}</span><span class="ro-val is-pos">${fmt(st.sup, 4)}</span><span class="ctrl-hint">${st.hasMax ? L('∈ S (so max S exists)', '∈ S（最大值存在）') : L('∉ S (no maximum)', '∉ S（无最大值）')}</span></div>
+          <div class="ro-box"><span class="ro-lbl">${L('inf S', '下确界 inf S')}</span><span class="ro-val">${fmt(st.inf, 4)}</span><span class="ctrl-hint">${st.hasMin ? L('∈ S (so min S exists)', '∈ S（最小值存在）') : L('∉ S (no minimum)', '∉ S（无最小值）')}</span></div>
+          <div class="ro-box"><span class="ro-lbl"><span class="keep-case">sup S − ε</span></span><span class="ro-val">${fmt(st.sup - setEps, 4)}</span><span class="ctrl-hint">${L('not an upper bound', '不再是上界')}</span></div>`;
+        proofEl.textContent = isZh() ? st.noteZh : st.note;
       }
       draw();
     }
@@ -2369,26 +2613,53 @@
     SEQS.forEach((s, i) => {
       const b = document.createElement('button'); b.type = 'button';
       b.className = 'chip' + (i === 0 ? ' on' : ''); b.textContent = s.label;
-      b.addEventListener('click', () => { sIdx = i; pre.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); update(); });
+      b.addEventListener('click', () => { sIdx = i; pre.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); trackLab('epsilon-n', s.id); update(); });
       pre.appendChild(b);
     });
     const spre = host.querySelector('[data-sup-pre]');
     SETS.forEach((s, i) => {
       const b = document.createElement('button'); b.type = 'button';
       b.className = 'chip' + (i === 0 ? ' on' : ''); b.textContent = s.label;
-      b.addEventListener('click', () => { setIdx = i; spre.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); update(); });
+      b.addEventListener('click', () => { setIdx = i; spre.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); trackLab('epsilon-n', 'set' + i); update(); });
       spre.appendChild(b);
     });
+    function syncEpsLang() {
+      const zh = isZh();
+      host.querySelector('[data-em="seq"]').textContent = L('ε–N Sequence Challenge', 'ε–N 数列收敛挑战');
+      host.querySelector('[data-em="sup"]').textContent = L('Supremum & Completeness (W4)', '上确界与完备性 (W4)');
+      const ps = host.querySelector('.proof-hint summary');
+      if (ps) ps.textContent = L('Show exam proof template for current choice', '查看当前情形的考试证明模板');
+      const seqPane = host.querySelector('[data-ep-seq]');
+      const slbl = seqPane.querySelector('.ctrl-lbl');
+      if (slbl) slbl.textContent = L('Canonical sequences', '经典数列');
+      const subs = seqPane.querySelectorAll('.sl-sub');
+      if (subs[0]) subs[0].textContent = L('band half-width', '邻域半宽');
+      if (subs[1]) subs[1].textContent = L('threshold index', '阈值指标');
+      sharpBtn.textContent = L('Find sharp N(ε)', '寻找紧 N(ε)');
+      host.querySelector('[data-ep-reset]').textContent = L('Reset', '重置');
+      pre.querySelectorAll('.chip').forEach((b, i) => { b.textContent = zh ? SEQS[i].labelZh : SEQS[i].label; });
+      const supPane = host.querySelector('[data-ep-sup]');
+      const upl = supPane.querySelector('.ctrl-lbl');
+      if (upl) upl.textContent = L('Bounded sets S ⊂ ℝ', '有界集合 S ⊂ ℝ');
+      const ups = supPane.querySelector('.sl-sub');
+      if (ups) ups.textContent = L('step below sup S', '低于 sup S 的步长');
+      const upNote = supPane.querySelector('p.ctrl-hint');
+      if (upNote) upNote.innerHTML = zh
+        ? '第 4 周定义：<em>s</em> = sup <em>S</em> 当且仅当 <em>s</em> 是上界，且对任意 ε &gt; 0 存在 <em>x</em> ∈ <em>S</em> 使 <em>s</em> − ε &lt; <em>x</em> ≤ <em>s</em>。'
+        : 'Week 4 definition: <em>s</em> = sup <em>S</em> iff <em>s</em> is an upper bound and for every ε &gt; 0 there is some <em>x</em> ∈ <em>S</em> with <em>s</em> − ε &lt; <em>x</em> ≤ <em>s</em>.';
+      update();
+    }
     host.querySelectorAll('[data-em]').forEach(btn => btn.addEventListener('click', () => {
       mode = btn.dataset.em;
       host.querySelectorAll('[data-em]').forEach(b => { b.classList.toggle('on', b === btn); b.setAttribute('aria-selected', String(b === btn)); });
       host.querySelector('[data-ep-seq]').hidden = mode !== 'seq';
       host.querySelector('[data-ep-sup]').hidden = mode !== 'sup';
+      trackLab('epsilon-n', mode);
       update();
     }));
-    slEps.addEventListener('input', () => { eps = parseFloat(slEps.value); update(); });
-    slN.addEventListener('input', () => { Nval = parseInt(slN.value, 10); update(); });
-    slSup.addEventListener('input', () => { setEps = parseFloat(slSup.value); update(); });
+    slEps.addEventListener('input', () => { eps = parseFloat(slEps.value); trackLab('epsilon-n'); update(); });
+    slN.addEventListener('input', () => { Nval = parseInt(slN.value, 10); trackLab('epsilon-n'); update(); });
+    slSup.addEventListener('input', () => { setEps = parseFloat(slSup.value); trackLab('epsilon-n'); update(); });
     bindDblClickReset(slEps, 0.2, v => { eps = v; update(); });
     bindDblClickReset(slN, 6, v => { Nval = v; update(); });
     bindDblClickReset(slSup, 0.2, v => { setEps = v; update(); });
@@ -2397,10 +2668,12 @@
       if (!sq.conv) return;
       const sh = sq.sharp(eps);
       Nval = Math.min(40, sh);
+      trackLab('epsilon-n', 'sharp');
       update();
     });
-    host.querySelector('[data-ep-reset]').addEventListener('click', () => { eps = 0.2; Nval = 6; update(); });
-    update();
+    host.querySelector('[data-ep-reset]').addEventListener('click', () => { eps = 0.2; Nval = 6; trackLab('epsilon-n', 'reset'); update(); });
+    syncEpsLang();
+    langSyncers.push(syncEpsLang);
   })();
 
   // =========================================================================
@@ -2415,19 +2688,19 @@
     let selA = null, inspectB = null;
 
     const TRUTH_ITEMS = [
-      {id: 'contra', name: 'Contrapositive (P⇒Q ≡ ¬Q⇒¬P)', vars: ['P', 'Q'],
+      {id: 'contra', name: 'Contrapositive (P⇒Q ≡ ¬Q⇒¬P)', zh: '逆否命题 (P⇒Q ≡ ¬Q⇒¬P)', vars: ['P', 'Q'],
        cols: [{h: 'P ⇒ Q', fn: v => !v.P || v.Q}, {h: '¬Q', fn: v => !v.Q}, {h: '¬P', fn: v => !v.P}, {h: '¬Q ⇒ ¬P', fn: v => v.Q || !v.P}], cmp: [0, 3]},
-      {id: 'disj', name: 'Implication (P⇒Q ≡ ¬P∨Q)', vars: ['P', 'Q'],
+      {id: 'disj', name: 'Implication (P⇒Q ≡ ¬P∨Q)', zh: '蕴含等价 (P⇒Q ≡ ¬P∨Q)', vars: ['P', 'Q'],
        cols: [{h: '¬P', fn: v => !v.P}, {h: 'P ⇒ Q', fn: v => !v.P || v.Q}, {h: '¬P ∨ Q', fn: v => !v.P || v.Q}], cmp: [1, 2]},
-      {id: 'conv', name: 'Converse fallacy (P⇒Q ≢ Q⇒P)', vars: ['P', 'Q'],
+      {id: 'conv', name: 'Converse fallacy (P⇒Q ≢ Q⇒P)', zh: '逆命题谬误 (P⇒Q ≢ Q⇒P)', vars: ['P', 'Q'],
        cols: [{h: 'P ⇒ Q', fn: v => !v.P || v.Q}, {h: 'Q ⇒ P', fn: v => !v.Q || v.P}], cmp: [0, 1]},
-      {id: 'negimp', name: 'Negation ¬(P⇒Q) ≡ P∧¬Q', vars: ['P', 'Q'],
+      {id: 'negimp', name: 'Negation ¬(P⇒Q) ≡ P∧¬Q', zh: '蕴含否定 ¬(P⇒Q) ≡ P∧¬Q', vars: ['P', 'Q'],
        cols: [{h: 'P ⇒ Q', fn: v => !v.P || v.Q}, {h: '¬(P ⇒ Q)', fn: v => v.P && !v.Q}, {h: 'P ∧ ¬Q', fn: v => v.P && !v.Q}], cmp: [1, 2]},
-      {id: 'dm1', name: 'De Morgan I: ¬(P∧Q) ≡ ¬P∨¬Q', vars: ['P', 'Q'],
+      {id: 'dm1', name: 'De Morgan I: ¬(P∧Q) ≡ ¬P∨¬Q', zh: '德摩根律 I：¬(P∧Q) ≡ ¬P∨¬Q', vars: ['P', 'Q'],
        cols: [{h: 'P ∧ Q', fn: v => v.P && v.Q}, {h: '¬(P ∧ Q)', fn: v => !(v.P && v.Q)}, {h: '¬P ∨ ¬Q', fn: v => !v.P || !v.Q}], cmp: [1, 2]},
-      {id: 'dm2', name: 'De Morgan II: ¬(P∨Q) ≡ ¬P∧¬Q', vars: ['P', 'Q'],
+      {id: 'dm2', name: 'De Morgan II: ¬(P∨Q) ≡ ¬P∧¬Q', zh: '德摩根律 II：¬(P∨Q) ≡ ¬P∧¬Q', vars: ['P', 'Q'],
        cols: [{h: 'P ∨ Q', fn: v => v.P || v.Q}, {h: '¬(P ∨ Q)', fn: v => !(v.P || v.Q)}, {h: '¬P ∧ ¬Q', fn: v => !v.P && !v.Q}], cmp: [1, 2]},
-      {id: 'dist', name: 'Distributivity (3 vars)', vars: ['P', 'Q', 'R'],
+      {id: 'dist', name: 'Distributivity (3 vars)', zh: '分配律（3 变量）', vars: ['P', 'Q', 'R'],
        cols: [{h: 'Q ∨ R', fn: v => v.Q || v.R}, {h: 'P ∧ (Q ∨ R)', fn: v => v.P && (v.Q || v.R)}, {h: '(P∧Q) ∨ (P∧R)', fn: v => (v.P && v.Q) || (v.P && v.R)}], cmp: [1, 2]},
     ];
     let tIdx = 0, quizMode = false, quizAns = {};
@@ -2510,14 +2783,14 @@
       const surj = well && missB < 0;
       const bij = inj && surj;
       let why = '';
-      if (missing >= 0) why = `Not well-defined: ${aLbl(missing)} ∈ A has no image.`;
-      else if (multi >= 0) why = `Not well-defined: ${aLbl(multi)} ∈ A maps to multiple targets (${out[multi].map(bLbl).join(', ')}).`;
-      else if (bij) why = `Every element of B has a unique preimage ⇒ inverse f⁻¹ : B → A exists!`;
+      if (missing >= 0) why = L(`Not well-defined: ${aLbl(missing)} ∈ A has no image.`, `非良定义：${aLbl(missing)} ∈ A 没有对应像。`);
+      else if (multi >= 0) why = L(`Not well-defined: ${aLbl(multi)} ∈ A maps to multiple targets (${out[multi].map(bLbl).join(', ')}).`, `非良定义：${aLbl(multi)} ∈ A 映射到多个目标（${out[multi].map(bLbl).join(', ')}）。`);
+      else if (bij) why = L('Every element of B has a unique preimage ⇒ inverse f⁻¹ : B → A exists!', 'B 中每个元素都有唯一原像 ⇒ 逆函数 f⁻¹ : B → A 存在！');
       else {
         const bits = [];
-        if (!inj) bits.push(`Not injective: f(${aLbl(inc[dupB][0])}) = f(${aLbl(inc[dupB][1])}) = ${bLbl(dupB)}`);
-        if (!surj) bits.push(`Not surjective: ${bLbl(missB)} ∉ im(f)`);
-        why = bits.join(' · ') + '.';
+        if (!inj) bits.push(L(`Not injective: f(${aLbl(inc[dupB][0])}) = f(${aLbl(inc[dupB][1])}) = ${bLbl(dupB)}`, `非单射：f(${aLbl(inc[dupB][0])}) = f(${aLbl(inc[dupB][1])}) = ${bLbl(dupB)}`));
+        if (!surj) bits.push(L(`Not surjective: ${bLbl(missB)} ∉ im(f)`, `非满射：${bLbl(missB)} ∉ im(f)`));
+        why = bits.join(' · ') + (isZh() ? '。' : '.');
       }
       const im = [];
       for (let j = 0; j < nB; j++) if (inc[j].length) im.push(bLbl(j));
@@ -2537,8 +2810,8 @@
       // Domain / codomain ovals
       s += `<rect x="78" y="34" width="100" height="232" rx="48" fill="var(--card)" stroke="var(--cv-major)" stroke-width="1.4"/>`;
       s += `<rect x="282" y="34" width="100" height="232" rx="48" fill="var(--card)" stroke="var(--cv-major)" stroke-width="1.4"/>`;
-      s += `<text x="128" y="21" text-anchor="middle" font-family="Charter,Georgia,serif" font-style="italic" font-weight="700" font-size="14" fill="var(--ink)">A (domain)</text>`;
-      s += `<text x="332" y="21" text-anchor="middle" font-family="Charter,Georgia,serif" font-style="italic" font-weight="700" font-size="14" fill="var(--ink)">B (codomain)</text>`;
+      s += `<text x="128" y="21" text-anchor="middle" font-family="Charter,Georgia,serif" font-style="italic" font-weight="700" font-size="14" fill="var(--ink)">${L('A (domain)', 'A（定义域）')}</text>`;
+      s += `<text x="332" y="21" text-anchor="middle" font-family="Charter,Georgia,serif" font-style="italic" font-weight="700" font-size="14" fill="var(--ink)">${L('B (codomain)', 'B（陪域）')}</text>`;
 
       // Arrows
       for (const e of edges) {
@@ -2570,18 +2843,18 @@
 
       const mk = (lbl, ok, na = false) => `<span class="prop-badge ${na ? '' : ok ? 'yes' : 'no'}">${na ? '–' : ok ? '✓' : '✕'} ${lbl}</span>`;
       badgesEl.innerHTML = [
-        mk('Well-defined', info.well),
-        mk('Injective (1-to-1)', info.inj, !info.well),
-        mk('Surjective (onto)', info.surj, !info.well),
-        mk('Bijective', info.bij, !info.well),
-        mk('Invertible', info.bij, !info.well),
+        mk(L('Well-defined', '良定义'), info.well),
+        mk(L('Injective (1-to-1)', '单射 (1-对-1)'), info.inj, !info.well),
+        mk(L('Surjective (onto)', '满射 (映上)'), info.surj, !info.well),
+        mk(L('Bijective', '双射'), info.bij, !info.well),
+        mk(L('Invertible', '可逆'), info.bij, !info.well),
       ].join('');
 
-      const preTxt = inspectB !== null ? `f⁻¹({${bLbl(inspectB)}}) = {${info.inc[inspectB].map(aLbl).join(', ') || '∅'}}` : 'Click any b ∈ B';
+      const preTxt = inspectB !== null ? `f⁻¹({${bLbl(inspectB)}}) = {${info.inc[inspectB].map(aLbl).join(', ') || '∅'}}` : L('Click any b ∈ B', '点击任意 b ∈ B');
       bijRo.innerHTML = `
-        <div class="ro-box" style="grid-column:span 2"><span class="ro-lbl">Verdict / witness</span><span class="ro-val is-serif">${esc(info.why)}</span></div>
-        <div class="ro-box"><span class="ro-lbl">Image <span class="keep-case">im(f)</span></span><span class="ro-val">{${info.im.join(', ') || '∅'}}</span></div>
-        <div class="ro-box"><span class="ro-lbl">Preimage inspector</span><span class="ro-val">${preTxt}</span></div>`;
+        <div class="ro-box" style="grid-column:span 2"><span class="ro-lbl">${L('Verdict / witness', '判定与反例')}</span><span class="ro-val is-serif">${esc(info.why)}</span></div>
+        <div class="ro-box"><span class="ro-lbl">${L('Image', '像集')} <span class="keep-case">im(f)</span></span><span class="ro-val">{${info.im.join(', ') || '∅'}}</span></div>
+        <div class="ro-box"><span class="ro-lbl">${L('Preimage inspector', '原像查看器')}</span><span class="ro-val">${preTxt}</span></div>`;
     }
 
     svg.addEventListener('keydown', e => {
@@ -2624,11 +2897,12 @@
       else if (k === 'neither') { nA = 3; nB = 3; edges = new Set(['0-0', '1-0', '2-1']); }
       else if (k === 'bad') { nA = 3; nB = 3; edges = new Set(['0-0', '0-1', '1-2']); }
       else if (k === 'clear') { edges = new Set(); }
+      trackLab('bijection-logic', k);
       renderFunc();
     }));
     const prune = () => { for (const e of [...edges]) { const [i, j] = e.split('-').map(Number); if (i >= nA || j >= nB) edges.delete(e); } };
-    slA.addEventListener('input', () => { nA = parseInt(slA.value, 10); prune(); selA = null; renderFunc(); });
-    slB.addEventListener('input', () => { nB = parseInt(slB.value, 10); prune(); inspectB = null; renderFunc(); });
+    slA.addEventListener('input', () => { nA = parseInt(slA.value, 10); prune(); selA = null; trackLab('bijection-logic'); renderFunc(); });
+    slB.addEventListener('input', () => { nB = parseInt(slB.value, 10); prune(); inspectB = null; trackLab('bijection-logic'); renderFunc(); });
 
     // Logic truth table
     const ttPre = host.querySelector('[data-tt-pre]');
@@ -2640,6 +2914,7 @@
       b.addEventListener('click', () => {
         tIdx = i; quizAns = {};
         ttPre.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+        trackLab('bijection-logic', it.id);
         renderTruth();
       });
       ttPre.appendChild(b);
@@ -2678,7 +2953,9 @@
       ttWrap.innerHTML = `<table class="tt-table"><thead><tr>${it.vars.map(v => `<th>${v}</th>`).join('')}${it.cols.map(c => `<th>${esc(c.h)}</th>`).join('')}</tr></thead><tbody>${body.join('')}</tbody></table>`;
       if (quizMode) {
         ttVerd.className = 'verdict-pill ' + (answered === rows && correct === rows ? 'ok' : 'bad');
-        ttVerd.textContent = answered === rows && correct === rows ? `✓ Perfect! ${correct}/${rows} rows right.` : `Quiz: ${correct}/${answered} checked (${rows - answered} left) — click ? to cycle T/F`;
+        ttVerd.textContent = answered === rows && correct === rows
+          ? L(`✓ Perfect! ${correct}/${rows} rows right.`, `✓ 全部正确！${correct}/${rows} 行通过。`)
+          : L(`Quiz: ${correct}/${answered} checked (${rows - answered} left) — click ? to cycle T/F`, `测验：已答对 ${correct}/${answered}（剩余 ${rows - answered} 行）——点击 ? 切换 T/F`);
         ttWrap.querySelectorAll('[data-qr]').forEach(btn => btn.addEventListener('click', () => {
           const ri = parseInt(btn.dataset.qr, 10);
           quizAns[ri] = quizAns[ri] === undefined ? true : quizAns[ri] === true ? false : undefined;
@@ -2688,20 +2965,54 @@
       } else {
         ttVerd.className = 'verdict-pill ' + (diffs === 0 ? 'ok' : 'bad');
         ttVerd.textContent = diffs === 0
-          ? `✓ Logically equivalent: “${it.cols[it.cmp[0]].h}” and “${it.cols[it.cmp[1]].h}” agree on all ${rows} rows.`
-          : `✕ NOT equivalent: differs on ${diffs} highlighted counterexample row${diffs === 1 ? '' : 's'}.`;
+          ? L(`✓ Logically equivalent: “${it.cols[it.cmp[0]].h}” and “${it.cols[it.cmp[1]].h}” agree on all ${rows} rows.`, `✓ 逻辑等价：“${it.cols[it.cmp[0]].h}” 与 “${it.cols[it.cmp[1]].h}” 在全部 ${rows} 行真值完全一致。`)
+          : L(`✕ NOT equivalent: differs on ${diffs} highlighted counterexample row${diffs === 1 ? '' : 's'}.`, `✕ 不等价：在 ${diffs} 个高亮反例行上真值不同。`);
       }
     }
 
-    host.querySelector('[data-tt-quiz]').addEventListener('change', e => { quizMode = e.target.checked; quizAns = {}; renderTruth(); });
+    function syncBijLang() {
+      const zh = isZh();
+      host.querySelector('[data-blm="func"]').textContent = L('Function Bijection Mapper', '函数双射映射器');
+      host.querySelector('[data-blm="logic"]').textContent = L('Logic Truth Tables & Quiz', '逻辑真值表与测验');
+      const fp = host.querySelector('[data-bl-func]');
+      const fl = fp.querySelectorAll('.ctrl-lbl');
+      if (fl[0]) fl[0].textContent = L('How to edit', '操作说明');
+      if (fl[1]) fl[1].textContent = L('Quick presets', '快速预设');
+      if (fl[2]) fl[2].textContent = L('Set sizes |A| and |B|', '集合大小 |A| 与 |B|');
+      const how = fp.querySelector('p.ctrl-hint');
+      if (how) how.innerHTML = zh
+        ? '先点击 <strong>A</strong> 中元素，再点击 <strong>B</strong> 中元素即可添加/移除箭头；点击任意箭头删除；单独点击 <strong>B</strong> 中元素高亮其原像 f⁻¹({y})。'
+        : 'Click an element in <strong>A</strong>, then click an element in <strong>B</strong> to add/remove an arrow. Click any arrow to delete it. Click an element in <strong>B</strong> alone to highlight its preimage f⁻¹({y}).';
+      const bpMap = {
+        bij: ['Bijection', '双射'],
+        inj: ['Injective only', '仅单射'],
+        surj: ['Surjective only', '仅满射'],
+        neither: ['Neither', '既非单射也非满射'],
+        bad: ['Not well-defined', '非良定义'],
+        clear: ['Clear arrows', '清空箭头'],
+      };
+      host.querySelectorAll('[data-bp]').forEach(b => { const p = bpMap[b.dataset.bp]; if (p) b.textContent = zh ? p[1] : p[0]; });
+      ttPre.querySelectorAll('.chip').forEach((b, i) => { b.textContent = zh ? TRUTH_ITEMS[i].zh : TRUTH_ITEMS[i].name; });
+      const qLbl = host.querySelector('[data-tt-quiz]')?.parentElement;
+      if (qLbl && qLbl.lastChild && qLbl.lastChild.nodeType === 3) {
+        qLbl.lastChild.textContent = L(' Quiz mode (hide final column & test yourself)', ' 测验模式（隐藏末列自测）');
+      }
+      const qr = host.querySelector('[data-bl-logic] .ctrl-lbl');
+      if (qr) qr.textContent = L('Quantifier negation quick reference (MATH10027 Week 2)', '量词否定速查表（MATH10027 第 2 周）');
+      renderFunc();
+      renderTruth();
+    }
+
+    host.querySelector('[data-tt-quiz]').addEventListener('change', e => { quizMode = e.target.checked; quizAns = {}; trackLab('bijection-logic', 'quiz'); renderTruth(); });
     host.querySelectorAll('[data-blm]').forEach(btn => btn.addEventListener('click', () => {
       tab = btn.dataset.blm;
       host.querySelectorAll('[data-blm]').forEach(b => { b.classList.toggle('on', b === btn); b.setAttribute('aria-selected', String(b === btn)); });
       host.querySelector('[data-bl-func]').hidden = tab !== 'func';
       host.querySelector('[data-bl-logic]').hidden = tab !== 'logic';
+      trackLab('bijection-logic', tab);
     }));
 
-    renderFunc();
-    renderTruth();
+    syncBijLang();
+    langSyncers.push(syncBijLang);
   })();
 })();
