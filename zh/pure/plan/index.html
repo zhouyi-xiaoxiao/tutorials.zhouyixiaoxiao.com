@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-Hans" data-lang="zh" data-static-zh="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>两周复习计划 · 纯粹数学导论</title>
+<meta name="description" content="用十四天分散复习各主题，反复自测，从逐个主题练习过渡到考试综合练习。">
+<script>(function(){try{var t=localStorage.getItem('g07:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(document.documentElement.dataset.staticZh==='1'){document.documentElement.dataset.lang='zh';return;}var q=new URLSearchParams(location.search).get('lang');var lg=q==='zh'||q==='en'?q:localStorage.getItem('g07:lang');if(lg==='zh'||lg==='en'){document.documentElement.dataset.lang=lg;if(lg==='zh')document.documentElement.lang='zh-CN';if(q==='zh'||q==='en')localStorage.setItem('g07:lang',lg);}}catch(e){}})();</script>
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script defer src="../../../assets/i18n.js"></script>
+<script defer src="../../../assets/site.js"></script>
+
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script defer src="../../../assets/zy-stats.js" data-site="tutorials.zhouyixiaoxiao.com"></script>
+</head>
+<body class="c-pure" data-root="../../../" data-lang-root="../../">
+<div class="read-bar" id="read-bar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#main" data-i18n="skip">跳至正文</a>
+<header class="top" id="topbar">
+  <div class="top-in">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">M1</span><span class="brand-txt" data-i18n="brand">复习笔记</span></a>
+    <nav class="top-courses" aria-label="课程与实验台"><a data-nav-key="linear" href="../../linear/"><span class="nav-full">线性代数</span><span class="nav-short" aria-hidden="true">线代</span></a><a class="on" data-nav-key="pure" href="../"><span class="nav-full">纯数导论</span><span class="nav-short" aria-hidden="true">纯数</span></a><a data-nav-key="labs" href="../../labs/"><span class="nav-full">实验台</span><span class="nav-short" aria-hidden="true">实验</span></a></nav>
+    <div class="top-actions">
+      <button type="button" class="icon-btn search-toggle" id="search-toggle" aria-label="打开搜索" aria-expanded="false" aria-controls="search-wrap"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg></button>
+      <a class="lang-btn lang-link" id="lang-switch" href="../../../pure/plan/" lang="en-GB" hreflang="en-GB" aria-label="Read in English" title="Read in English"><span class="lang-full">EN</span><span class="lang-short" aria-hidden="true">EN</span></a>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"><svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+      <button type="button" class="menu" id="menu" aria-controls="side" aria-expanded="false" data-i18n="menu">目录</button>
+    </div>
+    <div class="search" id="search-wrap" role="search"><input id="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results" placeholder="搜索笔记、术语与实验台…" autocomplete="off" aria-label="搜索复习笔记"><span class="search-kbd" aria-hidden="true">/</span><div id="results" class="results" role="listbox" aria-label="搜索结果" hidden></div></div>
+  </div>
+</header>
+<div class="layout">
+<div class="side-backdrop" id="side-backdrop" hidden></div><nav class="side" id="side" aria-label="纯粹数学导论 页面">
+    <a class="side-course" data-course-key="pure" href="../">纯粹数学导论</a>
+    <div class="side-label">专题，按教学顺序</div>
+    <ol class="side-list"><li><a href="../p01-sets/" data-topic-slug="p01-sets"><span class="wk">1</span><span class="side-txt">集合与记号</span><span class="side-conf" data-side-conf="pure/p01-sets" title="掌握程度" aria-hidden="true">◯</span></a></li><li><a href="../p02-logic-proof/" data-topic-slug="p02-logic-proof"><span class="wk">2</span><span class="side-txt">逻辑与证明</span><span class="side-conf" data-side-conf="pure/p02-logic-proof" title="掌握程度" aria-hidden="true">◯</span></a></li><li><a href="../p03-integers/" data-topic-slug="p03-integers"><span class="wk">3</span><span class="side-txt">整数与整除性</span><span class="side-conf" data-side-conf="pure/p03-integers" title="掌握程度" aria-hidden="true">◯</span></a></li><li><a href="../p04-real-numbers/" data-topic-slug="p04-real-numbers"><span class="wk">4</span><span class="side-txt">实数与界</span><span class="side-conf" data-side-conf="pure/p04-real-numbers" title="掌握程度" aria-hidden="true">◯</span></a></li><li><a href="../p05-functions/" data-topic-slug="p05-functions"><span class="wk">5</span><span class="side-txt">函数与逆映射</span><span class="side-conf" data-side-conf="pure/p05-functions" title="掌握程度" aria-hidden="true">◯</span></a></li><li><a href="../p07-cardinality-groups/" data-topic-slug="p07-cardinality-groups"><span class="wk">7</span><span class="side-txt">基数与群</span><span class="side-conf" data-side-conf="pure/p07-cardinality-groups" title="掌握程度" aria-hidden="true">◯</span></a></li><li><a href="../p08-permutations-dihedral-subgroups/" data-topic-slug="p08-permutations-dihedral-subgroups"><span class="wk">8</span><span class="side-txt">二面体对称与子群</span><span class="side-conf" data-side-conf="pure/p08-permutations-dihedral-subgroups" title="掌握程度" aria-hidden="true">◯</span></a></li><li><a href="../p09-cyclic-homomorphisms-products/" data-topic-slug="p09-cyclic-homomorphisms-products"><span class="wk">9</span><span class="side-txt">循环群与直积</span><span class="side-conf" data-side-conf="pure/p09-cyclic-homomorphisms-products" title="掌握程度" aria-hidden="true">◯</span></a></li><li><a href="../p10-equivalence-modular/" data-topic-slug="p10-equivalence-modular"><span class="wk">10</span><span class="side-txt">等价与模运算</span><span class="side-conf" data-side-conf="pure/p10-equivalence-modular" title="掌握程度" aria-hidden="true">◯</span></a></li><li><a href="../p11-lagrange-countability/" data-topic-slug="p11-lagrange-countability"><span class="wk">11</span><span class="side-txt">拉格朗日与可数性</span><span class="side-conf" data-side-conf="pure/p11-lagrange-countability" title="掌握程度" aria-hidden="true">◯</span></a></li></ol>
+    <div class="side-label">综合总结与练习</div>
+    <ul class="side-list"><li><a href="../summary/" data-extra-slug="summary"><span class="side-txt">全课程总结</span></a></li><li><a href="../checklists/" data-extra-slug="checklists"><span class="side-txt">检查清单</span></a></li><li><a href="../mock/" data-extra-slug="mock"><span class="side-txt">综合练习</span></a></li><li class="on"><a href="./" data-extra-slug="plan"><span class="side-txt">复习计划</span></a></li></ul>
+    <div class="side-foot"><a class="side-pdf" data-cta="side-pdf" data-zy-track="pdf:pure" href="../../../pdf/G07-Intro-to-Pure-revision.pdf">下载 A4 PDF（英文版）</a><a class="side-pdf side-labs-link" data-cta="side-glossary" href="../../glossary/">中英术语表</a><a class="side-pdf side-labs-link" data-cta="side-labs" href="../../labs/">交互实验台</a></div>
+  </nav>
+<main id="main">
+
+<article class="page" data-page="pure/plan" data-slug="plan" data-week="" data-kind="plan" data-course="pure">
+<header class="phead">
+  <div class="eyebrow">MATH10027 · 纯粹数学导论 </div>
+  <h1>两周复习计划</h1>
+  <p class="lede">用十四天分散复习各主题，反复自测，从逐个主题练习过渡到考试综合练习。</p>
+  <div class="title-rule" aria-hidden="true"></div>
+  <dl class="pmeta">
+    
+    
+    
+  </dl>
+  
+  
+  <nav class="toc" aria-label="本页导航"><span class="toc-lbl">本页目录</span><a href="#how-the-plan-works">计划如何运作</a><a href="#the-fourteen-days">十四天安排</a><a href="#the-routine-for-a-topic-page">复习主题页的步骤</a><a href="#keep-an-error-log">记错题本</a><a href="#if-you-only-have-a-few-days">如果你只有几天</a></nav>
+  <div class="tools"><button type="button" data-reset-plan>重置打卡</button><span class="progress" data-plan-progress></span></div>
+  
+</header>
+<div class="zh-notice" role="note">
+    <p>本页为英文版的中文译本，供理解参考。中英文如有出入，以英文版为准；英文版与讲义或任课老师不一致时，以讲义和老师为准。<a href="../../../pure/plan/">查看英文版</a></p>
+    <p>考试、讲义和习题单都是英文。术语第一次出现时附英文；点任一块旁的 EN 可看英文原文。</p>
+  </div>
+<div class="content"><h2 id="how-the-plan-works"><a class="anchor" href="#how-the-plan-works" aria-hidden="true">#</a>计划如何运作</h2>
+<p>这份计划采用三种能稳定提高考试成绩的方法：<strong>间隔复习</strong>（每个主题都会重温几次，间隔逐渐拉长）、<strong>主动回忆</strong>（通过自测来复习，而不是重读）和<strong>交错练习</strong>（第二周把不同主题的题目混在一起，既练习选择方法，也练习运用方法）。计划按每天为这门课程安排大约 2–3 小时来制定。如果时间更多，就把计划拉长；如果时间更少，就保持原有安排，每页少做几道题。</p>
+<p>对纯数学导论而言，第二周最重要：只有把证明完整写出来，才能写得熟练。所以，每道考试难度题都要像在考试中那样写出解答，再逐行对照示范证明。</p>
+
+<h2 id="the-fourteen-days"><a class="anchor" href="#the-fourteen-days" aria-hidden="true">#</a>十四天安排</h2>
+<table>
+<thead>
+<tr>
+<th>天数</th>
+<th>重点</th>
+<th>要做的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="../p01-sets/">集合</a>和<a href="../p02-logic-proof/">逻辑与证明</a></td>
+<td>阅读全局概览和核心概念（25 分钟）。关掉页面，凭记忆写出每个定义，再核对。做完两页的热身题和标准题。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="../p03-integers/">整数</a>和<a href="../p04-real-numbers/">实数</a></td>
+<td>步骤相同。最后做昨天的自测（不看笔记）——这是你第一次隔一段时间做主动回忆。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="../p05-functions/">函数</a></td>
+<td>步骤相同，再做第 1–2 周主题页上还没做过的考试难度题。开始记错题本：记下每处错误，并写出改正后的那一行。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="../p07-cardinality-groups/">基数（cardinality）与群</a></td>
+<td>步骤相同。然后做第 2 天各页的自测。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="../p08-permutations-dihedral-subgroups/">置换（permutations）与子群（subgroups）</a>和<a href="../p09-cyclic-homomorphisms-products/">循环群（cyclic groups）与同态（homomorphisms）</a></td>
+<td>步骤相同。然后用 20 分钟从第 1 天的每个主题页各做一道考试难度题，不要先看例题。</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="../p10-equivalence-modular/">等价关系与模运算（modular arithmetic）</a>和<a href="../p11-lagrange-countability/">拉格朗日与可数性</a></td>
+<td>步骤相同。然后做第 3–4 天的自测。</td>
+</tr>
+<tr>
+<td>7</td>
+<td>休息或补进度</td>
+<td>今天轻松一点。翻看错题本。把所有标为未完成的题再做一遍。</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="../summary/">全课程总结</a></td>
+<td>用<a href="../summary/">全课程总结</a>练习回忆：遮住每一行，先试着说出来，再看原文；或者做闪卡练习。没能回忆起来的内容，明天优先复习。</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="../mock/#set-a">综合练习，A 组</a></td>
+<td>闭卷打乱顺序做<a href="../mock/#set-a">考试难度综合练习</a>的前半部分。认真尝试后才打开提示，再看解答。如实给自己评分。</td>
+</tr>
+<tr>
+<td>10</td>
+<td>薄弱主题</td>
+<td>选出错题本中记录最多的三个主题。对每个主题，先重读常见错误，再做考试题和挑战题。</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="../mock/#set-b">综合练习，B 组</a></td>
+<td>闭卷限时做<a href="../mock/#set-b">综合练习</a>的后半部分：每分大约 1.5 分钟。然后评分，更新错题本。</td>
+</tr>
+<tr>
+<td>12</td>
+<td>全部自测</td>
+<td>把这门课程的所有自测混在一起做，不看笔记。哪里做错了，就重读对应主题页的核心概念，再重做一道标准题。</td>
+</tr>
+<tr>
+<td>13</td>
+<td>限时模拟</td>
+<td>自己安排一次限时模拟：从至少五个不同主题中选取考试难度题（大约一份真实试卷的长度），不看笔记做题，然后用<a href="../checklists/">检查清单</a>对照解答评分。</td>
+</tr>
+<tr>
+<td>14</td>
+<td>简单复习</td>
+<td>错题本、<a href="../summary/">全课程总结</a>、<a href="../checklists/">检查清单</a>。不学新内容。好好睡觉。</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="the-routine-for-a-topic-page"><a class="anchor" href="#the-routine-for-a-topic-page" aria-hidden="true">#</a>复习主题页的步骤</h2>
+<ol>
+<li><strong>全局概览和核心概念</strong>——读一遍，然后遮住内容，凭记忆写出定义和定理的命题（statements）。</li>
+<li><strong>例题</strong>——读每道题的解答前，先自己试着做第一步。然后边读边问自己：“为什么可以这样做？”</li>
+<li><strong>常见错误</strong>——现在读一遍；刚用过这些概念，这时就能看懂这些错误。</li>
+<li><strong>阶梯练习</strong>——先做热身题和标准题。每道题先认真尝试（5–10 分钟），再打开提示；根据提示认真尝试后，再看解答。</li>
+<li><strong>自测</strong>——隔天闭卷做。</li>
+</ol>
+<p>只有在不借助任何帮助也能再做出一道题时，才给它勾上<strong>已完成</strong>。</p>
+
+<h2 id="keep-an-error-log"><a class="anchor" href="#keep-an-error-log" aria-hidden="true">#</a>记错题本</h2>
+<p>只用一页，每处错误记一行：所属主题、你原来写的内容、正确写法，以及下次要遵循的规则。每次开始复习时都读一遍。考试丢分大多是因为反复犯同样的几个错误。</p>
+
+<h2 id="if-you-only-have-a-few-days"><a class="anchor" href="#if-you-only-have-a-few-days" aria-hidden="true">#</a>如果你只有几天</h2>
+<p>完成第 8、9、10 和 13 天的安排——<a href="../summary/">总结</a>、<a href="../mock/">综合练习</a>、薄弱主题和限时模拟——只在做错题时才回看相关主题页。</p>
+</div><nav class="pn" aria-label="章节导航"><a class="prev" href="../mock/" data-nav-prev data-slug="mock"><span>上一节</span><b class="pn-t">综合练习</b></a></nav></article>
+<footer class="foot">
+  <p class="foot-disc"><strong>非官方笔记。</strong> <span>由 <a href="https://zhouyixiaoxiao.com/zh/" target="_blank" rel="noopener" data-zy-track="out:personal-site">Xiaoxiao Zhouyi（周易潇潇）</a> · SEMT 根据辅导课笔记整理。本网站为面向布里斯托大学大一 MATH10015 与 MATH10027 全体学生的非官方公开学习资源，并非官方课程材料。如与讲义或任课教师讲解有出入，以讲义和老师为准。</span></p>
+  <p class="foot-disc">中文译本 · 以英文版为准 · <a class="lang-link" href="../../../pure/plan/" lang="en-GB" hreflang="en-GB">查看英文版</a> · 中文版借助机器翻译完成，经过自动检查、第二个模型逐块核对和人工抽查。</p>
+  <p class="foot-links" aria-label="作者与相关站点"><span class="foot-links-lbl">更多站点</span><a href="https://zhouyixiaoxiao.com/zh/" target="_blank" rel="noopener" data-zy-track="out:personal-site">zhouyixiaoxiao.com/zh</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://www.linkedin.com/in/zhouyixiaoxiao/" target="_blank" rel="noopener" data-zy-track="out:linkedin">LinkedIn</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://github.com/zhouyi-xiaoxiao" target="_blank" rel="noopener" data-zy-track="out:github">GitHub</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://x.com/xiaoxiaozhouyi" target="_blank" rel="noopener" data-zy-track="out:x">X</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://github.com/zhouyi-xiaoxiao/revision-notes-kit" target="_blank" rel="noopener" data-zy-track="out:revision-notes-kit">revision-notes-kit</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://research-information.bris.ac.uk/en/persons/xiaoxiao-zhouyi/" target="_blank" rel="noopener" data-zy-track="out:bristol-pure">Bristol Pure</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://fusion.zhouyixiaoxiao.com/" target="_blank" rel="noopener" data-zy-track="out:fusion">Fusion</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://ime.zhouyixiaoxiao.com/" target="_blank" rel="noopener" data-zy-track="out:ime">IME-Bench</a></p>
+  <p class="foot-meta"><span>布里斯托大学 · 大一 MATH10015 &amp; MATH10027 · 2026/27 第一教学期 · 更新于 2026-12-09</span> · <a href="#" data-print>打印本页</a> · <a class="foot-link" href="../../glossary/">中英术语表</a> · <button type="button" class="foot-link" data-open-shortcuts>快捷键 (?)</button> · <button type="button" class="foot-link" data-export-progress>导出进度</button> · <button type="button" class="foot-link" data-import-progress>导入进度</button> · <button type="button" class="foot-link" data-analytics-prefs data-zy-consent>统计说明</button> · <a class="foot-link lang-link" href="../../../pure/plan/" lang="en-GB" hreflang="en-GB">EN</a><input type="file" accept="application/json,.json" data-import-file hidden><span class="foot-status" data-backup-status aria-live="polite"></span></p>
+  <p class="foot-print-attr">Author: Xiaoxiao Zhouyi · https://zhouyixiaoxiao.com</p>
+</footer>
+</main>
+</div>
+<button type="button" class="to-top" id="to-top" aria-label="返回顶部" hidden>↑ 返回顶部</button>
+
+</body>
+</html>

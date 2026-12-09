@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-Hans" data-lang="zh" data-static-zh="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>交互式数学实验台 · 复习笔记</title>
+<meta name="description" content="七个面向布里斯托大学 MATH10015 与 MATH10027 的交互数学实验台。">
+<script>(function(){try{var t=localStorage.getItem('g07:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(document.documentElement.dataset.staticZh==='1'){document.documentElement.dataset.lang='zh';return;}var q=new URLSearchParams(location.search).get('lang');var lg=q==='zh'||q==='en'?q:localStorage.getItem('g07:lang');if(lg==='zh'||lg==='en'){document.documentElement.dataset.lang=lg;if(lg==='zh')document.documentElement.lang='zh-CN';if(q==='zh'||q==='en')localStorage.setItem('g07:lang',lg);}}catch(e){}})();</script>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/i18n.js"></script>
+<script defer src="../../assets/site.js"></script>
+<link rel="stylesheet" href="../../assets/labs.css">
+<script defer src="../../assets/labs.js"></script>
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script defer src="../../assets/zy-stats.js" data-site="tutorials.zhouyixiaoxiao.com"></script>
+</head>
+<body class="c-labs" data-root="../../" data-lang-root="../">
+<div class="read-bar" id="read-bar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#main" data-i18n="skip">跳至正文</a>
+<header class="top" id="topbar">
+  <div class="top-in">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">M1</span><span class="brand-txt" data-i18n="brand">复习笔记</span></a>
+    <nav class="top-courses" aria-label="课程与实验台"><a data-nav-key="linear" href="../linear/"><span class="nav-full">线性代数</span><span class="nav-short" aria-hidden="true">线代</span></a><a data-nav-key="pure" href="../pure/"><span class="nav-full">纯数导论</span><span class="nav-short" aria-hidden="true">纯数</span></a><a class="on" data-nav-key="labs" href="./"><span class="nav-full">实验台</span><span class="nav-short" aria-hidden="true">实验</span></a></nav>
+    <div class="top-actions">
+      <button type="button" class="icon-btn search-toggle" id="search-toggle" aria-label="打开搜索" aria-expanded="false" aria-controls="search-wrap"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg></button>
+      <a class="lang-btn lang-link" id="lang-switch" href="../../labs/" lang="en-GB" hreflang="en-GB" aria-label="Read in English" title="Read in English"><span class="lang-full">EN</span><span class="lang-short" aria-hidden="true">EN</span></a>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"><svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+      
+    </div>
+    <div class="search" id="search-wrap" role="search"><input id="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results" placeholder="搜索笔记、术语与实验台…" autocomplete="off" aria-label="搜索复习笔记"><span class="search-kbd" aria-hidden="true">/</span><div id="results" class="results" role="listbox" aria-label="搜索结果" hidden></div></div>
+  </div>
+</header>
+<div class="layout wide">
+
+<main id="main">
+
+<article class="page labs-page" id="labs-root">
+      <header class="labs-hero">
+        <p class="eyebrow">交互可视化实验台 · MATH10015 &amp; MATH10027</p>
+        <h1>交互式数学实验台</h1>
+        <p class="lede">七个可动手操作的交互实验图板，帮助你把代数计算、集合映射和严格证明直观地联系起来——界面与术语均已中文化，并保留英文关键词对照。</p>
+        <div class="title-rule" aria-hidden="true"></div>
+      </header>
+      <div class="zh-notice" role="note"><p>本页交互实验台已全面中文化，重要概念均附英文对照。<a href="../../labs/">查看英文版实验台</a></p></div>
+      <div class="labs-filter-bar">
+        <div class="labs-tabs" role="toolbar" aria-label="按课程筛选实验台">
+          <button type="button" class="on" data-lab-filter="all" aria-pressed="true">全部实验台 (7)</button>
+          <button type="button" data-lab-filter="linear" aria-pressed="false">线性代数 (3)</button>
+          <button type="button" data-lab-filter="pure" aria-pressed="false">纯数导论 (4)</button>
+        </div>
+      </div>
+      <div class="labs-index"><a class="li-card is-linear" href="#matrix-2d" data-course="linear" data-lab-id="matrix-2d" data-zy-track="lab:matrix-2d"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <g stroke="var(--cv-minor)" stroke-width="0.7">
+        <line x1="20" y1="0" x2="20" y2="72"/><line x1="40" y1="0" x2="40" y2="72"/><line x1="60" y1="0" x2="60" y2="72"/><line x1="80" y1="0" x2="80" y2="72"/>
+        <line x1="0" y1="18" x2="96" y2="18"/><line x1="0" y1="36" x2="96" y2="36"/><line x1="0" y1="54" x2="96" y2="54"/>
+      </g>
+      <line x1="8" y1="54" x2="88" y2="54" stroke="var(--cv-axis)" stroke-width="1"/>
+      <line x1="24" y1="8" x2="24" y2="66" stroke="var(--cv-axis)" stroke-width="1"/>
+      <polygon points="24,54 64,44 76,18 36,28" fill="var(--cv-det-pos)" fill-opacity="0.2" stroke="var(--cv-det-pos)" stroke-width="1.2"/>
+      <line x1="12" y1="60" x2="86" y2="23" stroke="var(--cv-eigen)" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <line x1="24" y1="54" x2="64" y2="44" stroke="var(--cv-e1)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="64" cy="44" r="2.6" fill="var(--cv-e1)"/>
+      <line x1="24" y1="54" x2="36" y2="28" stroke="var(--cv-e2)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="36" cy="28" r="2.6" fill="var(--cv-e2)"/>
+    </svg><div><span class="li-code">LA · 01 · 线性代数</span><div class="li-title">矩阵变换与特征线</div></div></a><a class="li-card is-linear" href="#rref-stepper" data-course="linear" data-lab-id="rref-stepper" data-zy-track="lab:rref-stepper"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <path d="M18 14h-5v44h5M78 14h5v44h-5" fill="none" stroke="var(--cv-axis)" stroke-width="1.6"/>
+      <line x1="63" y1="15" x2="63" y2="57" stroke="var(--cv-major)" stroke-width="1.1" stroke-dasharray="2.5 2"/>
+      <rect x="21" y="18" width="11" height="10" rx="2" fill="var(--cv-det-pos)" fill-opacity="0.22" stroke="var(--cv-det-pos)" stroke-width="1"/>
+      <rect x="36" y="31" width="11" height="10" rx="2" fill="var(--cv-det-pos)" fill-opacity="0.22" stroke="var(--cv-det-pos)" stroke-width="1"/>
+      <rect x="50" y="44" width="11" height="10" rx="2" fill="var(--cv-e2)" fill-opacity="0.22" stroke="var(--cv-e2)" stroke-width="1"/>
+      <g fill="var(--ink)" font-family="ui-monospace,monospace" font-size="8.5" text-anchor="middle" font-weight="600">
+        <text x="26.5" y="26">1</text><text x="41.5" y="26">0</text><text x="55.5" y="26">0</text><text x="71" y="26">2</text>
+        <text x="26.5" y="39">0</text><text x="41.5" y="39">1</text><text x="55.5" y="39">0</text><text x="71" y="39">-1</text>
+        <text x="26.5" y="52">0</text><text x="41.5" y="52">0</text><text x="55.5" y="52">1</text><text x="71" y="52">½</text>
+      </g>
+    </svg><div><span class="li-code">LA · 02 · 线性代数</span><div class="li-title">精确分数 RREF 单步演示</div></div></a><a class="li-card is-linear" href="#projection-gs" data-course="linear" data-lab-id="projection-gs" data-zy-track="lab:projection-gs"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <line x1="12" y1="54" x2="86" y2="54" stroke="var(--cv-axis)" stroke-width="1"/>
+      <line x1="18" y1="54" x2="82" y2="38" stroke="var(--cv-e1)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="18" y1="54" x2="48" y2="17" stroke="var(--cv-e2)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="18" y1="54" x2="55" y2="44.8" stroke="var(--cv-det-pos)" stroke-width="3" stroke-linecap="round"/>
+      <line x1="55" y1="44.8" x2="48" y2="17" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+      <path d="M53.5 39.2 L48.2 40.5 L49.6 46.1" fill="none" stroke="var(--ink)" stroke-width="1"/>
+      <circle cx="82" cy="38" r="2.3" fill="var(--cv-e1)"/><circle cx="48" cy="17" r="2.3" fill="var(--cv-e2)"/>
+    </svg><div><span class="li-code">LA · 03 · 线性代数</span><div class="li-title">正交投影与施密特正交化</div></div></a><a class="li-card is-pure" href="#complex-argand" data-course="pure" data-lab-id="complex-argand" data-zy-track="lab:complex-argand"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <line x1="12" y1="36" x2="84" y2="36" stroke="var(--cv-axis)" stroke-width="0.9"/>
+      <line x1="48" y1="6" x2="48" y2="66" stroke="var(--cv-axis)" stroke-width="0.9"/>
+      <circle cx="48" cy="36" r="24" fill="none" stroke="var(--cv-major)" stroke-width="1.2"/>
+      <polygon points="72,36 60,15.2 36,15.2 24,36 36,56.8 60,56.8" fill="var(--cv-root)" fill-opacity="0.14" stroke="var(--cv-root)" stroke-width="1.3"/>
+      <circle cx="60" cy="15.2" r="4.3" fill="none" stroke="var(--cv-root)" stroke-width="1"/>
+      <g fill="var(--cv-root)">
+        <circle cx="72" cy="36" r="2.2"/><circle cx="60" cy="15.2" r="2.2"/><circle cx="36" cy="15.2" r="2.2"/>
+        <circle cx="24" cy="36" r="2.2"/><circle cx="36" cy="56.8" r="2.2"/><circle cx="60" cy="56.8" r="2.2"/>
+      </g>
+    </svg><div><span class="li-code">PM · 01 · 纯数导论</span><div class="li-title">复平面与 n 次单位根</div></div></a><a class="li-card is-pure" href="#euclid-mod" data-course="pure" data-lab-id="euclid-mod" data-zy-track="lab:euclid-mod"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <circle cx="48" cy="36" r="24" fill="none" stroke="var(--cv-axis)" stroke-width="1"/>
+      <g stroke="var(--cv-root)" stroke-width="1" stroke-opacity="0.65">
+        <line x1="60" y1="15.2" x2="72" y2="36"/><line x1="72" y1="36" x2="36" y2="56.8"/>
+        <line x1="36" y1="56.8" x2="24" y2="36"/><line x1="24" y1="36" x2="60" y2="15.2"/>
+        <line x1="48" y1="12" x2="48" y2="60"/>
+      </g>
+      <g fill="var(--cv-det-pos)">
+        <circle cx="60" cy="15.2" r="2.4"/><circle cx="72" cy="36" r="2.4"/>
+        <circle cx="36" cy="56.8" r="2.4"/><circle cx="24" cy="36" r="2.4"/>
+      </g>
+      <g fill="var(--cv-axis)">
+        <circle cx="48" cy="12" r="2"/><circle cx="48" cy="60" r="2"/>
+        <circle cx="36" cy="15.2" r="2"/><circle cx="60" cy="56.8" r="2"/>
+      </g>
+    </svg><div><span class="li-code">PM · 02 · 纯数导论</span><div class="li-title">欧几里得、裴蜀与模 n 时钟</div></div></a><a class="li-card is-pure" href="#epsilon-n" data-course="pure" data-lab-id="epsilon-n" data-zy-track="lab:epsilon-n"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <rect x="10" y="27" width="78" height="18" fill="var(--cv-eps)" fill-opacity="0.18"/>
+      <line x1="10" y1="27" x2="88" y2="27" stroke="var(--cv-eps)" stroke-width="1" stroke-dasharray="3 2"/>
+      <line x1="10" y1="45" x2="88" y2="45" stroke="var(--cv-eps)" stroke-width="1" stroke-dasharray="3 2"/>
+      <line x1="10" y1="36" x2="88" y2="36" stroke="var(--cv-axis)" stroke-width="0.9"/>
+      <line x1="46" y1="10" x2="46" y2="62" stroke="var(--cv-root)" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <circle cx="18" cy="14" r="2.4" fill="var(--well)" stroke="var(--cv-root)" stroke-width="1.4"/>
+      <circle cx="28" cy="55" r="2.4" fill="var(--well)" stroke="var(--cv-root)" stroke-width="1.4"/>
+      <circle cx="38" cy="22" r="2.4" fill="var(--well)" stroke="var(--cv-root)" stroke-width="1.4"/>
+      <g fill="var(--cv-det-pos)">
+        <circle cx="52" cy="42" r="2.4"/><circle cx="62" cy="31" r="2.4"/>
+        <circle cx="72" cy="39" r="2.4"/><circle cx="82" cy="34" r="2.4"/>
+      </g>
+    </svg><div><span class="li-code">PM · 03 · 纯数导论</span><div class="li-title">ε–N 收敛与上确界</div></div></a><a class="li-card is-pure" href="#bijection-logic" data-course="pure" data-lab-id="bijection-logic" data-zy-track="lab:bijection-logic"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <rect x="16" y="10" width="18" height="52" rx="9" fill="none" stroke="var(--cv-major)" stroke-width="1.2"/>
+      <rect x="62" y="10" width="18" height="52" rx="9" fill="none" stroke="var(--cv-major)" stroke-width="1.2"/>
+      <g stroke="var(--cv-root)" stroke-width="1.4" fill="none">
+        <path d="M29 22 C43 22, 53 36, 67 36"/>
+        <path d="M29 36 C43 36, 53 22, 67 22"/>
+        <path d="M29 50 L67 50"/>
+      </g>
+      <g fill="var(--ink)">
+        <circle cx="25" cy="22" r="2.6"/><circle cx="25" cy="36" r="2.6"/><circle cx="25" cy="50" r="2.6"/>
+        <circle cx="71" cy="22" r="2.6"/><circle cx="71" cy="36" r="2.6"/><circle cx="71" cy="50" r="2.6"/>
+      </g>
+    </svg><div><span class="li-code">PM · 04 · 纯数导论</span><div class="li-title">双射映射与真值表</div></div></a></div>
+      <section class="lab-sec is-linear" id="matrix-2d" data-course="linear" data-lab-id="matrix-2d">
+        <header class="lab-head">
+          <div>
+            <div class="lab-kicker"><span class="lab-code-tag">LA · 01</span><span>MATH10015 · 第 3、7、9、10 周</span></div>
+            <h2>二维矩阵变换、行列式与特征向量</h2>
+            <p class="lab-desc">拖拽变换后的基向量 Ae₁、Ae₂ 或调节矩阵元素，实时观察网格变形、有向面积缩放 (det A)、实特征线与复共轭旋转缩放。</p>
+          </div>
+          <div class="lab-links" aria-label="相关章节"><a href="../linear/l03-determinants/" data-lab-topic="l03-determinants">行列式 →</a><a href="../linear/l07-linear-maps/" data-lab-topic="l07-linear-maps">线性映射与秩 →</a><a href="../linear/l09-change-of-basis/" data-lab-topic="l09-change-of-basis">基变换 →</a><a href="../linear/l10-eigen-diagonalisation/" data-lab-topic="l10-eigen-diagonalisation">特征值与对角化 →</a></div>
+        </header>
+        <div id="mount-matrix-2d"></div>
+        <div class="lab-print-card">
+          <strong>核心关系：</strong> 列向量给出基向量的像 Ae₁、Ae₂；det A 给出面积缩放比例；Av = λv 给出特征线。
+          <span class="lab-print-url">在线交互实验：https://tutorials.zhouyixiaoxiao.com/zh/labs/#matrix-2d</span>
+        </div>
+      </section>
+<section class="lab-sec is-linear" id="rref-stepper" data-course="linear" data-lab-id="rref-stepper">
+        <header class="lab-head">
+          <div>
+            <div class="lab-kicker"><span class="lab-code-tag">LA · 02</span><span>MATH10015 · 第 2、4、5、7 周</span></div>
+            <h2>分步高斯消元（最简行阶梯形 RREF）</h2>
+            <p class="lab-desc">使用精确有理分数前后单步演示高斯–若尔当行化简——高亮主元、自由变量、秩–零度检验与参数解集。</p>
+          </div>
+          <div class="lab-links" aria-label="相关章节"><a href="../linear/l02-linear-systems/" data-lab-topic="l02-linear-systems">线性方程组与逆矩阵 →</a><a href="../linear/l04-vector-spaces-span/" data-lab-topic="l04-vector-spaces-span">向量空间与张成 →</a><a href="../linear/l05-independence-basis-dimension/" data-lab-topic="l05-independence-basis-dimension">无关性、基与维数 →</a><a href="../linear/l07-linear-maps/" data-lab-topic="l07-linear-maps">线性映射与秩 →</a></div>
+        </header>
+        <div id="mount-rref-stepper"></div>
+        <div class="lab-print-card">
+          <strong>核心关系：</strong> 主元列数 = rank(A)，自由列数 = nullity(A)，且 rank(A) + nullity(A) = n。
+          <span class="lab-print-url">在线交互实验：https://tutorials.zhouyixiaoxiao.com/zh/labs/#rref-stepper</span>
+        </div>
+      </section>
+<section class="lab-sec is-linear" id="projection-gs" data-course="linear" data-lab-id="projection-gs">
+        <header class="lab-head">
+          <div>
+            <div class="lab-kicker"><span class="lab-code-tag">LA · 03</span><span>MATH10015 · 第 1、11 周</span></div>
+            <h2>向量投影、内积与施密特正交化</h2>
+            <p class="lab-desc">在二维平面拖拽向量 u 与 v，观察正交投影、直角分解、柯西–施瓦茨比值与标准正交基；附可旋转三维施密特正交化视图。</p>
+          </div>
+          <div class="lab-links" aria-label="相关章节"><a href="../linear/l01-vectors-complex/" data-lab-topic="l01-vectors-complex">向量与复数 →</a><a href="../linear/l11-inner-products-unitary/" data-lab-topic="l11-inner-products-unitary">内积与酉矩阵 →</a></div>
+        </header>
+        <div id="mount-projection-gs"></div>
+        <div class="lab-print-card">
+          <strong>核心关系：</strong> proj_u(v) = ((v·u)/(u·u)) u；u − proj_u(v) 与 u 正交；柯西–施瓦茨不等式：|u·v| ≤ ‖u‖‖v‖。
+          <span class="lab-print-url">在线交互实验：https://tutorials.zhouyixiaoxiao.com/zh/labs/#projection-gs</span>
+        </div>
+      </section>
+<section class="lab-sec is-pure" id="complex-argand" data-course="pure" data-lab-id="complex-argand">
+        <header class="lab-head">
+          <div>
+            <div class="lab-kicker"><span class="lab-code-tag">PM · 01</span><span>MATH10015 第 1 周 · MATH10027 第 9 周</span></div>
+            <h2>复平面（阿尔冈图）与 n 次单位根</h2>
+            <p class="lab-desc">在阿尔冈图上操控 z₁、z₂ 演示复数加法、乘法、共轭与倒数，或求解 zⁿ = w 并标出循环群 μₙ 的生成元。</p>
+          </div>
+          <div class="lab-links" aria-label="相关章节"><a href="../linear/l01-vectors-complex/" data-lab-topic="l01-vectors-complex">向量与复数 →</a><a href="../pure/p09-cyclic-homomorphisms-products/" data-lab-topic="p09-cyclic-homomorphisms-products">循环群与直积 →</a></div>
+        </header>
+        <div id="mount-complex-argand"></div>
+        <div class="lab-print-card">
+          <strong>核心关系：</strong> 乘以 r e^{iθ} 等价于缩放 r 倍并逆时针旋转 θ；n 次单位根组成 n 阶循环群。
+          <span class="lab-print-url">在线交互实验：https://tutorials.zhouyixiaoxiao.com/zh/labs/#complex-argand</span>
+        </div>
+      </section>
+<section class="lab-sec is-pure" id="euclid-mod" data-course="pure" data-lab-id="euclid-mod">
+        <header class="lab-head">
+          <div>
+            <div class="lab-kicker"><span class="lab-code-tag">PM · 02</span><span>MATH10027 · 第 3、9、10、11 周</span></div>
+            <h2>欧几里得算法、裴蜀等式与 ℤ/nℤ 模时钟</h2>
+            <p class="lab-desc">追踪每一步带余除法与回代，求得满足 ax + by = gcd(a, b) 的精确整数 x, y，并在 ℤ/nℤ 时钟上观察单位与零因子。</p>
+          </div>
+          <div class="lab-links" aria-label="相关章节"><a href="../pure/p03-integers/" data-lab-topic="p03-integers">整数与整除性 →</a><a href="../pure/p10-equivalence-modular/" data-lab-topic="p10-equivalence-modular">等价与模运算 →</a><a href="../pure/p11-lagrange-countability/" data-lab-topic="p11-lagrange-countability">拉格朗日与可数性 →</a></div>
+        </header>
+        <div id="mount-euclid-mod"></div>
+        <div class="lab-print-card">
+          <strong>核心关系：</strong> 裴蜀等式：gcd(a, b) = ax + by；[a] 在 ℤ/nℤ 中可逆当且仅当 gcd(a, n) = 1。
+          <span class="lab-print-url">在线交互实验：https://tutorials.zhouyixiaoxiao.com/zh/labs/#euclid-mod</span>
+        </div>
+      </section>
+<section class="lab-sec is-pure" id="epsilon-n" data-course="pure" data-lab-id="epsilon-n">
+        <header class="lab-head">
+          <div>
+            <div class="lab-kicker"><span class="lab-code-tag">PM · 03</span><span>MATH10027 · 第 4 周</span></div>
+            <h2>数列收敛 (ε–N) 与上确界探索器</h2>
+            <p class="lab-desc">调节 ε 邻域带与阈值 N，检验何时所有尾部项 n &gt; N 都落入 (L − ε, L + ε)；附第 4 周上确界 ε 逼近性质模式。</p>
+          </div>
+          <div class="lab-links" aria-label="相关章节"><a href="../pure/p04-real-numbers/" data-lab-topic="p04-real-numbers">实数与界 →</a></div>
+        </header>
+        <div id="mount-epsilon-n"></div>
+        <div class="lab-print-card">
+          <strong>核心关系：</strong> ∀ε &gt; 0 ∃N 使得 n &gt; N ⇒ |aₙ − L| &lt; ε；上确界 s = sup A 满足对每个 ε &gt; 0 存在 a ∈ A 使 a &gt; s − ε。
+          <span class="lab-print-url">在线交互实验：https://tutorials.zhouyixiaoxiao.com/zh/labs/#epsilon-n</span>
+        </div>
+      </section>
+<section class="lab-sec is-pure" id="bijection-logic" data-course="pure" data-lab-id="bijection-logic">
+        <header class="lab-head">
+          <div>
+            <div class="lab-kicker"><span class="lab-code-tag">PM · 04</span><span>MATH10027 · 第 1、2、5、7 周</span></div>
+            <h2>函数双射映射器与逻辑真值表</h2>
+            <p class="lab-desc">连线构造 f : A → B，即时判定良定义、单射、满射与双射并给出反例；附交互式真值表与自测模式。</p>
+          </div>
+          <div class="lab-links" aria-label="相关章节"><a href="../pure/p01-sets/" data-lab-topic="p01-sets">集合与记号 →</a><a href="../pure/p02-logic-proof/" data-lab-topic="p02-logic-proof">逻辑与证明 →</a><a href="../pure/p05-functions/" data-lab-topic="p05-functions">函数与逆映射 →</a><a href="../pure/p07-cardinality-groups/" data-lab-topic="p07-cardinality-groups">基数与群 →</a></div>
+        </header>
+        <div id="mount-bijection-logic"></div>
+        <div class="lab-print-card">
+          <strong>核心关系：</strong> f 可逆当且仅当 f 既是单射又是满射；P ⇒ Q 仅在 P 为真且 Q 为假时为假。
+          <span class="lab-print-url">在线交互实验：https://tutorials.zhouyixiaoxiao.com/zh/labs/#bijection-logic</span>
+        </div>
+      </section>
+    </article>
+<footer class="foot">
+  <p class="foot-disc"><strong>非官方笔记。</strong> <span>由 <a href="https://zhouyixiaoxiao.com/zh/" target="_blank" rel="noopener" data-zy-track="out:personal-site">Xiaoxiao Zhouyi（周易潇潇）</a> · SEMT 根据辅导课笔记整理。本网站为面向布里斯托大学大一 MATH10015 与 MATH10027 全体学生的非官方公开学习资源，并非官方课程材料。如与讲义或任课教师讲解有出入，以讲义和老师为准。</span></p>
+  <p class="foot-disc">中文译本 · 以英文版为准 · <a class="lang-link" href="../../labs/" lang="en-GB" hreflang="en-GB">查看英文版</a> · 中文版借助机器翻译完成，经过自动检查、第二个模型逐块核对和人工抽查。</p>
+  <p class="foot-links" aria-label="作者与相关站点"><span class="foot-links-lbl">更多站点</span><a href="https://zhouyixiaoxiao.com/zh/" target="_blank" rel="noopener" data-zy-track="out:personal-site">zhouyixiaoxiao.com/zh</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://www.linkedin.com/in/zhouyixiaoxiao/" target="_blank" rel="noopener" data-zy-track="out:linkedin">LinkedIn</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://github.com/zhouyi-xiaoxiao" target="_blank" rel="noopener" data-zy-track="out:github">GitHub</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://x.com/xiaoxiaozhouyi" target="_blank" rel="noopener" data-zy-track="out:x">X</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://github.com/zhouyi-xiaoxiao/revision-notes-kit" target="_blank" rel="noopener" data-zy-track="out:revision-notes-kit">revision-notes-kit</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://research-information.bris.ac.uk/en/persons/xiaoxiao-zhouyi/" target="_blank" rel="noopener" data-zy-track="out:bristol-pure">Bristol Pure</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://fusion.zhouyixiaoxiao.com/" target="_blank" rel="noopener" data-zy-track="out:fusion">Fusion</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://ime.zhouyixiaoxiao.com/" target="_blank" rel="noopener" data-zy-track="out:ime">IME-Bench</a></p>
+  <p class="foot-meta"><span>布里斯托大学 · 大一 MATH10015 &amp; MATH10027 · 2026/27 第一教学期 · 更新于 2026-12-09</span> · <a href="#" data-print>打印本页</a> · <a class="foot-link" href="../glossary/">中英术语表</a> · <button type="button" class="foot-link" data-open-shortcuts>快捷键 (?)</button> · <button type="button" class="foot-link" data-export-progress>导出进度</button> · <button type="button" class="foot-link" data-import-progress>导入进度</button> · <button type="button" class="foot-link" data-analytics-prefs data-zy-consent>统计说明</button> · <a class="foot-link lang-link" href="../../labs/" lang="en-GB" hreflang="en-GB">EN</a><input type="file" accept="application/json,.json" data-import-file hidden><span class="foot-status" data-backup-status aria-live="polite"></span></p>
+  <p class="foot-print-attr">Author: Xiaoxiao Zhouyi · https://zhouyixiaoxiao.com</p>
+</footer>
+</main>
+</div>
+<button type="button" class="to-top" id="to-top" aria-label="返回顶部" hidden>↑ 返回顶部</button>
+
+</body>
+</html>

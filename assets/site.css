@@ -140,7 +140,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .results .none{padding:.75rem; color:var(--muted); font-size:.86rem}
 
 .icon-btn,.theme-btn,.lang-btn{display:inline-flex; align-items:center; justify-content:center; width:2.1rem; height:2.1rem; padding:0; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:var(--rad); cursor:pointer; flex-shrink:0}
-.lang-btn{width:auto; min-width:2.65rem; padding:0 .5rem; font:600 .76rem/1 var(--sans); letter-spacing:.01em; white-space:nowrap}
+.lang-btn{width:auto; min-width:2.65rem; padding:0 .5rem; font:600 .76rem/1 var(--sans); letter-spacing:.01em; white-space:nowrap; text-decoration:none}
 .lang-btn .lang-short{display:none}
 .icon-btn:hover,.theme-btn:hover,.lang-btn:hover{border-color:var(--rule-strong); background:var(--well)}
 :root[data-lang="zh"] .lang-btn{background:var(--tint); border-color:var(--accent-bd); color:var(--accent-ink)}
@@ -788,7 +788,7 @@ body.drawer-open .to-top,body.modal-open .to-top{display:none}
   .c-linear{--accent:#0d6767 !important; --accent-ink:#094f4f !important; --accent-bd:#7fb0af !important; --tint:#e7f1f0 !important}
   .c-pure{--accent:#8b3a2b !important; --accent-ink:#6d2b1f !important; --accent-bd:#c2948a !important; --tint:#f6ebe6 !important}
   body{background:#fff; color:#1a2130; font-size:10.5pt; line-height:1.45}
-  .read-bar,.top,.side,.side-backdrop,.tools,.ex-filters,.exam-bar,.scorecard,.set-score-pill,.pn,.skip,.menu,.theme-btn,.icon-btn,.lang-btn,.to-top,.fc-overlay,.kbd-overlay,.gl-overlay,.zy-banner,.zh-study-bar,.author-plate,.foot-links,.conf-row,.side-conf,.tc-conf,.mastery-summary,.foot-meta a,.foot-link,.foot-status,.ex-actions,.done,.flag-btn,.ex-score,.wk-go,.chk-box,.goal-box,.plan-cb,.goal-prog,.card-bar,.course-prog,.unit-prog,.filter-empty,.pending,h2 .anchor,h3 .anchor,.toc,.lab-thumb-svg,.lab-co-btn{display:none !important}
+  .read-bar,.top,.side,.side-backdrop,.tools,.ex-filters,.exam-bar,.scorecard,.set-score-pill,.pn,.skip,.menu,.theme-btn,.icon-btn,.lang-btn,.to-top,.fc-overlay,.kbd-overlay,.gl-overlay,.zy-banner,.zh-study-bar,.zh-notice,.blk-en,.lang-link,.author-plate,.foot-links,.conf-row,.side-conf,.tc-conf,.mastery-summary,.foot-meta a,.foot-link,.foot-status,.ex-actions,.done,.flag-btn,.ex-score,.wk-go,.chk-box,.goal-box,.plan-cb,.goal-prog,.card-bar,.course-prog,.unit-prog,.filter-empty,.pending,h2 .anchor,h3 .anchor,.toc,.lab-thumb-svg,.lab-co-btn{display:none !important}
   .foot-print-attr{display:block !important; font-size:8pt; color:#4b5362; margin-top:.25rem}
   .layout{display:block; padding:0; max-width:none}
   main{padding:0}
@@ -829,3 +829,26 @@ body.drawer-open .to-top,body.modal-open .to-top{display:none}
 .printdoc .ptoc{columns:1; font-size:11pt}
 .printdoc .print-page{break-before:page}
 .printdoc .print-page>h1{font-size:20pt}
+
+/* Static Chinese edition & EN/ZH reading aids */
+:lang(zh){--serif:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+:lang(zh) main{line-height:1.75}
+:lang(zh) .bkind,:lang(zh) .exercise .tier,:lang(zh) .eyebrow,:lang(zh) .side-label,:lang(zh) .toc-lbl,:lang(zh) .foot-links-lbl{letter-spacing:0; text-transform:none}
+:lang(zh) .content em:not(.katex *),:lang(zh) .lede em:not(.katex *){font-style:normal; font-weight:600}
+.zh-notice{max-width:var(--measure); margin:0 0 1.25rem; padding:.62rem .92rem; background:var(--well); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:var(--rad); font-family:var(--sans); font-size:.82rem; line-height:1.58; color:var(--muted)}
+.layout.wide .zh-notice{max-width:68rem; margin-left:auto; margin-right:auto}
+.c-labs .layout.wide .zh-notice{max-width:74rem}
+.zh-notice p{margin:0}
+.zh-notice p+p{margin-top:.32rem}
+.zh-notice a{color:var(--accent-ink); font-weight:600}
+.blk-en{font:600 .66rem/1 var(--sans); padding:.16rem .38rem; border:1px solid var(--line); border-radius:3px; color:var(--muted); background:var(--surface); text-decoration:none; letter-spacing:0; text-transform:none; white-space:nowrap}
+.blk-en:hover{border-color:var(--accent-bd); color:var(--accent-ink); background:var(--tint)}
+.blabel .blk-en{margin-left:auto}
+.exercise header .blk-en{margin-left:.2rem}
+.zh-stub{max-width:var(--measure); padding:1.1rem 1.2rem; border:1px solid var(--line); border-radius:var(--rad); background:var(--card)}
+.glossary-controls{display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:1rem 0}
+.glossary-controls input{flex:1 1 16rem; max-width:26rem; font:400 .92rem/1.3 var(--sans); padding:.48rem .75rem; border:1px solid var(--line); border-radius:var(--rad); background:var(--surface); color:var(--ink)}
+.glossary-table-wrap{overflow-x:auto}
+.glossary-table{width:100%; border-collapse:collapse; font-size:.88rem}
+.glossary-table th,.glossary-table td{padding:.48rem .62rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+.glossary-table th{font-family:var(--sans); font-size:.78rem; color:var(--muted); background:var(--well)}

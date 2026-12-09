@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-Hans" data-lang="zh" data-static-zh="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>线性代数与纯粹数学导论 · 复习笔记（中文版）</title>
+<meta name="description" content="布里斯托大学大一 MATH10015 与 MATH10027 开源复习笔记中文版。">
+<script>(function(){try{var t=localStorage.getItem('g07:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(document.documentElement.dataset.staticZh==='1'){document.documentElement.dataset.lang='zh';return;}var q=new URLSearchParams(location.search).get('lang');var lg=q==='zh'||q==='en'?q:localStorage.getItem('g07:lang');if(lg==='zh'||lg==='en'){document.documentElement.dataset.lang=lg;if(lg==='zh')document.documentElement.lang='zh-CN';if(q==='zh'||q==='en')localStorage.setItem('g07:lang',lg);}}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script defer src="../assets/i18n.js"></script>
+<script defer src="../assets/site.js"></script>
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script defer src="../assets/zy-stats.js" data-site="tutorials.zhouyixiaoxiao.com"></script>
+</head>
+<body class="c-home" data-root="../" data-lang-root="./">
+<div class="read-bar" id="read-bar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#main" data-i18n="skip">跳至正文</a>
+<header class="top" id="topbar">
+  <div class="top-in">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">M1</span><span class="brand-txt" data-i18n="brand">复习笔记</span></a>
+    <nav class="top-courses" aria-label="课程与实验台"><a data-nav-key="linear" href="linear/"><span class="nav-full">线性代数</span><span class="nav-short" aria-hidden="true">线代</span></a><a data-nav-key="pure" href="pure/"><span class="nav-full">纯数导论</span><span class="nav-short" aria-hidden="true">纯数</span></a><a data-nav-key="labs" href="labs/"><span class="nav-full">实验台</span><span class="nav-short" aria-hidden="true">实验</span></a></nav>
+    <div class="top-actions">
+      <button type="button" class="icon-btn search-toggle" id="search-toggle" aria-label="打开搜索" aria-expanded="false" aria-controls="search-wrap"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg></button>
+      <a class="lang-btn lang-link" id="lang-switch" href="../" lang="en-GB" hreflang="en-GB" aria-label="Read in English" title="Read in English"><span class="lang-full">EN</span><span class="lang-short" aria-hidden="true">EN</span></a>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"><svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+      
+    </div>
+    <div class="search" id="search-wrap" role="search"><input id="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results" placeholder="搜索笔记、术语与实验台…" autocomplete="off" aria-label="搜索复习笔记"><span class="search-kbd" aria-hidden="true">/</span><div id="results" class="results" role="listbox" aria-label="搜索结果" hidden></div></div>
+  </div>
+</header>
+<div class="layout wide">
+
+<main id="main">
+
+<article class="page home">
+      <header class="hero">
+        <p class="eyebrow">布里斯托大学 · 大一 · MATH10015 &amp; MATH10027</p>
+        <h1>线性代数与纯粹数学导论 · 复习笔记</h1>
+        <p class="lede">面向布里斯托大学大一 MATH10015 与 MATH10027 全体学生的开源复习笔记与交互可视化实验台——核心概念、例题详解、常见错误与分级带解答习题。</p>
+        <p class="hero-note">整理自 <a href="https://zhouyixiaoxiao.com/zh/" target="_blank" rel="noopener" data-zy-track="out:personal-site">Xiaoxiao Zhouyi（周易潇潇）</a> · SEMT 辅导课笔记 · 2026/27 第一教学期 · <a href="glossary/">中英数学术语表</a></p>
+        <div class="title-rule" aria-hidden="true"></div>
+      </header>
+      <div class="zh-notice" role="note">
+    <p>本页为英文版的中文译本，供理解参考。中英文如有出入，以英文版为准；英文版与讲义或任课老师不一致时，以讲义和老师为准。<a href="../">查看英文版</a></p>
+    <p>考试、讲义和习题单都是英文。术语第一次出现时附英文；点任一块旁的 EN 可看英文原文。</p>
+  </div>
+      <div class="units"><a class="unit unit-linear" data-unit-key="linear" data-topics="10" data-total="226" href="linear/">
+        <span class="unit-code">MATH10015 · 线性代数</span>
+        <span class="unit-name">线性代数</span>
+        <span class="unit-lede">从向量与行化简到特征值与酉对角化：10 个专题，每章配有例题详解与四级阶梯练习。</span>
+        <span class="unit-meta"><span class="unit-count">10 个专题 · 226 道带解答习题</span><span class="unit-go" aria-hidden="true">进入课程 →</span></span>
+        <span class="unit-prog" data-course-progress="linear" data-total="226"></span>
+        <span class="mastery-summary" data-course-mastery="linear"></span>
+      </a><a class="unit unit-pure" data-unit-key="pure" data-topics="10" data-total="226" href="pure/">
+        <span class="unit-code">MATH10027 · 纯粹数学导论</span>
+        <span class="unit-name">纯粹数学导论</span>
+        <span class="unit-lede">从集合、逻辑与整数到群论、拉格朗日定理与可数性：10 个专题，每章配有规范证明与四级阶梯练习。</span>
+        <span class="unit-meta"><span class="unit-count">10 个专题 · 226 道带解答习题</span><span class="unit-go" aria-hidden="true">进入课程 →</span></span>
+        <span class="unit-prog" data-course-progress="pure" data-total="226"></span>
+        <span class="mastery-summary" data-course-mastery="pure"></span>
+      </a></div>
+      <section class="home-labs" aria-label="交互式数学实验台">
+        <div class="home-labs-head">
+          <div>
+            <span class="eyebrow">交互实验台 · 7 个可视化图板</span>
+            <h2>让代数与证明动起来</h2>
+            <p>拖拽基向量、单步演示精确有理数行化简、观察特征线、单位根、裴蜀等式、ε–N 收敛带与双射映射。</p>
+          </div>
+          <a class="home-labs-cta" href="labs/">探索全部 7 个实验台 →</a>
+        </div>
+        <div class="home-labs-grid"><a class="hl-card hl-linear" data-lab-id="matrix-2d" data-zy-track="lab:matrix-2d" href="labs/#matrix-2d"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <g stroke="var(--cv-minor)" stroke-width="0.7">
+        <line x1="20" y1="0" x2="20" y2="72"/><line x1="40" y1="0" x2="40" y2="72"/><line x1="60" y1="0" x2="60" y2="72"/><line x1="80" y1="0" x2="80" y2="72"/>
+        <line x1="0" y1="18" x2="96" y2="18"/><line x1="0" y1="36" x2="96" y2="36"/><line x1="0" y1="54" x2="96" y2="54"/>
+      </g>
+      <line x1="8" y1="54" x2="88" y2="54" stroke="var(--cv-axis)" stroke-width="1"/>
+      <line x1="24" y1="8" x2="24" y2="66" stroke="var(--cv-axis)" stroke-width="1"/>
+      <polygon points="24,54 64,44 76,18 36,28" fill="var(--cv-det-pos)" fill-opacity="0.2" stroke="var(--cv-det-pos)" stroke-width="1.2"/>
+      <line x1="12" y1="60" x2="86" y2="23" stroke="var(--cv-eigen)" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <line x1="24" y1="54" x2="64" y2="44" stroke="var(--cv-e1)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="64" cy="44" r="2.6" fill="var(--cv-e1)"/>
+      <line x1="24" y1="54" x2="36" y2="28" stroke="var(--cv-e2)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="36" cy="28" r="2.6" fill="var(--cv-e2)"/>
+    </svg><div><span class="hl-card-code">LA · 01</span><span class="hl-card-name">矩阵变换与特征线</span></div></a><a class="hl-card hl-linear" data-lab-id="rref-stepper" data-zy-track="lab:rref-stepper" href="labs/#rref-stepper"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <path d="M18 14h-5v44h5M78 14h5v44h-5" fill="none" stroke="var(--cv-axis)" stroke-width="1.6"/>
+      <line x1="63" y1="15" x2="63" y2="57" stroke="var(--cv-major)" stroke-width="1.1" stroke-dasharray="2.5 2"/>
+      <rect x="21" y="18" width="11" height="10" rx="2" fill="var(--cv-det-pos)" fill-opacity="0.22" stroke="var(--cv-det-pos)" stroke-width="1"/>
+      <rect x="36" y="31" width="11" height="10" rx="2" fill="var(--cv-det-pos)" fill-opacity="0.22" stroke="var(--cv-det-pos)" stroke-width="1"/>
+      <rect x="50" y="44" width="11" height="10" rx="2" fill="var(--cv-e2)" fill-opacity="0.22" stroke="var(--cv-e2)" stroke-width="1"/>
+      <g fill="var(--ink)" font-family="ui-monospace,monospace" font-size="8.5" text-anchor="middle" font-weight="600">
+        <text x="26.5" y="26">1</text><text x="41.5" y="26">0</text><text x="55.5" y="26">0</text><text x="71" y="26">2</text>
+        <text x="26.5" y="39">0</text><text x="41.5" y="39">1</text><text x="55.5" y="39">0</text><text x="71" y="39">-1</text>
+        <text x="26.5" y="52">0</text><text x="41.5" y="52">0</text><text x="55.5" y="52">1</text><text x="71" y="52">½</text>
+      </g>
+    </svg><div><span class="hl-card-code">LA · 02</span><span class="hl-card-name">精确分数 RREF 单步演示</span></div></a><a class="hl-card hl-linear" data-lab-id="projection-gs" data-zy-track="lab:projection-gs" href="labs/#projection-gs"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <line x1="12" y1="54" x2="86" y2="54" stroke="var(--cv-axis)" stroke-width="1"/>
+      <line x1="18" y1="54" x2="82" y2="38" stroke="var(--cv-e1)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="18" y1="54" x2="48" y2="17" stroke="var(--cv-e2)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="18" y1="54" x2="55" y2="44.8" stroke="var(--cv-det-pos)" stroke-width="3" stroke-linecap="round"/>
+      <line x1="55" y1="44.8" x2="48" y2="17" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+      <path d="M53.5 39.2 L48.2 40.5 L49.6 46.1" fill="none" stroke="var(--ink)" stroke-width="1"/>
+      <circle cx="82" cy="38" r="2.3" fill="var(--cv-e1)"/><circle cx="48" cy="17" r="2.3" fill="var(--cv-e2)"/>
+    </svg><div><span class="hl-card-code">LA · 03</span><span class="hl-card-name">正交投影与施密特正交化</span></div></a><a class="hl-card hl-pure" data-lab-id="complex-argand" data-zy-track="lab:complex-argand" href="labs/#complex-argand"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <line x1="12" y1="36" x2="84" y2="36" stroke="var(--cv-axis)" stroke-width="0.9"/>
+      <line x1="48" y1="6" x2="48" y2="66" stroke="var(--cv-axis)" stroke-width="0.9"/>
+      <circle cx="48" cy="36" r="24" fill="none" stroke="var(--cv-major)" stroke-width="1.2"/>
+      <polygon points="72,36 60,15.2 36,15.2 24,36 36,56.8 60,56.8" fill="var(--cv-root)" fill-opacity="0.14" stroke="var(--cv-root)" stroke-width="1.3"/>
+      <circle cx="60" cy="15.2" r="4.3" fill="none" stroke="var(--cv-root)" stroke-width="1"/>
+      <g fill="var(--cv-root)">
+        <circle cx="72" cy="36" r="2.2"/><circle cx="60" cy="15.2" r="2.2"/><circle cx="36" cy="15.2" r="2.2"/>
+        <circle cx="24" cy="36" r="2.2"/><circle cx="36" cy="56.8" r="2.2"/><circle cx="60" cy="56.8" r="2.2"/>
+      </g>
+    </svg><div><span class="hl-card-code">PM · 01</span><span class="hl-card-name">复平面与 n 次单位根</span></div></a><a class="hl-card hl-pure" data-lab-id="euclid-mod" data-zy-track="lab:euclid-mod" href="labs/#euclid-mod"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <circle cx="48" cy="36" r="24" fill="none" stroke="var(--cv-axis)" stroke-width="1"/>
+      <g stroke="var(--cv-root)" stroke-width="1" stroke-opacity="0.65">
+        <line x1="60" y1="15.2" x2="72" y2="36"/><line x1="72" y1="36" x2="36" y2="56.8"/>
+        <line x1="36" y1="56.8" x2="24" y2="36"/><line x1="24" y1="36" x2="60" y2="15.2"/>
+        <line x1="48" y1="12" x2="48" y2="60"/>
+      </g>
+      <g fill="var(--cv-det-pos)">
+        <circle cx="60" cy="15.2" r="2.4"/><circle cx="72" cy="36" r="2.4"/>
+        <circle cx="36" cy="56.8" r="2.4"/><circle cx="24" cy="36" r="2.4"/>
+      </g>
+      <g fill="var(--cv-axis)">
+        <circle cx="48" cy="12" r="2"/><circle cx="48" cy="60" r="2"/>
+        <circle cx="36" cy="15.2" r="2"/><circle cx="60" cy="56.8" r="2"/>
+      </g>
+    </svg><div><span class="hl-card-code">PM · 02</span><span class="hl-card-name">欧几里得、裴蜀与模 n 时钟</span></div></a><a class="hl-card hl-pure" data-lab-id="epsilon-n" data-zy-track="lab:epsilon-n" href="labs/#epsilon-n"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <rect x="10" y="27" width="78" height="18" fill="var(--cv-eps)" fill-opacity="0.18"/>
+      <line x1="10" y1="27" x2="88" y2="27" stroke="var(--cv-eps)" stroke-width="1" stroke-dasharray="3 2"/>
+      <line x1="10" y1="45" x2="88" y2="45" stroke="var(--cv-eps)" stroke-width="1" stroke-dasharray="3 2"/>
+      <line x1="10" y1="36" x2="88" y2="36" stroke="var(--cv-axis)" stroke-width="0.9"/>
+      <line x1="46" y1="10" x2="46" y2="62" stroke="var(--cv-root)" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <circle cx="18" cy="14" r="2.4" fill="var(--well)" stroke="var(--cv-root)" stroke-width="1.4"/>
+      <circle cx="28" cy="55" r="2.4" fill="var(--well)" stroke="var(--cv-root)" stroke-width="1.4"/>
+      <circle cx="38" cy="22" r="2.4" fill="var(--well)" stroke="var(--cv-root)" stroke-width="1.4"/>
+      <g fill="var(--cv-det-pos)">
+        <circle cx="52" cy="42" r="2.4"/><circle cx="62" cy="31" r="2.4"/>
+        <circle cx="72" cy="39" r="2.4"/><circle cx="82" cy="34" r="2.4"/>
+      </g>
+    </svg><div><span class="hl-card-code">PM · 03</span><span class="hl-card-name">ε–N 收敛与上确界</span></div></a><a class="hl-card hl-pure" data-lab-id="bijection-logic" data-zy-track="lab:bijection-logic" href="labs/#bijection-logic"><svg viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" class="lab-thumb-svg">
+      <rect width="96" height="72" rx="4" fill="var(--well)"/>
+      <rect x="16" y="10" width="18" height="52" rx="9" fill="none" stroke="var(--cv-major)" stroke-width="1.2"/>
+      <rect x="62" y="10" width="18" height="52" rx="9" fill="none" stroke="var(--cv-major)" stroke-width="1.2"/>
+      <g stroke="var(--cv-root)" stroke-width="1.4" fill="none">
+        <path d="M29 22 C43 22, 53 36, 67 36"/>
+        <path d="M29 36 C43 36, 53 22, 67 22"/>
+        <path d="M29 50 L67 50"/>
+      </g>
+      <g fill="var(--ink)">
+        <circle cx="25" cy="22" r="2.6"/><circle cx="25" cy="36" r="2.6"/><circle cx="25" cy="50" r="2.6"/>
+        <circle cx="71" cy="22" r="2.6"/><circle cx="71" cy="36" r="2.6"/><circle cx="71" cy="50" r="2.6"/>
+      </g>
+    </svg><div><span class="hl-card-code">PM · 04</span><span class="hl-card-name">双射映射与真值表</span></div></a></div>
+      </section>
+      <div class="content" data-home-prose><h2 id="section"><a class="anchor" href="#section" aria-hidden="true">#</a>如何使用这些笔记</h2>
+<p>欢迎！无论你是从头复习、在忙碌一周后查漏补缺，还是想提高应试技巧，这些页面都向 <strong>University of Bristol 所有修读一年级线性代数（Linear Algebra）（MATH10015）和纯粹数学导论（Introduction to Pure Mathematics）（MATH10027）的学生</strong>开放。这些笔记由辅导课笔记汇编扩充而成，让每门课程的内容连贯成篇。每个主题页都采用相同的结构：</p>
+<ol>
+<li><strong>全局概览</strong>——这个主题有什么用，学完后你应该能做什么。</li>
+<li><strong>核心概念</strong>——用浅显的语言写出定义和定理，每条后面都附有直观解释。</li>
+<li><strong>例题详解</strong>——每一步都给出理由，最后进行检查。</li>
+<li><strong>常见错误</strong>——阅卷时最常见的错误，以及如何避免。</li>
+<li><strong>阶梯练习</strong>——热身 → 标准 → 考试难度 → 挑战。每道题都有提示和完整解答，点开才会显示。</li>
+<li><strong>自测</strong>——不看笔记，快速做完六道题。</li>
+</ol>
+<p>每门课程还包括配有<strong>速记闪卡</strong>的全课程总结、用于撰写证明和检查计算的检查清单、配有自评计分卡的限时考试难度综合练习、两周复习计划、涵盖整门课程的可打印的 A4 PDF，以及<a href="labs/">七个交互式可视化实验</a>，你可以在其中直接操作矩阵，探索行化简（row reduction）、投影（projections）、复数根、模运算时钟、收敛带和双射（bijections）。</p>
+
+<h2 id="section-2"><a class="anchor" href="#section-2" aria-hidden="true">#</a>用有效的方法复习</h2>
+<p>关于学习的研究在几个问题上得出了格外明确的结论，本网站就是围绕这些结论设计的。</p>
+<ul>
+<li><strong>自测，而不是重读</strong>。先试着回忆定义或解题，再核对，效果远远好过把同样的笔记再读一遍。所以每道题都先自己做，再打开提示；先看提示，再看解答。</li>
+<li><strong>分散复习</strong>。在一周内分三次短时间复习同一主题，比一次长时间复习更有效。复习计划已经替你安排好了。</li>
+<li><strong>混合练习不同主题</strong>。考试时没人会告诉你一道题出自哪一章。掌握方法后，就做几组综合练习，自己判断该用什么方法。</li>
+<li><strong>给自己解释每一步</strong>。读例题或证明时，问自己：“这一步为什么成立，用了哪个定义？”这是最能提高证明写作水平的一个习惯。</li>
+<li><strong>从错误中学习</strong>。把自己犯过的每个错误和正确写法简要记下来。每次复习前都看一遍。</li>
+<li>最后<strong>按考试条件练习</strong>：限时、闭卷，然后如实给自己评分。</li>
+</ul>
+<p>在每个主题顶部标记你的<strong>掌握程度</strong>（<code>◯</code> 未开始 · <code>◐</code> 复习中 · <code>●</code> 有把握）。能独立解出的练习就勾选<strong>已完成</strong>，或将它<strong>标记</strong>为稍后重做。所有学习进度都只保存在当前浏览器的 <code>localStorage</code> 中（你可以通过页脚导出或导入 JSON 备份）。匿名且不使用 Cookie 的第一方访问统计会自动运行，不使用跟踪 Cookie 或原始 IP 地址（你可以随时通过页脚的<strong>访问统计</strong>退出）。按 <code>/</code> 搜索，或按 <code>?</code> 查看键盘快捷键。</p>
+
+<h2 id="section-3"><a class="anchor" href="#section-3" aria-hidden="true">#</a>关于这些笔记</h2>
+<p>由 Xiaoxiao Zhouyi · SEMT 根据辅导课笔记汇编而成，并非 University of Bristol 的官方课程材料。定义和定理用浅显的语言写成，因此讲义（lecture notes）的表述可能不同；如有出入，以讲义为准。“第 9.3 节（Section 9.3）”之类的引用会指引你找到讲义中的相应位置。这里没有任何题目取自习题单（problem sheets）、小测验或上交作业，任何内容都不是对考试内容的预测。</p>
+</div>
+      <section class="author-plate" aria-label="关于作者与更多站点">
+        <div class="author-head">
+          <div>
+            <span class="eyebrow">关于作者与更多站点</span>
+            <h2 class="author-name"><a href="https://zhouyixiaoxiao.com/zh/" target="_blank" rel="noopener" data-zy-track="out:personal-site">周易潇潇</a> <span class="author-zh" aria-hidden="true">· Xiaoxiao Zhouyi</span></h2>
+            <p class="author-bio">布里斯托大学工程数学与技术学院（SEMT）博士研究员——研究随机游走的首达时间与智能体评测。</p>
+          </div>
+        </div>
+        <div class="author-pills" role="list" aria-label="作者链接">
+          <a role="listitem" class="apill apill-primary" href="https://zhouyixiaoxiao.com/zh/" target="_blank" rel="noopener" data-zy-track="out:personal-site"><span>个人主页</span> <span class="apill-sub">zhouyixiaoxiao.com/zh</span></a>
+          <a role="listitem" class="apill" href="https://www.linkedin.com/in/zhouyixiaoxiao/" target="_blank" rel="noopener" data-zy-track="out:linkedin">LinkedIn</a>
+          <a role="listitem" class="apill" href="https://github.com/zhouyi-xiaoxiao" target="_blank" rel="noopener" data-zy-track="out:github">GitHub</a>
+          <a role="listitem" class="apill" href="https://x.com/xiaoxiaozhouyi" target="_blank" rel="noopener" data-zy-track="out:x">X (@xiaoxiaozhouyi)</a>
+          <a role="listitem" class="apill" href="https://research-information.bris.ac.uk/en/persons/xiaoxiao-zhouyi/" target="_blank" rel="noopener" data-zy-track="out:bristol-pure">Bristol Pure</a>
+        </div>
+        <div class="author-sites">
+          <a class="asite" href="https://github.com/zhouyi-xiaoxiao/revision-notes-kit" target="_blank" rel="noopener" data-zy-track="out:revision-notes-kit">
+            <span class="asite-tag">开源模板</span>
+            <strong class="asite-title">revision-notes-kit</strong>
+            <span class="asite-desc">驱动本站与 A4 KaTeX PDF 的开源复习笔记生成器。</span>
+          </a>
+          <a class="asite" href="https://fusion.zhouyixiaoxiao.com/" target="_blank" rel="noopener" data-zy-track="out:fusion">
+            <span class="asite-tag">交互研究站点</span>
+            <strong class="asite-title">fusion.zhouyixiaoxiao.com</strong>
+            <span class="asite-desc">NeurIPS 2026 聚变平衡挑战赛——个人第 2 名。</span>
+          </a>
+          <a class="asite" href="https://ime.zhouyixiaoxiao.com/" target="_blank" rel="noopener" data-zy-track="out:ime">
+            <span class="asite-tag">UKAIRS 2026 研究</span>
+            <strong class="asite-title">ime.zhouyixiaoxiao.com</strong>
+            <span class="asite-desc">IME-Bench · 不打汉字、仅用拼音向编程智能体下指令的评测研究。</span>
+          </a>
+        </div>
+      </section>
+    </article>
+<footer class="foot">
+  <p class="foot-disc"><strong>非官方笔记。</strong> <span>由 <a href="https://zhouyixiaoxiao.com/zh/" target="_blank" rel="noopener" data-zy-track="out:personal-site">Xiaoxiao Zhouyi（周易潇潇）</a> · SEMT 根据辅导课笔记整理。本网站为面向布里斯托大学大一 MATH10015 与 MATH10027 全体学生的非官方公开学习资源，并非官方课程材料。如与讲义或任课教师讲解有出入，以讲义和老师为准。</span></p>
+  <p class="foot-disc">中文译本 · 以英文版为准 · <a class="lang-link" href="../" lang="en-GB" hreflang="en-GB">查看英文版</a> · 中文版借助机器翻译完成，经过自动检查、第二个模型逐块核对和人工抽查。</p>
+  <p class="foot-links" aria-label="作者与相关站点"><span class="foot-links-lbl">更多站点</span><a href="https://zhouyixiaoxiao.com/zh/" target="_blank" rel="noopener" data-zy-track="out:personal-site">zhouyixiaoxiao.com/zh</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://www.linkedin.com/in/zhouyixiaoxiao/" target="_blank" rel="noopener" data-zy-track="out:linkedin">LinkedIn</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://github.com/zhouyi-xiaoxiao" target="_blank" rel="noopener" data-zy-track="out:github">GitHub</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://x.com/xiaoxiaozhouyi" target="_blank" rel="noopener" data-zy-track="out:x">X</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://github.com/zhouyi-xiaoxiao/revision-notes-kit" target="_blank" rel="noopener" data-zy-track="out:revision-notes-kit">revision-notes-kit</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://research-information.bris.ac.uk/en/persons/xiaoxiao-zhouyi/" target="_blank" rel="noopener" data-zy-track="out:bristol-pure">Bristol Pure</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://fusion.zhouyixiaoxiao.com/" target="_blank" rel="noopener" data-zy-track="out:fusion">Fusion</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://ime.zhouyixiaoxiao.com/" target="_blank" rel="noopener" data-zy-track="out:ime">IME-Bench</a></p>
+  <p class="foot-meta"><span>布里斯托大学 · 大一 MATH10015 &amp; MATH10027 · 2026/27 第一教学期 · 更新于 2026-12-09</span> · <a href="#" data-print>打印本页</a> · <a class="foot-link" href="glossary/">中英术语表</a> · <button type="button" class="foot-link" data-open-shortcuts>快捷键 (?)</button> · <button type="button" class="foot-link" data-export-progress>导出进度</button> · <button type="button" class="foot-link" data-import-progress>导入进度</button> · <button type="button" class="foot-link" data-analytics-prefs data-zy-consent>统计说明</button> · <a class="foot-link lang-link" href="../" lang="en-GB" hreflang="en-GB">EN</a><input type="file" accept="application/json,.json" data-import-file hidden><span class="foot-status" data-backup-status aria-live="polite"></span></p>
+  <p class="foot-print-attr">Author: Xiaoxiao Zhouyi · https://zhouyixiaoxiao.com</p>
+</footer>
+</main>
+</div>
+<button type="button" class="to-top" id="to-top" aria-label="返回顶部" hidden>↑ 返回顶部</button>
+<script type="application/json" id="g07-course-meta">{"linear":[{"k":"linear/l01-vectors-complex","ids":["ex-la01-w1","ex-la01-w2","ex-la01-w3","ex-la01-w4","ex-la01-s1","ex-la01-s2","ex-la01-s3","ex-la01-s4","ex-la01-s5","ex-la01-e1","ex-la01-e2","ex-la01-e3","ex-la01-e4","ex-la01-c1","ex-la01-c2","ex-la01-t1","ex-la01-t2","ex-la01-t3","ex-la01-t4","ex-la01-t5","ex-la01-t6"]},{"k":"linear/l02-linear-systems","ids":["ex-la02-w1","ex-la02-w2","ex-la02-w3","ex-la02-w4","ex-la02-s1","ex-la02-s2","ex-la02-s3","ex-la02-s4","ex-la02-s5","ex-la02-e1","ex-la02-e2","ex-la02-e3","ex-la02-e4","ex-la02-c1","ex-la02-c2","ex-la02-t1","ex-la02-t2","ex-la02-t3","ex-la02-t4","ex-la02-t5","ex-la02-t6"]},{"k":"linear/l03-determinants","ids":["ex-la03-w1","ex-la03-w2","ex-la03-w3","ex-la03-w4","ex-la03-s1","ex-la03-s2","ex-la03-s3","ex-la03-s4","ex-la03-s5","ex-la03-e1","ex-la03-e2","ex-la03-e3","ex-la03-e4","ex-la03-c1","ex-la03-c2","ex-la03-t1","ex-la03-t2","ex-la03-t3","ex-la03-t4","ex-la03-t5","ex-la03-t6"]},{"k":"linear/l04-vector-spaces-span","ids":["ex-la04-w1","ex-la04-w2","ex-la04-w3","ex-la04-w4","ex-la04-s1","ex-la04-s2","ex-la04-s3","ex-la04-s4","ex-la04-s5","ex-la04-e1","ex-la04-e2","ex-la04-e3","ex-la04-e4","ex-la04-c1","ex-la04-c2","ex-la04-t1","ex-la04-t2","ex-la04-t3","ex-la04-t4","ex-la04-t5","ex-la04-t6"]},{"k":"linear/l05-independence-basis-dimension","ids":["ex-la05-w1","ex-la05-w2","ex-la05-w3","ex-la05-w4","ex-la05-s1","ex-la05-s2","ex-la05-s3","ex-la05-s4","ex-la05-s5","ex-la05-e1","ex-la05-e2","ex-la05-e3","ex-la05-e4","ex-la05-c1","ex-la05-c2","ex-la05-t1","ex-la05-t2","ex-la05-t3","ex-la05-t4","ex-la05-t5","ex-la05-t6"]},{"k":"linear/l07-linear-maps","ids":["ex-la07-w1","ex-la07-w2","ex-la07-w3","ex-la07-w4","ex-la07-s1","ex-la07-s2","ex-la07-s3","ex-la07-s4","ex-la07-s5","ex-la07-e1","ex-la07-e2","ex-la07-e3","ex-la07-e4","ex-la07-c1","ex-la07-c2","ex-la07-t1","ex-la07-t2","ex-la07-t3","ex-la07-t4","ex-la07-t5","ex-la07-t6"]},{"k":"linear/l08-fields-isomorphism","ids":["ex-la08-w1","ex-la08-w2","ex-la08-w3","ex-la08-w4","ex-la08-s1","ex-la08-s2","ex-la08-s3","ex-la08-s4","ex-la08-s5","ex-la08-e1","ex-la08-e2","ex-la08-e3","ex-la08-e4","ex-la08-c1","ex-la08-c2","ex-la08-t1","ex-la08-t2","ex-la08-t3","ex-la08-t4","ex-la08-t5","ex-la08-t6"]},{"k":"linear/l09-change-of-basis","ids":["ex-la09-w1","ex-la09-w2","ex-la09-w3","ex-la09-w4","ex-la09-s1","ex-la09-s2","ex-la09-s3","ex-la09-s4","ex-la09-s5","ex-la09-e1","ex-la09-e2","ex-la09-e3","ex-la09-e4","ex-la09-c1","ex-la09-c2","ex-la09-t1","ex-la09-t2","ex-la09-t3","ex-la09-t4","ex-la09-t5","ex-la09-t6"]},{"k":"linear/l10-eigen-diagonalisation","ids":["ex-la10-w1","ex-la10-w2","ex-la10-w3","ex-la10-w4","ex-la10-s1","ex-la10-s2","ex-la10-s3","ex-la10-s4","ex-la10-s5","ex-la10-e1","ex-la10-e2","ex-la10-e3","ex-la10-e4","ex-la10-c1","ex-la10-c2","ex-la10-t1","ex-la10-t2","ex-la10-t3","ex-la10-t4","ex-la10-t5","ex-la10-t6"]},{"k":"linear/l11-inner-products-unitary","ids":["ex-la11-w1","ex-la11-w2","ex-la11-w3","ex-la11-w4","ex-la11-s1","ex-la11-s2","ex-la11-s3","ex-la11-s4","ex-la11-s5","ex-la11-e1","ex-la11-e2","ex-la11-e3","ex-la11-e4","ex-la11-c1","ex-la11-c2","ex-la11-t1","ex-la11-t2","ex-la11-t3","ex-la11-t4","ex-la11-t5","ex-la11-t6"]},{"k":"linear/mock","ids":["ex-lam-a1","ex-lam-a2","ex-lam-a3","ex-lam-a4","ex-lam-a5","ex-lam-a6","ex-lam-a7","ex-lam-a8","ex-lam-b1","ex-lam-b2","ex-lam-b3","ex-lam-b4","ex-lam-b5","ex-lam-b6","ex-lam-b7","ex-lam-b8"]}],"pure":[{"k":"pure/p01-sets","ids":["ex-pm01-w1","ex-pm01-w2","ex-pm01-w3","ex-pm01-w4","ex-pm01-s1","ex-pm01-s2","ex-pm01-s3","ex-pm01-s4","ex-pm01-s5","ex-pm01-e1","ex-pm01-e2","ex-pm01-e3","ex-pm01-e4","ex-pm01-c1","ex-pm01-c2","ex-pm01-t1","ex-pm01-t2","ex-pm01-t3","ex-pm01-t4","ex-pm01-t5","ex-pm01-t6"]},{"k":"pure/p02-logic-proof","ids":["ex-pm02-w1","ex-pm02-w2","ex-pm02-w3","ex-pm02-w4","ex-pm02-s1","ex-pm02-s2","ex-pm02-s3","ex-pm02-s4","ex-pm02-s5","ex-pm02-e1","ex-pm02-e2","ex-pm02-e3","ex-pm02-e4","ex-pm02-c1","ex-pm02-c2","ex-pm02-t1","ex-pm02-t2","ex-pm02-t3","ex-pm02-t4","ex-pm02-t5","ex-pm02-t6"]},{"k":"pure/p03-integers","ids":["ex-pm03-w1","ex-pm03-w2","ex-pm03-w3","ex-pm03-w4","ex-pm03-s1","ex-pm03-s2","ex-pm03-s3","ex-pm03-s4","ex-pm03-s5","ex-pm03-e1","ex-pm03-e2","ex-pm03-e3","ex-pm03-e4","ex-pm03-c1","ex-pm03-c2","ex-pm03-t1","ex-pm03-t2","ex-pm03-t3","ex-pm03-t4","ex-pm03-t5","ex-pm03-t6"]},{"k":"pure/p04-real-numbers","ids":["ex-pm04-w1","ex-pm04-w2","ex-pm04-w3","ex-pm04-w4","ex-pm04-s1","ex-pm04-s2","ex-pm04-s3","ex-pm04-s4","ex-pm04-s5","ex-pm04-e1","ex-pm04-e2","ex-pm04-e3","ex-pm04-e4","ex-pm04-c1","ex-pm04-c2","ex-pm04-t1","ex-pm04-t2","ex-pm04-t3","ex-pm04-t4","ex-pm04-t5","ex-pm04-t6"]},{"k":"pure/p05-functions","ids":["ex-pm05-w1","ex-pm05-w2","ex-pm05-w3","ex-pm05-w4","ex-pm05-s1","ex-pm05-s2","ex-pm05-s3","ex-pm05-s4","ex-pm05-s5","ex-pm05-e1","ex-pm05-e2","ex-pm05-e3","ex-pm05-e4","ex-pm05-c1","ex-pm05-c2","ex-pm05-t1","ex-pm05-t2","ex-pm05-t3","ex-pm05-t4","ex-pm05-t5","ex-pm05-t6"]},{"k":"pure/p07-cardinality-groups","ids":["ex-pm07-w1","ex-pm07-w2","ex-pm07-w3","ex-pm07-w4","ex-pm07-s1","ex-pm07-s2","ex-pm07-s3","ex-pm07-s4","ex-pm07-s5","ex-pm07-e1","ex-pm07-e2","ex-pm07-e3","ex-pm07-e4","ex-pm07-c1","ex-pm07-c2","ex-pm07-t1","ex-pm07-t2","ex-pm07-t3","ex-pm07-t4","ex-pm07-t5","ex-pm07-t6"]},{"k":"pure/p08-permutations-dihedral-subgroups","ids":["ex-pm08-w1","ex-pm08-w2","ex-pm08-w3","ex-pm08-w4","ex-pm08-s1","ex-pm08-s2","ex-pm08-s3","ex-pm08-s4","ex-pm08-s5","ex-pm08-e1","ex-pm08-e2","ex-pm08-e3","ex-pm08-e4","ex-pm08-c1","ex-pm08-c2","ex-pm08-t1","ex-pm08-t2","ex-pm08-t3","ex-pm08-t4","ex-pm08-t5","ex-pm08-t6"]},{"k":"pure/p09-cyclic-homomorphisms-products","ids":["ex-pm09-w1","ex-pm09-w2","ex-pm09-w3","ex-pm09-w4","ex-pm09-s1","ex-pm09-s2","ex-pm09-s3","ex-pm09-s4","ex-pm09-s5","ex-pm09-e1","ex-pm09-e2","ex-pm09-e3","ex-pm09-e4","ex-pm09-c1","ex-pm09-c2","ex-pm09-t1","ex-pm09-t2","ex-pm09-t3","ex-pm09-t4","ex-pm09-t5","ex-pm09-t6"]},{"k":"pure/p10-equivalence-modular","ids":["ex-pm10-w1","ex-pm10-w2","ex-pm10-w3","ex-pm10-w4","ex-pm10-s1","ex-pm10-s2","ex-pm10-s3","ex-pm10-s4","ex-pm10-s5","ex-pm10-e1","ex-pm10-e2","ex-pm10-e3","ex-pm10-e4","ex-pm10-c1","ex-pm10-c2","ex-pm10-t1","ex-pm10-t2","ex-pm10-t3","ex-pm10-t4","ex-pm10-t5","ex-pm10-t6"]},{"k":"pure/p11-lagrange-countability","ids":["ex-pm11-w1","ex-pm11-w2","ex-pm11-w3","ex-pm11-w4","ex-pm11-s1","ex-pm11-s2","ex-pm11-s3","ex-pm11-s4","ex-pm11-s5","ex-pm11-e1","ex-pm11-e2","ex-pm11-e3","ex-pm11-e4","ex-pm11-c1","ex-pm11-c2","ex-pm11-t1","ex-pm11-t2","ex-pm11-t3","ex-pm11-t4","ex-pm11-t5","ex-pm11-t6"]},{"k":"pure/mock","ids":["ex-pmm-a1","ex-pmm-a2","ex-pmm-a3","ex-pmm-a4","ex-pmm-a5","ex-pmm-a6","ex-pmm-a7","ex-pmm-a8","ex-pmm-b1","ex-pmm-b2","ex-pmm-b3","ex-pmm-b4","ex-pmm-b5","ex-pmm-b6","ex-pmm-b7","ex-pmm-b8"]}]}</script><script type="application/json" id="g07-topic-keys">{"linear":["linear/l01-vectors-complex","linear/l02-linear-systems","linear/l03-determinants","linear/l04-vector-spaces-span","linear/l05-independence-basis-dimension","linear/l07-linear-maps","linear/l08-fields-isomorphism","linear/l09-change-of-basis","linear/l10-eigen-diagonalisation","linear/l11-inner-products-unitary"],"pure":["pure/p01-sets","pure/p02-logic-proof","pure/p03-integers","pure/p04-real-numbers","pure/p05-functions","pure/p07-cardinality-groups","pure/p08-permutations-dihedral-subgroups","pure/p09-cyclic-homomorphisms-products","pure/p10-equivalence-modular","pure/p11-lagrange-countability"]}</script>
+</body>
+</html>

@@ -1115,6 +1115,8 @@
   };
 
   function boot() {
+    const isStaticZh = de.dataset.staticZh === '1';
+    if (isStaticZh) curLang = 'zh';
     const btn = document.getElementById('lang-toggle');
     if (btn) {
       btn.addEventListener('click', () => setLang(isZh() ? 'en' : 'zh', {track: true}));
@@ -1125,7 +1127,9 @@
         openGlossary(el);
       });
     });
-    syncDom();
+    if (!isStaticZh) {
+      syncDom();
+    }
     if (curLang === 'zh') window.dispatchEvent(new CustomEvent('g07:langchange', {detail: {lang: 'zh'}}));
   }
 

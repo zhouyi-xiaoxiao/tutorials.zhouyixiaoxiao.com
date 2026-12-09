@@ -417,11 +417,7 @@
       const flagKey = 'flag:' + pageKey;
       const done = cleanSet(store.get(doneKey));
       const flagged = cleanSet(store.get(flagKey));
-      // Immediately prune any stale IDs from localStorage
-      const rawDone = store.get(doneKey);
-      if (Array.isArray(rawDone) && rawDone.length !== done.size) store.set(doneKey, [...done]);
-      const rawFlag = store.get(flagKey);
-      if (Array.isArray(rawFlag) && rawFlag.length !== flagged.size) store.set(flagKey, [...flagged]);
+      // Read-only validation (no pruning write-back to localStorage)
 
       const prog = pageEl.querySelector('[data-progress]');
       const flagProg = pageEl.querySelector('[data-flag-progress]');
@@ -600,7 +596,7 @@
       const content = pageEl.querySelector('.content');
       if (content) {
         const ps = [...content.querySelectorAll('p')].slice(0, 8);
-        const introP = ps.find(p => /should be able to/i.test(p.textContent || ''));
+        const introP = ps.find(p => /should be able to|应当能够|应该能够|应该能/i.test(p.textContent || ''));
         const goalUl = introP && introP.nextElementSibling && introP.nextElementSibling.tagName === 'UL' ? introP.nextElementSibling : null;
         if (goalUl) {
           const items = [...goalUl.querySelectorAll(':scope > li')];
@@ -983,7 +979,7 @@
         let prev = blk.previousElementSibling;
         while (prev && prev.tagName !== 'H2') prev = prev.previousElementSibling;
         const wkTitle = prev ? (prev.querySelector('.h-topic-txt')?.textContent || prev.textContent || '').replace(/^#\s*/, '').trim() : 'Recall';
-        const wkShort = (wkTitle.match(/^Week\s+\d+/i) || [wkTitle])[0];
+        const wkShort = (wkTitle.match(/^(?:Week\s+\d+|第\s*\d+\s*周)/i) || [wkTitle])[0];
         if (!weeks.includes(wkShort)) weeks.push(wkShort);
         const qs = [...blk.querySelectorAll('.bbody > ol > li')];
         const as = [...blk.querySelectorAll('.reveal.answer .reveal-body > ol > li')];
@@ -1284,16 +1280,20 @@
   const box = document.getElementById('results');
   if (!q || !box) return;
   let idx = null, loading = null, sel = -1;
+  const langRoot = document.body.dataset.langRoot || root;
+  const searchHash = document.body.dataset.searchHash || '';
+  const isStaticZh = document.documentElement.dataset.staticZh === '1';
   const load = () => {
     if (idx) return Promise.resolve(idx);
     if (!loading) {
-      loading = fetch(root + 'search.json')
+      const qUrl = langRoot + 'search.json' + (searchHash ? '?v=' + encodeURIComponent(searchHash) : '');
+      loading = fetch(qUrl)
         .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(j => {
           idx = j.map(e => ({
             ...e,
-            nl: normSearch((e.id || '') + ' ' + e.p + ' ' + e.t + ' ' + (e.k || '') + ' ' + e.x),
-            tl: normSearch((e.id || '') + ' ' + e.p + ' ' + e.t),
+            nl: normSearch((e.id || '') + ' ' + e.p + ' ' + e.t + ' ' + (e.k || '') + ' ' + (e.e || '') + ' ' + e.x),
+            tl: normSearch((e.id || '') + ' ' + e.p + ' ' + e.t + ' ' + (e.e || '')),
             idl: e.id ? normSearch(e.id) : ''
           }));
           return idx;
@@ -1391,13 +1391,13 @@
     const mySeq = ++seq;
     load().then(ix => {
       if (mySeq !== seq) return;
-      const zhAliases = hasCjk && window.G07I18N ? window.G07I18N.zhSearchTerms(rawQ) : [];
-      const terms = hasCjk ? [] : v.split(/\s+/).filter(Boolean);
+      const zhAliases = hasCjk && !isStaticZh && window.G07I18N ? window.G07I18N.zhSearchTerms(rawQ) : [];
+      const terms = v.split(/\s+/).filter(Boolean);
       const compact = v.replace(/\s+/g, '');
       const hits = [];
       for (const e of ix) {
         let s = 0;
-        if (hasCjk) {
+        if (hasCjk && !isStaticZh) {
           if (!zhAliases.length) continue;
           let matched = 0;
           for (const a of zhAliases) {
@@ -1422,9 +1422,9 @@
       }
       hits.sort((a, b) => b[0] - a[0]);
       const top = hits.slice(0, 14);
-      const hiTerms = hasCjk ? zhAliases.map(a => normSearch(a)).filter(Boolean) : terms;
+      const hiTerms = (hasCjk && !isStaticZh) ? zhAliases.map(a => normSearch(a)).filter(Boolean) : terms;
       box.innerHTML = top.length
-        ? top.map(([, e], i) => `<a id="sr-${i}" role="option" aria-selected="false" href="${root}${escH(e.u)}"><span class="r-where"><span>${escH(courseLabel(e.c))} · ${escH(e.p)}</span>${e.k ? `<span class="r-kind">${escH(e.k)}</span>` : ''}</span><span class="r-t">${highlightPlain(e.t, hiTerms)}</span><span class="r-x">${snippet(e.x, hiTerms)}</span></a>`).join('')
+        ? top.map(([, e], i) => `<a id="sr-${i}" role="option" aria-selected="false" href="${langRoot}${escH(e.u)}"><span class="r-where"><span>${escH(courseLabel(e.c))} · ${escH(e.p)}</span>${e.k ? `<span class="r-kind">${escH(e.k)}</span>` : ''}</span><span class="r-t">${highlightPlain(e.t, hiTerms)}</span><span class="r-x">${snippet(e.x, hiTerms)}</span></a>`).join('')
         : `<div class="none" role="status">${T('No matches. Try a shorter word, e.g. “kernel”, “coset”, or “LA10-E1”.', '未找到匹配项。试试更短的关键词，如 “kernel”、“特征值”、“陪集” 或 “LA10-E1”。')}</div>`;
       sel = -1;
       setOpen(true);
@@ -1465,5 +1465,30 @@
       if (window.innerWidth <= 900) setMobileSearch(true, true);
       else q.focus();
     }
+  });
+
+  // ---------- 15. Static EN/ZH language switch place-keeping ----------
+  document.querySelectorAll('a.lang-link').forEach(a => {
+    a.addEventListener('click', () => {
+      try {
+        const targetLang = a.getAttribute('hreflang') && a.getAttribute('hreflang').startsWith('zh') ? 'zh' : 'en';
+        localStorage.setItem('g07:lang', targetLang);
+      } catch (e) {}
+      let h = location.hash;
+      if (!h) {
+        const els = [...document.querySelectorAll('h2[id],h3[id],.blk[id],.exercise[id]')];
+        let best = null;
+        for (const el of els) {
+          const top = el.getBoundingClientRect().top;
+          if (top <= 140) best = el.id;
+          else break;
+        }
+        if (best) h = '#' + best;
+      }
+      if (h) {
+        const base = a.getAttribute('href').split('#')[0];
+        a.setAttribute('href', base + h);
+      }
+    });
   });
 })();
