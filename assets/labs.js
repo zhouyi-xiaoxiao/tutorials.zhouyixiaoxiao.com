@@ -863,9 +863,9 @@
             </div>
             <div class="rref-scroll"><div class="rref-matrix-wrap" data-r-mat></div></div>
             <div class="btn-row">
-              <button type="button" class="lab-btn" data-r-nav="first" aria-label="First step">⏮ Start</button>
-              <button type="button" class="lab-btn" data-r-nav="prev" aria-label="Previous step">← Prev</button>
-              <button type="button" class="lab-btn primary" data-r-nav="next" aria-label="Next step">Next →</button>
+              <button type="button" class="lab-btn" data-r-nav="first" ⏮ Start</button>
+              <button type="button" class="lab-btn" data-r-nav="prev" ← Prev</button>
+              <button type="button" class="lab-btn primary" data-r-nav="next" Next →</button>
               <button type="button" class="lab-btn" data-r-nav="play">Auto-step</button>
               <button type="button" class="lab-btn" data-r-nav="last">Jump to RREF ⏭</button>
             </div>
@@ -2048,7 +2048,7 @@
             <label class="sl-item"><span class="sl-name">a <span class="sl-sub">(1–9999)</span></span><input type="number" class="lab-num" id="e-a" min="1" max="9999" value="252"></label>
             <label class="sl-item"><span class="sl-name">b <span class="sl-sub">(1–9999)</span></span><input type="number" class="lab-num" id="e-b" min="1" max="9999" value="105"></label>
           </div>
-          <div class="euclid-table-wrap">
+          <div class="euclid-table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
             <table class="euclid-table"><thead><tr><th>Step</th><th>Division (rᵢ₋₁ = qᵢ·rᵢ + rᵢ₊₁)</th><th>Remainder</th></tr></thead><tbody data-e-body></tbody></table>
           </div>
           <div class="ctrl-lbl">Back-substitution steps
@@ -2713,7 +2713,7 @@
       <div class="lab-grid" data-bl-func>
         <div class="lab-stage-col">
           <div class="lab-well" style="padding:.8rem">
-            <svg class="bij-svg" viewBox="0 0 460 280" data-bij-svg role="img" aria-label="Bipartite function diagram from A to B"></svg>
+            <svg class="bij-svg" viewBox="0 0 460 280" data-bij-svg role="group" aria-label="Bipartite function diagram from A to B"></svg>
           </div>
           <div class="prop-badges" data-bij-badges></div>
           <div class="readouts" data-bij-ro></div>

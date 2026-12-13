@@ -301,8 +301,10 @@
       const bw = box.clientWidth;
       if (!bw) return;
       const r = k.getBoundingClientRect();
-      if (r.width > bw + 1 || r.right > vw + 1) k.classList.add('wide');
+      if (r.width > bw + 1 || r.right > vw + 1) { k.classList.add('wide'); k.setAttribute('tabindex', '0'); k.setAttribute('role', 'region'); k.setAttribute('aria-label', 'Wide mathematical expression'); }
     });
+    base.querySelectorAll('.katex-display').forEach(el => { el.setAttribute('tabindex', '0'); el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Mathematical display'); });
+    base.querySelectorAll('.content table, .euclid-table-wrap').forEach(el => { el.setAttribute('tabindex', '0'); el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Scrollable table'); });
     // Tag overflowing display equations with subtle scroll hint
     base.querySelectorAll('.katex-display').forEach(el => {
       if (el.closest('details:not([open])') || el.closest('.is-hidden')) return;

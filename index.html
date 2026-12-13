@@ -32,8 +32,8 @@
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 <header class="top" id="topbar">
   <div class="top-in">
-    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">M1</span><span class="brand-txt" data-i18n="brand">Revision notes</span></a>
-    <nav class="top-courses" aria-label="Units and labs"><a data-nav-key="linear" href="linear/"><span class="nav-full">Linear Algebra</span><span class="nav-short" aria-hidden="true">Linear</span></a><a data-nav-key="pure" href="pure/"><span class="nav-full">Intro to Pure</span><span class="nav-short" aria-hidden="true">Pure</span></a><a data-nav-key="labs" href="labs/"><span class="nav-full">Labs</span><span class="nav-short" aria-hidden="true">Labs</span></a></nav>
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">M1</span><span class="brand-txt" data-i18n="brand">Revision notes</span><span class="sr-only">Revision notes</span></a>
+    <nav class="top-courses" aria-label="Units and labs"><a data-nav-key="linear" href="linear/"><span class="nav-full">Linear Algebra</span><span class="nav-short">Linear</span></a><a data-nav-key="pure" href="pure/"><span class="nav-full">Intro to Pure</span><span class="nav-short">Pure</span></a><a data-nav-key="labs" href="labs/"><span class="nav-full">Labs</span><span class="nav-short">Labs</span></a></nav>
     <div class="top-actions">
       <button type="button" class="icon-btn search-toggle" id="search-toggle" aria-label="Open search" aria-expanded="false" aria-controls="search-wrap"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg></button>
       <a class="lang-btn lang-link" id="lang-switch" href="zh/" lang="zh-Hans" hreflang="zh-Hans" aria-label="阅读中文版" title="阅读中文版"><span class="lang-full">中文</span><span class="lang-short" aria-hidden="true">中</span></a>
@@ -55,7 +55,7 @@
       <p class="eyebrow" data-i18n="home-eyebrow">University of Bristol · Year 1 · MATH10015 &amp; MATH10027</p>
       <h1 data-i18n="home-title">Revision notes for Linear Algebra and Introduction to Pure Mathematics</h1>
       <p class="lede" data-i18n="home-tagline">Open revision notes and interactive visual labs for all Year 1 MATH10015 &amp; MATH10027 students at the University of Bristol — key ideas, worked examples, common mistakes, and graded practice with full solutions.</p>
-      <p class="hero-note" data-i18n="home-byline">Compiled from tutorial notes by <a href="https://zhouyixiaoxiao.com/" data-href-en="https://zhouyixiaoxiao.com/" data-href-zh="https://zhouyixiaoxiao.com/zh/" target="_blank" rel="noopener" data-zy-track="out:personal-site">Xiaoxiao Zhouyi</a> · SEMT · Teaching Block 1, 2026/27</p>
+      <p class="hero-note" data-i18n="home-byline">Compiled from tutorial notes by <a href="https://zhouyixiaoxiao.com/" data-href-en="https://zhouyixiaoxiao.com/" data-href-zh="https://zhouyixiaoxiao.com/zh/" target="_blank" rel="noopener" data-zy-track="out:personal-site">Xiaoxiao Zhouyi</a> · SEMT · Teaching Block 1, 2026/27 · Last revised: Dec 2026</p>
       <div class="title-rule" aria-hidden="true"></div>
     </header>
     <div class="units"><a class="unit unit-linear" data-unit-key="linear" data-topics="10" data-total="226" href="linear/">
@@ -173,7 +173,7 @@
       </g>
     </svg><div><span class="hl-card-code">PM · 04</span><span class="hl-card-name">Bijection mapper &amp; truth tables</span></div></a></div>
     </section>
-    <div class="content" data-home-prose><h2 id="how-to-use-these-notes"><a class="anchor" href="#how-to-use-these-notes" aria-hidden="true">#</a>How to use these notes</h2>
+    <div class="content" data-home-prose><h2 id="how-to-use-these-notes"><a class="anchor" href="#how-to-use-these-notes" aria-label="Link to section: how-to-use-these-notes">#</a>How to use these notes</h2>
 <p>Welcome! Whether you are revising from scratch, filling gaps after a busy week, or sharpening exam technique, these pages are open to <strong>all Year 1 Linear Algebra (MATH10015) and Introduction to Pure Mathematics (MATH10027) students at the University of Bristol</strong>. Compiled from tutorial notes and fleshed out so each unit reads as one connected story, every topic page shares the same shape:</p>
 <ol>
 <li><strong>The big picture</strong> — what the topic is for and what you should be able to do afterwards.</li>
@@ -185,7 +185,7 @@
 </ol>
 <p>Each unit also includes a whole-unit summary with <strong>quick-recall flashcards</strong>, checklists for writing proofs and checking computations, timed mixed exam-level practice with self-marking scorecards, a two-week revision plan, a printable A4 PDF of the whole unit, and <a href="labs/">seven interactive visual labs</a> where you can manipulate matrices, row reduction, projections, complex roots, modular clocks, convergence bands, and bijections directly.</p>
 
-<h2 id="revise-the-way-that-works"><a class="anchor" href="#revise-the-way-that-works" aria-hidden="true">#</a>Revise the way that works</h2>
+<h2 id="revise-the-way-that-works"><a class="anchor" href="#revise-the-way-that-works" aria-label="Link to section: revise-the-way-that-works">#</a>Revise the way that works</h2>
 <p>Research on learning is unusually clear on a few points, and the site is built around them.</p>
 <ul>
 <li><strong>Test yourself instead of re-reading.</strong> Trying to recall a definition or solve a question, then checking, beats
@@ -203,7 +203,7 @@ each session.</li>
 </ul>
 <p>Mark your <strong>confidence</strong> (<code>◯</code> Not started · <code>◐</code> Reviewing · <code>●</code> Confident) at the top of each topic, tick <strong>Done</strong> on any exercise you can solve unaided, or <strong>Flag</strong> it to retry later. All study progress stays strictly inside this browser’s <code>localStorage</code> (you can export or import a JSON backup from the footer). Anonymous, cookieless first-party visit statistics run automatically without tracking cookies or raw IP addresses (you can opt out anytime via <strong>Analytics</strong> in the footer). Press <code>/</code> to search or <code>?</code> for keyboard shortcuts.</p>
 
-<h2 id="a-note-on-what-this-is"><a class="anchor" href="#a-note-on-what-this-is" aria-hidden="true">#</a>A note on what this is</h2>
+<h2 id="a-note-on-what-this-is"><a class="anchor" href="#a-note-on-what-this-is" aria-label="Link to section: a-note-on-what-this-is">#</a>A note on what this is</h2>
 <p>Compiled from tutorial notes by Xiaoxiao Zhouyi · SEMT, not official University of Bristol course material. Definitions and theorems are written in plain words, so the lecture notes may phrase them differently; where they differ, follow the lecture notes. References such as “Section 9.3” point you to the right place in the lecture notes. None of the questions here are taken from the problem sheets, quizzes or hand-ins, and nothing here is a prediction of what the exam will contain.</p>
 </div>
     <section class="author-plate" aria-label="About the author and more sites">
