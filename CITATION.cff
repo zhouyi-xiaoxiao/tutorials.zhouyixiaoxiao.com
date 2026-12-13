@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Bristol Maths Revision Tutorials"
+message: "If you use this work, please cite it."
+type: software
+authors:
+  - family-names: Zhouyi
+    given-names: Xiaoxiao
+    affiliation: University of Bristol
+    website: https://zhouyixiaoxiao.com/
+repository-code: https://github.com/zhouyi-xiaoxiao/tutorials.zhouyixiaoxiao.com
+url: https://tutorials.zhouyixiaoxiao.com/
+license: CC-BY-4.0
+keywords:
+  - revision-notes
+  - linear-algebra
+  - pure-mathematics
+  - mathematics-education
+  - interactive-labs
+  - university-of-bristol
+  - open-education
+  - tutorials
+abstract: "Unofficial open revision notes and interactive visual labs for University of Bristol Year 1 mathematics courses."

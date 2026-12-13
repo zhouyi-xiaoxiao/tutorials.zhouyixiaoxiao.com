@@ -1,0 +1,17 @@
+# Bristol Maths Revision Tutorials
+> Open revision notes and interactive visual labs for University of Bristol Year 1 MATH10015 and MATH10027.
+
+## Contents
+- Linear Algebra: https://tutorials.zhouyixiaoxiao.com/linear/
+- Introduction to Pure Mathematics: https://tutorials.zhouyixiaoxiao.com/pure/
+- Interactive labs: https://tutorials.zhouyixiaoxiao.com/labs/
+- Chinese edition: https://tutorials.zhouyixiaoxiao.com/zh/
+- Site map: https://tutorials.zhouyixiaoxiao.com/sitemap.xml
+
+## Verified scope
+The published site contains topic pages, worked examples, graded practice with solutions, and seven interactive visual labs. The English and Chinese home pages state the course codes and describe the material as unofficial tutorial notes.
+
+## Citation and author
+- Repository: https://github.com/zhouyi-xiaoxiao/tutorials.zhouyixiaoxiao.com
+- Author: https://zhouyixiaoxiao.com/
+- Related projects: https://github.com/zhouyi-xiaoxiao/revision-notes-kit, https://github.com/zhouyi-xiaoxiao/my-math-notes, https://github.com/zhouyi-xiaoxiao/pdf-to-markdown
